@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delhi Trip — Fri–Sun (Dates TBA)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f5ede0; --sand2: #eddfc8; --ocean: #1a4a5c;
+    --ocean-light: #2d7a96; --coral: #e05c3a; --gold: #c9933a;
+    --text: #1c1c1c; --muted: #6b6258; --white: #fefaf5;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--sand); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; min-height: 100vh; }
+
+  .hero { background: var(--ocean); color: var(--white); padding: 60px 40px 50px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; bottom: -60px; left: -60px; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,0.04); }
+  .hero::after { content: ''; position: absolute; top: -80px; right: -40px; width: 400px; height: 400px; border-radius: 50%; background: rgba(201,147,58,0.12); }
+  .hero-tag { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 7vw, 64px); line-height: 1.05; font-weight: 700; margin-bottom: 10px; }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,0.55); margin-top: 16px; letter-spacing: 0.5px; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 100px; padding: 5px 14px; font-size: 12px; color: rgba(255,255,255,0.75); font-family: 'DM Mono', monospace; }
+
+  .transport-bar { background: var(--ocean-light); color: white; padding: 14px 40px; font-size: 12.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .transport-bar strong { font-weight: 500; }
+  .transport-bar .dot { opacity: 0.4; }
+
+  .days-container { max-width: 860px; margin: 0 auto; padding: 40px 20px 60px; display: flex; flex-direction: column; gap: 40px; }
+
+  .day-card { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.07); }
+  .day-header { padding: 24px 28px 20px; border-bottom: 1px solid var(--sand2); display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .day-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+  .day-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--ocean); line-height: 1.2; }
+  .day-theme { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .day-badge { background: var(--ocean); color: white; border-radius: 12px; padding: 6px 14px; font-family: 'DM Mono', monospace; font-size: 11px; white-space: nowrap; flex-shrink: 0; }
+
+  .block { border-bottom: 1px solid var(--sand2); }
+  .block:last-child { border-bottom: none; }
+  .block-header { padding: 18px 28px 0; display: flex; align-items: center; gap: 10px; }
+  .block-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .morning .block-icon { background: #fff4e0; }
+  .afternoon .block-icon { background: #e0f0ff; }
+  .evening .block-icon { background: #f0e8ff; }
+  .block-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+  .timeline { padding: 16px 28px 22px 28px; display: flex; flex-direction: column; gap: 0; }
+  .tl-item { display: grid; grid-template-columns: 64px 1fr; gap: 0 16px; position: relative; }
+  .tl-item:not(:last-child)::after { content: ''; position: absolute; left: 30px; top: 28px; bottom: -4px; width: 1px; background: var(--sand2); }
+  .tl-time { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); padding-top: 6px; line-height: 1.4; text-align: right; }
+  .tl-content { padding: 2px 0 20px 8px; }
+  .tl-title { font-weight: 500; font-size: 14.5px; color: var(--text); line-height: 1.3; margin-bottom: 3px; }
+  .tl-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .tl-desc strong { color: var(--text); font-weight: 500; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 3px 9px; border-radius: 100px; font-family: 'DM Mono', monospace; }
+  .chip-food { background: #fff0e6; color: #c9603a; border: 1px solid #f5d5c5; }
+  .chip-transport { background: #e6f0ff; color: #2d5a96; border: 1px solid #c5d5f5; }
+  .chip-tip { background: #e8f5ec; color: #2d6b4a; border: 1px solid #b5dfc5; }
+  .chip-warn { background: #fff8e0; color: #9b7a00; border: 1px solid #f0dfa0; }
+  .chip-drink { background: #f0e6ff; color: #6040a0; border: 1px solid #d5c5f5; }
+
+  .callout { margin: 0 28px 20px; padding: 14px 18px; border-radius: 12px; font-size: 12.5px; line-height: 1.6; display: flex; gap: 10px; }
+  .callout-trek { background: #e8f4ec; border: 1px solid #b5d9c0; color: #1c4a2c; }
+  .callout-warn { background: #fff8e6; border: 1px solid #f0dfa0; color: #5a4000; }
+  .callout-night { background: #f0e8ff; border: 1px solid #d5c5f5; color: #3a1c6a; }
+  .callout-metro { background: #e6f0ff; border: 1px solid #b5cff5; color: #1c2a4a; }
+  .callout-icon { font-size: 16px; flex-shrink: 0; }
+
+  .summary-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--sand2); border-top: 1px solid var(--sand2); }
+  .summary-cell { background: var(--white); padding: 14px 18px; text-align: center; }
+  .summary-cell .s-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  .summary-cell .s-val { font-size: 13px; font-weight: 500; color: var(--ocean); }
+
+  .tips-section { background: var(--ocean); color: white; border-radius: 20px; padding: 28px; }
+  .tips-section h3 { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 18px; color: var(--gold); }
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tip-item { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px; font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,0.8); }
+  .tip-item strong { display: block; color: white; font-weight: 500; margin-bottom: 3px; font-size: 13px; }
+
+  .maps-section { background: var(--white); border-radius: 20px; padding: 28px; box-shadow: 0 2px 20px rgba(0,0,0,0.07); }
+  .maps-section h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--ocean); margin-bottom: 18px; }
+  .maps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .map-item { display: flex; align-items: center; gap: 8px; font-size: 12.5px; padding: 8px 12px; background: var(--sand); border-radius: 8px; color: var(--text); text-decoration: none; transition: background 0.15s, transform 0.1s; }
+  a.map-item:hover { background: var(--sand2); transform: translateY(-1px); }
+  .map-item .mi-icon { font-size: 14px; }
+  .map-cat { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); grid-column: 1/-1; margin-top: 4px; padding-left: 4px; }
+
+  .cost-section { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.07); }
+  .prebooked-wrap { padding: 20px 28px; border-bottom: 1px solid var(--sand2); background: var(--white); }
+  body.dark .prebooked-wrap { border-color: #1e2e3e; }
+  .prebooked-label-row { display: flex; align-items: flex-start; margin-bottom: 14px; }
+  .prebooked-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+  .prebooked-sub { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+  .prebooked-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .prebooked-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--sand); border: 1.5px solid var(--sand2); border-radius: 12px; padding: 12px 14px; transition: opacity 0.2s; }
+  body.dark .prebooked-item { background: #0f1c28; border-color: #1e2e3e; }
+  .prebooked-item.pb-full { grid-column: 1 / -1; }
+  .prebooked-item.pb-disabled { opacity: 0.38; }
+  .pb-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .pb-info { min-width: 0; }
+  .pb-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .pb-hint { font-size: 10.5px; color: var(--muted); font-family: 'DM Mono', monospace; margin-top: 2px; }
+  .pb-right { display: flex; align-items: center; gap: 4px; background: var(--white); border: 1px solid var(--sand2); border-radius: 8px; padding: 5px 10px; flex-shrink: 0; }
+  body.dark .pb-right { background: #17222e; border-color: #2a3a4a; }
+  .pb-rupee { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .pb-input { border: none; background: transparent; font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500; color: var(--text); width: 72px; text-align: right; outline: none; -moz-appearance: textfield; }
+  .pb-input::-webkit-outer-spin-button, .pb-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .pb-unit { font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; white-space: nowrap; }
+  .pb-switch { position: relative; display: inline-block; width: 36px; height: 20px; flex-shrink: 0; }
+  .pb-switch input { opacity: 0; width: 0; height: 0; }
+  .pb-slider { position: absolute; inset: 0; background: var(--sand2); border-radius: 20px; cursor: pointer; transition: background 0.2s; }
+  body.dark .pb-slider { background: #2a3a4a; }
+  .pb-slider::before { content: ''; position: absolute; height: 14px; width: 14px; left: 3px; top: 3px; background: white; border-radius: 50%; transition: transform 0.2s; }
+  .pb-switch input:checked + .pb-slider { background: var(--ocean-light); }
+  .pb-switch input:checked + .pb-slider::before { transform: translateX(16px); }
+
+  .estimated-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--sand2); flex-wrap: wrap; }
+  body.dark .estimated-label { border-color: #1e2e3e; }
+  .est-sub { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+  .cgt-breakdown { width: 100%; margin-bottom: 4px; }
+  .cgt-breakdown-rows { display: flex; flex-direction: column; gap: 4px; background: rgba(255,255,255,0.06); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
+  .cgt-brow { display: flex; justify-content: space-between; font-size: 11.5px; color: rgba(255,255,255,0.6); font-family: 'DM Mono', monospace; }
+  .cgt-brow-sub { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4px; padding-top: 6px; color: rgba(255,255,255,0.45); }
+
+  @media (max-width: 600px) { .prebooked-grid { grid-template-columns: 1fr; } .prebooked-item.pb-full { grid-column: 1; } .prebooked-wrap { padding: 16px; } }
+
+  .cost-header { background: linear-gradient(135deg, #1a3a2a 0%, #0f2a38 100%); padding: 28px 28px 24px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .cost-tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .cost-header h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: white; font-weight: 700; }
+  .cost-subtitle { font-size: 11.5px; color: rgba(255,255,255,0.5); margin-top: 4px; font-family: 'DM Mono', monospace; }
+  .cost-controls { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+  .cost-toggle-wrap { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .cost-toggle { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7); border-radius: 100px; padding: 7px 16px; font-family: 'DM Mono', monospace; font-size: 11px; cursor: pointer; transition: all 0.2s; }
+  .cost-toggle.active { background: var(--gold); border-color: var(--gold); color: #1a1200; font-weight: 500; }
+
+  .people-picker-wrap { background: var(--sand); padding: 20px 28px; border-bottom: 1px solid var(--sand2); }
+  body.dark .people-picker-wrap { background: #0f1c28; border-color: #1e2e3e; }
+  .people-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .people-label { font-size: 13px; font-weight: 500; color: var(--text); }
+  .people-count-display { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--ocean-light); font-weight: 500; }
+  .people-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .pp { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--sand2); background: var(--white); font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; }
+  body.dark .pp { background: #17222e; border-color: #2a3a4a; }
+  .pp:hover { border-color: var(--ocean-light); color: var(--ocean-light); }
+  .pp.active { background: var(--ocean-light); border-color: var(--ocean-light); color: white; transform: scale(1.1); }
+
+  .transport-banner { display: flex; align-items: center; gap: 12px; background: var(--white); border: 1.5px solid var(--ocean-light); border-radius: 12px; padding: 12px 16px; font-size: 13px; color: var(--text); line-height: 1.5; }
+  body.dark .transport-banner { background: #0a1a28; }
+  .transport-banner strong { color: var(--ocean-light); font-weight: 500; }
+  .tb-emoji { font-size: 20px; flex-shrink: 0; }
+  .tb-logic { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-family: 'DM Mono', monospace; }
+
+  .cost-view { padding: 24px 28px; }
+  .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cost-category { background: var(--sand); border-radius: 14px; padding: 16px; }
+  body.dark .cost-category { background: #0f1c28; }
+  .cost-cat-header { font-size: 12px; font-weight: 500; color: var(--ocean-light); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--sand2); }
+  body.dark .cost-cat-header { border-color: #1e2e3e; }
+  .cost-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--muted); padding: 4px 0; line-height: 1.5; }
+  .cost-row span:first-child { flex: 1; }
+  .cost-amt { font-family: 'DM Mono', monospace; font-size: 11.5px; color: var(--text); font-weight: 500; white-space: nowrap; flex-shrink: 0; }
+  .cost-row.sub-total { border-top: 1px solid var(--sand2); margin-top: 6px; padding-top: 8px; font-weight: 500; color: var(--text); }
+  body.dark .cost-row.sub-total { border-color: #1e2e3e; }
+  .cost-row.sub-total .cost-amt { color: var(--ocean-light); }
+
+  .cost-grand-total { margin-top: 20px; background: linear-gradient(135deg, var(--ocean) 0%, #1a4a3a 100%); border-radius: 16px; padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .cgt-left { flex: 1; }
+  .cgt-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 6px; }
+  .cgt-amount { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 700; color: var(--gold); line-height: 1; }
+  .cgt-right { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 14px 20px; text-align: right; min-width: 180px; }
+  .cgt-carry-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+  .cgt-carry { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: white; }
+  .cgt-carry-note { font-size: 10px; color: rgba(255,255,255,0.4); font-family: 'DM Mono', monospace; margin-top: 3px; }
+  .cgt-group-total { font-size: 11px; color: rgba(255,255,255,0.55); font-family: 'DM Mono', monospace; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .cgt-group-total strong { color: rgba(255,255,255,0.85); }
+
+  @media (max-width: 600px) { .cost-grid { grid-template-columns: 1fr; } .cost-header { flex-direction: column; } .cgt-amount { font-size: 32px; } .cost-grand-total { flex-direction: column; } .cgt-right { text-align: left; min-width: unset; width: 100%; } .people-picker-wrap { padding: 16px; } }
+
+  body.dark { --sand: #111820; --sand2: #1e2730; --ocean: #0f2a38; --ocean-light: #2d7a96; --coral: #e05c3a; --gold: #d4a44a; --text: #e8e0d4; --muted: #8a9aaa; --white: #17222e; }
+  body.dark .hero { background: #091318; }
+  body.dark .day-card { box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+  body.dark .transport-bar { background: #1a4a5c; }
+  body.dark .chip-food { background: #2a1a10; color: #e08060; border-color: #3a2a20; }
+  body.dark .chip-transport { background: #0a1a2a; color: #6ab0e0; border-color: #1a2a3a; }
+  body.dark .chip-tip { background: #0a1a10; color: #6ab080; border-color: #1a2a1a; }
+  body.dark .chip-warn { background: #1a1a00; color: #c0a020; border-color: #2a2a00; }
+  body.dark .chip-drink { background: #1a0a2a; color: #a080e0; border-color: #2a1a3a; }
+  body.dark .callout-trek { background: #0a1a10; border-color: #1a3a20; color: #a0d0b0; }
+  body.dark .callout-warn { background: #1a1500; border-color: #3a2a00; color: #c0a040; }
+  body.dark .callout-night { background: #150a20; border-color: #2a1a35; color: #c0a0e0; }
+  body.dark .callout-metro { background: #0a1020; border-color: #1a2535; color: #90b0d0; }
+  body.dark .morning .block-icon { background: #1a1500; }
+  body.dark .afternoon .block-icon { background: #0a1520; }
+  body.dark .evening .block-icon { background: #150a20; }
+  body.dark .map-item { background: #0f1c28; }
+  body.dark .maps-section { box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+  body.dark .transport-banner { background: #0a1a28; }
+
+  .dm-toggle { position: fixed; top: 16px; right: 16px; z-index: 999; background: rgba(0,0,0,0.35); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.15); color: white; border-radius: 100px; padding: 7px 14px; font-family: 'DM Mono', monospace; font-size: 12px; cursor: pointer; transition: background 0.2s; }
+  .dm-toggle:hover { background: rgba(0,0,0,0.5); }
+
+  @media (max-width: 600px) { .hero { padding: 40px 20px 36px; } .transport-bar { padding: 12px 20px; } .timeline { padding: 14px 16px 18px; } .block-header { padding: 16px 16px 0; } .day-header { padding: 18px 16px 14px; } .callout { margin: 0 16px 16px; } .tips-grid { grid-template-columns: 1fr; } .maps-grid { grid-template-columns: 1fr; } }
+
+  .export-btn { position: fixed; bottom: 24px; right: 24px; z-index: 998; background: var(--coral); color: white; border: none; border-radius: 100px; padding: 12px 22px; font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; cursor: pointer; box-shadow: 0 4px 20px rgba(224,92,58,0.4); transition: transform 0.15s, box-shadow 0.15s; display: flex; align-items: center; gap: 7px; }
+  .export-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(224,92,58,0.5); }
+
+  .hint-btn { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.75); border-radius: 100px; padding: 5px 12px; font-family: 'DM Mono', monospace; font-size: 11px; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; gap: 5px; }
+  .hint-btn:hover { background: rgba(255,255,255,0.2); }
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: var(--white); border-radius: 20px; max-width: 520px; width: 100%; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+  .modal-head { background: linear-gradient(135deg, #1a3a2a 0%, #0f2a38 100%); padding: 22px 24px 18px; display: flex; align-items: center; justify-content: space-between; }
+  .modal-head h4 { font-family: 'Playfair Display', serif; font-size: 18px; color: white; font-weight: 700; }
+  .modal-close { background: rgba(255,255,255,0.1); border: none; color: white; border-radius: 50%; width: 30px; height: 30px; font-size: 16px; cursor: pointer; line-height: 1; display: flex; align-items: center; justify-content: center; }
+  .modal-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .hint-col { background: var(--sand); border-radius: 14px; padding: 16px; }
+  body.dark .hint-col { background: #0f1c28; }
+  .hint-col-head { font-size: 13px; font-weight: 600; color: var(--ocean); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  body.dark .hint-col-head { color: var(--ocean-light); }
+  .hint-row { display: flex; gap: 10px; font-size: 12px; color: var(--muted); padding: 5px 0; border-bottom: 1px solid var(--sand2); line-height: 1.5; }
+  body.dark .hint-row { border-color: #1e2e3e; }
+  .hint-row:last-child { border-bottom: none; }
+  .hint-row .hcat { width: 90px; flex-shrink: 0; font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--muted); padding-top: 1px; }
+  .hint-row .hval { flex: 1; color: var(--text); }
+
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .dm-toggle, .export-btn, .modal-backdrop { display: none !important; }
+    .cost-section, .hint-btn { display: none !important; }
+    body { background: white !important; --sand: #f5ede0; --white: #fff; --text: #1c1c1c; --muted: #6b6258; }
+    .hero { padding: 32px 28px 28px; background: #1a4a5c !important; }
+    .transport-bar { background: #1a4a5c !important; }
+    .days-container { padding: 24px 16px 40px; gap: 24px; max-width: 100%; }
+    .day-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    .tips-section, .maps-section, .tl-item, .summary-row, .callout { break-inside: avoid; }
+    a.map-item { color: #1c1c1c !important; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<button class="dm-toggle" onclick="document.body.classList.toggle('dark');this.textContent=document.body.classList.contains('dark')?'&#9728;&#65039; Light':'&#127769; Dark'">&#127769; Dark</button>
+<button class="export-btn" onclick="window.print()">&#128196; Export as PDF</button>
+
+<!-- HINT MODAL -->
+<div class="modal-backdrop" id="hint-modal" onclick="if(event.target===this)closeHint()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h4>&#127945; Budget vs &#10024; Comfortable</h4>
+      <button class="modal-close" onclick="closeHint()">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <div class="hint-col">
+        <div class="hint-col-head">&#127945; Budget Mode</div>
+        <div class="hint-row"><span class="hcat">&#128647; Metro</span><span class="hval">Delhi Metro Tourist Card &#8212; unlimited 3-day rides, &#8377;300/person (&#8377;200 deposit + &#8377;100 top-up). Use for every long hop.</span></div>
+        <div class="hint-row"><span class="hcat">&#128653; Autos</span><span class="hval">Shared autos from metro exits &#8377;20&#8211;40 last-mile. Meter autos or Rapido for 2&#8211;5 km hops at night.</span></div>
+        <div class="hint-row"><span class="hcat">&#127968; Hotel</span><span class="hval">Budget AC room &#8377;1,800&#8211;2,500/night &#8226; FabHotel or Bloom Hotel near CP or Paharganj</span></div>
+        <div class="hint-row"><span class="hcat">&#127869;&#65039; Food</span><span class="hval">Karim&#8217;s, Nathu&#8217;s, Paranthe Wali Gali, Al Jawahar &#8212; full meals &#8377;200&#8211;400/person</span></div>
+        <div class="hint-row"><span class="hcat">&#127866; Drinks</span><span class="hval">2 beers at HKV Social or PCO Bar per evening &#8212; no cocktail upgrades</span></div>
+        <div class="hint-row"><span class="hcat">&#127915;&#65039; Entries</span><span class="hval">Red Fort &#8377;35 &#8226; Qutub Minar &#8377;35 &#8226; Humayun&#8217;s &#8377;35 &#8226; Jama Masjid minaret &#8377;100 &#8226; India Gate free</span></div>
+      </div>
+      <div class="hint-col">
+        <div class="hint-col-head">&#10024; Comfortable Mode</div>
+        <div class="hint-row"><span class="hcat">&#128661; Transport</span><span class="hval">Day cab hire &#8377;2,000&#8211;2,500/day for the heritage loop &#8212; skip metro if preferred. Ola Prime for evenings.</span></div>
+        <div class="hint-row"><span class="hcat">&#127968; Hotel</span><span class="hval">Mid-range AC &#8377;3,500&#8211;5,500/night &#8226; The Connaught, Bloom CP, or ibis New Delhi Aerocity</span></div>
+        <div class="hint-row"><span class="hcat">&#127869;&#65039; Food</span><span class="hval">Bukhara for splurge night, Lodi Garden Restaurant, Gunpowder &#8212; order freely, no menu anxiety</span></div>
+        <div class="hint-row"><span class="hcat">&#127866; Drinks</span><span class="hval">PCO Bar cocktails Night 1, Raasta + Hauz Khas freely Night 2, Kitty Su if you want a proper club</span></div>
+        <div class="hint-row"><span class="hcat">&#128717;&#65039; Extras</span><span class="hval">&#8377;800 for Dilli Haat crafts, Khan Market books, Janpath shopping</span></div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);text-align:center;font-family:'DM Mono',monospace;">
+        Metro + auto is the smartest way to navigate Delhi &#8212; faster than any cab in peak traffic and a fraction of the cost.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">&#128205; New Delhi</div>
+  <h1>Three Days in<br><em>Delhi</em></h1>
+  <div class="hero-sub">Friday &#8211; Sunday &nbsp;&#183;&nbsp; Dates TBA &nbsp;&#183;&nbsp; Hotel TBD &#8212; suggest: Bloom Hotel CP or The Connaught &nbsp;&#183;&nbsp; 2 People</div>
+  <div class="hero-pills">
+    <span class="pill">&#128647; Delhi Metro + Ola/Uber</span>
+    <span class="pill">&#127964;&#65039; Old Delhi Deep Dive Day 1</span>
+    <span class="pill">&#127963;&#65039; Qutub + Humayun&#8217;s Day 2</span>
+    <span class="pill">&#127807; Lodhi Art + India Gate Day 3</span>
+    <span class="pill">&#127846; Street food capital of India</span>
+    <span class="pill">&#127866; Hauz Khas + PCO nights out</span>
+  </div>
+</div>
+
+<!-- TRANSPORT BAR -->
+<div class="transport-bar">
+  <strong>&#128647; Delhi Metro is your backbone &#8212; faster than any cab in peak traffic &#183; Buy Tourist Card on Day 1</strong>
+  <span class="dot">&#8212;</span>
+  <span>Tourist Card &#8377;200 deposit + &#8377;100 top-up &#183; unlimited rides 3 days &#183; beats Ola on every congested route</span>
+  <span class="dot">&#8212;</span>
+  <span>Use Ola/Uber for Old City night hops and Hauz Khas evenings &#8212; metro for everything else</span>
+</div>
+
+<div class="days-container">
+
+<!-- DAY 1 -->
+<div class="day-card">
+  <div class="day-header">
+    <div>
+      <div class="day-label">Day 1 &#183; Friday</div>
+      <div class="day-title">Arrive &#8594; Old Delhi &#8594; Red Fort &#8594; Chandni Chowk &#8594; CP Night</div>
+      <div class="day-theme">The most sensory day of the trip &#183; Old Delhi on foot &#183; Evening at Connaught Place</div>
+    </div>
+    <div class="day-badge">Day 1</div>
+  </div>
+
+  <div class="callout callout-metro">
+    <div class="callout-icon">&#128647;</div>
+    <div><strong>Metro note for Day 1:</strong> From most CP hotels, take the <strong>Yellow Line to Chandni Chowk station</strong> &#8212; 8 min, &#8377;30. Red Fort is a 10 min walk from the exit. Old Delhi&#8217;s lanes are too congested for cabs on a Friday afternoon &#8212; walk and use cycle rickshaws (&#8377;30&#8211;50) inside the lanes. Get your Tourist Card first thing at New Delhi metro station.</div>
+  </div>
+
+  <div class="block morning">
+    <div class="block-header"><div class="block-icon">&#127749;&#65039;</div><div class="block-label">Morning</div></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">9:00</div>
+        <div class="tl-content">
+          <div class="tl-title">Arrive &#183; Check-in &#183; Buy Metro Tourist Card</div>
+          <div class="tl-desc">Check in, drop bags. Walk to the nearest metro station and <strong>buy the Delhi Metro Tourist Card</strong> (&#8377;200 refundable deposit + &#8377;100 top-up). Unlimited rides for 3 days. You&#8217;ll use it every single day &#8212; do this before anything else.</div>
+          <div class="chips"><span class="chip chip-transport">&#128647; Buy Tourist Card first</span><span class="chip chip-tip">&#128179; &#8377;200 deposit is refundable</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">9:45</div>
+        <div class="tl-content">
+          <div class="tl-title">&#129371; Breakfast &#183; Nathu&#8217;s Sweets &#183; Bengali Market</div>
+          <div class="tl-desc">Delhi institution since 1939. <strong>10 min walk from CP.</strong> Order bedmi aloo (puri with tangy potato curry), halwa puri, or stuffed kachori. A proper North Indian breakfast &#8212; filling, cheap, authentic. Gets crowded by 10 AM so arrive sharp.</div>
+          <div class="chips"><span class="chip chip-food">&#127828; Nathu&#8217;s &#8212; bedmi aloo</span><span class="chip chip-warn">&#9200;&#65039; Before 10 AM</span><span class="chip chip-tip">&#8987;&#65039; 30&#8211;40 min</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">10:30</div>
+        <div class="tl-content">
+          <div class="tl-title">&#128647; Metro to Chandni Chowk &#183; Yellow Line</div>
+          <div class="tl-desc">New Delhi station &#8594; Chandni Chowk station. <strong>8 min, &#8377;30.</strong> Exit Gate 3 &#8212; Red Fort is straight ahead. Don&#8217;t Ola this &#8212; Old Delhi Friday traffic is genuinely immovable by road.</div>
+          <div class="chips"><span class="chip chip-transport">&#128647; Yellow Line &#8594; Chandni Chowk</span><span class="chip chip-tip">8 min &#183; &#8377;30</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">11:00</div>
+        <div class="tl-content">
+          <div class="tl-title">&#127963;&#65039; Red Fort &#183; Explore</div>
+          <div class="tl-desc">Shah Jahan&#8217;s 17th-century sandstone fortress. Entry &#8377;35. <strong>Must-see inside:</strong> Diwan-i-Aam, Diwan-i-Khas (where the Peacock Throne stood), Rang Mahal, and the Lahore Gate. <strong>Hire a guide at the entrance (&#8377;250&#8211;300)</strong> &#8212; the history spans 400 years and a guide makes the fort come alive. Spend 1.5 hrs here comfortably.</div>
+          <div class="chips"><span class="chip chip-tip">&#127915;&#65039; Entry &#8377;35/person</span><span class="chip chip-tip">&#128104; Guide &#8377;250 &#8212; recommended</span><span class="chip chip-tip">&#8987;&#65039; 1.5 hrs</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block afternoon">
+    <div class="block-header"><div class="block-icon">&#9728;&#65039;</div><div class="block-label">Afternoon</div></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">1:00</div>
+        <div class="tl-content">
+          <div class="tl-title">&#127860; Lunch &#183; Karim&#8217;s &#183; Gali Kababian</div>
+          <div class="tl-desc"><strong>5 min walk from Red Fort.</strong> Karim&#8217;s has been feeding Delhi since 1913 &#8212; Mughal-style meat cooking, unchanged recipes. Order the Mutton Burra Kebab, Dal Gosht, and Sheermal bread. One of the most historically significant meals you&#8217;ll eat in India. Old, cramped, perfect. <strong>Carry cash.</strong></div>
+          <div class="chips"><span class="chip chip-food">&#129366; Karim&#8217;s &#8212; Mutton Burra Kebab</span><span class="chip chip-warn">&#128181; Cash only</span><span class="chip chip-tip">&#8987;&#65039; 1 hr</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">2:30</div>
+        <div class="tl-content">
+          <div class="tl-title">&#128332; Jama Masjid &#183; Visit + Minaret Climb</div>
+          <div class="tl-desc"><strong>5 min walk from Karim&#8217;s.</strong> India&#8217;s largest mosque, built by Shah Jahan in 1656. Climb the south minaret (&#8377;100) for the best bird&#8217;s-eye view of Old Delhi &#8212; rooftops, lanes, Red Fort in the distance. <strong>Dress code strictly enforced &#8212; no shorts, cover shoulders.</strong> Go outside prayer times.</div>
+          <div class="chips"><span class="chip chip-tip">&#127970;&#65039; Minaret climb &#8377;100</span><span class="chip chip-warn">&#128087; Strict dress code</span><span class="chip chip-tip">&#8987;&#65039; 45 min</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">3:30</div>
+        <div class="tl-content">
+          <div class="tl-title">&#127842; Chandni Chowk &#183; Paranthe Wali Gali</div>
+          <div class="tl-desc">Walk the main Chandni Chowk bazaar then duck into <strong>Paranthe Wali Gali</strong> &#8212; a lane dedicated entirely to stuffed parathas since the 1870s. Order the paneer paratha, aloo paratha, and rabri for dessert. Also try the kachori from corner stalls. <strong>The most delicious 500m in India.</strong></div>
+          <div class="chips"><span class="chip chip-food">&#129397; Paranthe Wali Gali</span><span class="chip chip-tip">&#8987;&#65039; 45 min &#8212; go slow</span><span class="chip chip-warn">&#128092; Keep bag in front in crowds</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">5:00</div>
+        <div class="tl-content">
+          <div class="tl-title">&#128647; Metro back to CP &#183; Rest</div>
+          <div class="tl-desc">Chandni Chowk &#8594; New Delhi (Yellow Line, 8 min). Back to hotel. <strong>Shower and rest 1 hr.</strong> You&#8217;ve walked a lot and eaten a lot. The night is long.</div>
+          <div class="chips"><span class="chip chip-transport">&#128647; Chandni Chowk &#8594; New Delhi · 8 min</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block evening">
+    <div class="block-header"><div class="block-icon">&#127748;</div><div class="block-label">Evening &amp; Night</div></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">7:00</div>
+        <div class="tl-content">
+          <div class="tl-title">&#127751; Connaught Place &#183; Evening Walk</div>
+          <div class="tl-desc">CP&#8217;s white Georgian colonnaded circles are beautifully lit at night. Walk the inner and outer circle &#8212; bookstores, Wenger&#8217;s (Delhi&#8217;s oldest bakery, est. 1926), the Central Park. CP on a Friday evening has a great energy. Stop at Wenger&#8217;s for a pastry &#8212; it&#8217;s a ritual.</div>
+          <div class="chips"><span class="chip chip-tip">&#129398; Stop at Wenger&#8217;s for a pastry</span><span class="chip chip-tip">&#8987;&#65039; 45 min walk</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">8:00</div>
+        <div class="tl-content">
+          <div class="tl-title">&#127860; Dinner &#183; Bukhara (splurge) or Al Jawahar (budget)</div>
+          <div class="tl-desc"><strong>Splurge night &#8212; Bukhara, ITC Maurya:</strong> Asia&#8217;s most celebrated Indian restaurant. Dal Bukhara (18-hr slow-cooked black lentils) and Sikandari Raan are legendary. Book 2&#8211;3 days in advance. &#8377;3,000&#8211;4,000/person. Worth it once in your life.<br><br><strong>Budget option &#8212; Al Jawahar, Old Delhi:</strong> Right beside Karim&#8217;s, old-school Mughal cooking, half the price, equal character. &#8377;400&#8211;600/person.</div>
+          <div class="chips"><span class="chip chip-food">&#129366; Bukhara &#8212; book in advance</span><span class="chip chip-food">&#127860; Al Jawahar &#8212; budget gem</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">10:30</div>
+        <div class="tl-content">
+          <div class="tl-title">&#127864; Drinks &#183; PCO Bar &#183; Connaught Place</div>
+          <div class="tl-desc"><strong>Hidden bar &#8212; no signage, enter through a phonebooth.</strong> PCO is one of Delhi&#8217;s most beloved cocktail bars. Small, intimate, masterfully crafted drinks. The Prohibition cocktail menu is brilliant. Perfect Night 1 spot for 2 people &#8212; no loud music, great bartending.</div>
+          <div class="chips"><span class="chip chip-drink">&#127864; PCO Bar &#8212; cocktail bar</span><span class="chip chip-tip">&#128269; Look for the phonebooth entrance</span><span class="chip chip-tip">&#127769; Closes midnight</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-row">
+    <div class="summary-cell"><div class="s-label">Sights</div><div class="s-val">Red Fort &#183; Jama Masjid &#183; Chandni Chowk</div></div>
+    <div class="summary-cell"><div class="s-label">Food</div><div class="s-val">Nathu&#8217;s &#183; Karim&#8217;s &#183; Paranthe Wali Gali</div></div>
+    <div class="summary-cell"><div class="s-label">Night</div><div class="s-val">Bukhara/Al Jawahar &#183; PCO Bar</div></div>
+  </div>
+</div>
+
+<!-- DAY 2 -->
+<div class="day-card">
+  <div class="day-header">
+    <div>
+      <div class="day-label">Day 2 &#183; Saturday</div>
+      <div class="day-title">Qutub Minar &#8594; Humayun&#8217;s Tomb &#8594; Lodhi Garden &#8594; Hauz Khas Night</div>
+      <div class="day-theme">South Delhi heritage trail &#183; Best monuments in one loop &#183; Best night of the trip</div>
+    </div>
+    <div class="day-badge">Day 2</div>
+  </div>
+
+  <div class="callout callout-trek">
+    <div class="callout-icon">&#127963;&#65039;</div>
+    <div><strong>Heritage loop logic:</strong> Qutub Minar (south) &#8594; Humayun&#8217;s Tomb (central south) &#8594; Lodhi Garden (walking distance from Humayun&#8217;s). These three form a near-perfect triangle in South Delhi. Best done by Ola/Uber for this loop &#8212; 15&#8211;25 min apart by road. Total cab cost: &#8377;400&#8211;600. Metro doesn&#8217;t serve all three on a tight schedule.</div>
+  </div>
+
+  <div class="block morning">
+    <div class="block-header"><div class="block-icon">&#127749;&#65039;</div><div class="block-label">Morning</div></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">8:30</div>
+        <div class="tl-content">
+          <div class="tl-title">&#9749; Breakfast &#183; Saravana Bhavan &#183; Connaught Place</div>
+          <div class="tl-desc">Delhi&#8217;s most reliable South Indian breakfast &#8212; masala dosa, idli, filter coffee. <strong>5 min walk from most CP hotels.</strong> Clean, fast, consistent. Good fuel before a monument-heavy morning. Done by 9:15 AM.</div>
+          <div class="chips"><span class="chip chip-food">&#129397; Saravana Bhavan &#8212; dosa + filter coffee</span><span class="chip chip-tip">&#8987;&#65039; 30&#8211;40 min</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">9:30</div>
+        <div class="tl-content">
+          <div class="tl-title">&#128332; Qutub Minar Complex</div>
+          <div class="tl-desc"><strong>~35 min Ola from CP.</strong> India&#8217;s tallest brick minaret at 73m &#8212; built in 1193. Entry &#8377;35. Must-see: Quwwat-ul-Islam Mosque (India&#8217;s oldest), the Iron Pillar (1,600+ years old, has not rusted), Iltutmish&#8217;s Tomb, and Alai Darwaza. <strong>Hire a guide (&#8377;250)</strong> &#8212; 1,000 years of history needs context. 1.5 hrs.</div>
+          <div class="chips"><span class="chip chip-tip">&#127915;&#65039; Entry &#8377;35/person</span><span class="chip chip-tip">&#128104; Guide &#8377;250 &#8212; recommended</span><span class="chip chip-tip">&#8987;&#65039; 1.5 hrs</span><span class="chip chip-tip">&#128303; See the non-rusting Iron Pillar</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">11:30</div>
+        <div class="tl-content">
+          <div class="tl-title">&#127963;&#65039; Humayun&#8217;s Tomb</div>
+          <div class="tl-desc"><strong>~25 min Ola from Qutub.</strong> Built in 1570 &#8212; the first garden-tomb in India and the direct prototype for the Taj Mahal. Entry &#8377;35. The Char Bagh (four-quadrant Persian garden) leading to the mausoleum is one of the most calming spaces in Delhi. Also see: Isa Khan&#8217;s Tomb and the Nila Gumbad. Extraordinary scale and symmetry. 1&#8211;1.5 hrs.</div>
+          <div class="chips"><span class="chip chip-tip">&#127915;&#65039; Entry &#8377;35/person</span><span class="chip chip-tip">&#8987;&#65039; 1&#8211;1.5 hrs</span><span class="chip chip-tip">&#128247; Char Bagh is the best photo spot</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block afternoon">
+    <div class="block-header"><div class="block-icon">&#9728;&#65039;</div><div class="block-label">Afternoon</div></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">1:30</div>
+        <div class="tl-content">
+          <div class="tl-title">&#127860; Lunch &#183; Lodi &#8212; The Garden Restaurant</div>
+          <div class="tl-desc"><strong>Right next to Lodhi Garden.</strong> Beautiful open-air restaurant in a garden setting. Order the Murgh Malai Kebab, Dal Makhani, and Sheermal. More expensive than a dhaba but the setting is magnificent for a Saturday lunch. Good cocktails here too if you want a midday drink.</div>
+          <div class="chips"><span class="chip chip-food">&#127807; Lodi Garden Restaurant</span><span class="chip chip-tip">&#8987;&#65039; 1 hr</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">3:00</div>
+        <div class="tl-content">
+          <div class="tl-title">&#127795; Lodhi Garden &#183; Walk</div>
+          <div class="tl-desc">90 acres of manicured lawns dotted with 15th-century Lodi Dynasty tombs. One of Delhi&#8217;s most peaceful spaces. Walk the inner path through Mohammed Shah&#8217;s Tomb, Sikander Lodi&#8217;s Tomb, the Bara Gumbad. <strong>The Lodhi Art District murals</strong> are on the walls just outside the south entrance &#8212; 15-min walk along Lodhi Colony, genuinely striking street art. 1 hr total.</div>
+          <div class="chips"><span class="chip chip-tip">&#10003; Free entry</span><span class="chip chip-tip">&#127912; Lodhi Art District murals outside</span><span class="chip chip-tip">&#8987;&#65039; 1 hr</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">5:00</div>
+        <div class="tl-content">
+          <div class="tl-title">&#128217; Khan Market &#183; Browse + Coffee</div>
+          <div class="tl-desc"><strong>10 min Ola from Lodhi Garden.</strong> Delhi&#8217;s most upscale neighbourhood market. Best bookshop: Bahri Sons (since 1945). <strong>Cafe Turtle above Full Circle bookshop</strong> &#8212; great spot to decompress before the evening. Browse for 45 min, then head back to hotel to freshen up for Hauz Khas.</div>
+          <div class="chips"><span class="chip chip-food">&#9749; Cafe Turtle above Full Circle Books</span><span class="chip chip-tip">&#128218; Bahri Sons &#8212; best bookshop in Delhi</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">6:30</div>
+        <div class="tl-content">
+          <div class="tl-title">Hotel &#183; Rest &#183; Freshen up</div>
+          <div class="tl-desc">Tonight is Hauz Khas Village &#8212; the best evening of the trip. Rest 45 min, change, head out by 7:30 PM.</div>
+          <div class="chips"><span class="chip chip-warn">&#128564; Rest before HKV &#8212; long night ahead</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block evening">
+    <div class="block-header"><div class="block-icon">&#127751;</div><div class="block-label">Evening &amp; Night</div></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">7:30</div>
+        <div class="tl-content">
+          <div class="tl-title">&#129420; Hauz Khas Village &#183; Pre-drinks + Views</div>
+          <div class="tl-desc"><strong>~20 min Ola from CP.</strong> The medieval Hauz Khas reservoir and 14th-century ruins are surrounded by Delhi&#8217;s most atmospheric bar cluster. Start at the <strong>rooftop of Raasta or Unplugged Courtyard</strong> &#8212; both have views over the lake and ruins. <strong>Arrive before 8 PM</strong> to get the views before it fills up.</div>
+          <div class="chips"><span class="chip chip-drink">&#127749;&#65039; Raasta &#8212; lake view rooftop</span><span class="chip chip-warn">&#9888;&#65039; Arrive before 8 PM for views</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">8:30</div>
+        <div class="tl-content">
+          <div class="tl-title">&#127860; Dinner &#183; Hauz Khas Social or Gunpowder</div>
+          <div class="tl-desc"><strong>Option A &#8212; Hauz Khas Social:</strong> Split-level space, excellent cocktails, buzzing Saturday crowd, good food menu. Order the Butter Chicken Quesadilla and any seasonal cocktail. Perfect lively Saturday night.<br><br><strong>Option B &#8212; Gunpowder:</strong> Quieter and more intimate, phenomenal South Indian-Kerala food. Crab roast, appam, pork vindaloo. Better for conversation.</div>
+          <div class="chips"><span class="chip chip-food">&#127867; HKV Social &#8212; lively Saturday vibes</span><span class="chip chip-food">&#129408; Gunpowder &#8212; intimate Kerala feast</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">10:30</div>
+        <div class="tl-content">
+          <div class="tl-title">&#127925; Late Night &#183; Raasta or Kitty Su</div>
+          <div class="tl-desc"><strong>Raasta (HKV):</strong> Reggae bar, great music, outdoor seating, open till 1 AM. Walk there from Social/Gunpowder.<br><br><strong>Kitty Su (The Lalit Hotel):</strong> Delhi&#8217;s most legendary dance floor, best DJs on Saturdays. 30 min Ola from HKV. Opens midnight, peaks 1 AM. Book a table in advance if you want it.</div>
+          <div class="chips"><span class="chip chip-drink">&#127926; Raasta &#8212; reggae till 1 AM</span><span class="chip chip-drink">&#128131; Kitty Su &#8212; Delhi&#8217;s best club</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-row">
+    <div class="summary-cell"><div class="s-label">Heritage</div><div class="s-val">Qutub &#183; Humayun&#8217;s &#183; Lodhi</div></div>
+    <div class="summary-cell"><div class="s-label">Food stops</div><div class="s-val">Saravana &#183; Lodi Restaurant &#183; HKV Social</div></div>
+    <div class="summary-cell"><div class="s-label">Night</div><div class="s-val">Hauz Khas Village &#183; Raasta</div></div>
+  </div>
+</div>
+
+<!-- DAY 3 -->
+<div class="day-card">
+  <div class="day-header">
+    <div>
+      <div class="day-label">Day 3 &#183; Sunday</div>
+      <div class="day-title">India Gate &#8594; Dilli Haat &#8594; Akshardham &#8594; Depart</div>
+      <div class="day-theme">Easy last day &#183; Open lawns &#183; Crafts + food &#183; Adjust pace to your departure</div>
+    </div>
+    <div class="day-badge">Day 3</div>
+  </div>
+
+  <div class="callout callout-warn">
+    <div class="callout-icon">&#128678;</div>
+    <div><strong>Departure note:</strong> Adjust Day 3 pace to your departure. <strong>IGI Airport is 18&#8211;25 km from CP</strong> &#8212; 45 min normal traffic, 90 min+ during peak Sunday evening. If flying/training before 6 PM, compress the day and leave by 3 PM. Airport Express Metro from New Delhi station reaches T3 in 20 min (&#8377;60) &#8212; faster than any cab.</div>
+  </div>
+
+  <div class="block morning">
+    <div class="block-header"><div class="block-icon">&#127749;&#65039;</div><div class="block-label">Morning</div></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">8:00</div>
+        <div class="tl-content">
+          <div class="tl-title">Wake up &#183; Checkout &#183; Leave bags at reception</div>
+          <div class="tl-desc">Check out, store bags. Take only a daypack. Grab a quick breakfast at the hotel or the nearest dhaba &#8212; last morning in Delhi.</div>
+          <div class="chips"><span class="chip chip-tip">&#129523; Bags at reception till departure</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">9:00</div>
+        <div class="tl-content">
+          <div class="tl-title">&#127828; Breakfast &#183; Cafe Lota &#183; National Crafts Museum</div>
+          <div class="tl-desc"><strong>~15 min Ola from CP, near India Gate.</strong> One of Delhi&#8217;s most beautiful cafe settings &#8212; inside the National Crafts Museum grounds, open-air, bougainvillea-covered walls. Order the Rajasthani thali breakfast, poha, or ghee toast. Relaxed Sunday morning. One of the genuinely lovely spots in the city.</div>
+          <div class="chips"><span class="chip chip-food">&#127846; Cafe Lota &#8212; beautiful garden setting</span><span class="chip chip-tip">&#8987;&#65039; 45 min</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">10:00</div>
+        <div class="tl-content">
+          <div class="tl-title">&#127963;&#65039; India Gate + Kartavya Path &#183; Walk</div>
+          <div class="tl-desc"><strong>5 min Ola from Cafe Lota.</strong> The 42-metre war memorial (1931). The Kartavya Path from India Gate to Rashtrapati Bhavan is Delhi&#8217;s grandest boulevard &#8212; <strong>best appreciated on a Sunday when it&#8217;s largely car-free.</strong> Walk the full stretch, see the new Parliament building and the imposing Central Vista. The Amar Jawan Jyoti burns at the base. Completely free.</div>
+          <div class="chips"><span class="chip chip-tip">&#10003; Free &#183; Sunday = car-free promenade</span><span class="chip chip-tip">&#128247; Best photo stretch in Delhi</span><span class="chip chip-tip">&#8987;&#65039; 45 min</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">11:00</div>
+        <div class="tl-content">
+          <div class="tl-title">&#127912; Dilli Haat &#183; INA</div>
+          <div class="tl-desc"><strong>15 min Ola from India Gate.</strong> Open-air crafts bazaar where artisans from every Indian state sell traditional crafts in permanent stalls &#8212; Madhubani paintings, Kashmiri pashminas, Manipuri shawls, Dokra figurines, Kerala spices. Entry &#8377;100. <strong>Authentic, mostly fixed prices, no reproductions.</strong> The best place to buy gifts in Delhi. State food stalls inside &#8212; try the Nagaland pork or Kerala fish curry stall for lunch.</div>
+          <div class="chips"><span class="chip chip-tip">&#127915;&#65039; Entry &#8377;100</span><span class="chip chip-tip">&#128717;&#65039; Authentic crafts, fixed prices</span><span class="chip chip-food">&#127798; State food stalls inside &#8212; try Nagaland pork</span><span class="chip chip-tip">&#8987;&#65039; 1.5 hrs</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block afternoon">
+    <div class="block-header"><div class="block-icon">&#9728;&#65039;</div><div class="block-label">Afternoon</div></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">1:00</div>
+        <div class="tl-content">
+          <div class="tl-title">&#127860; Lunch &#183; Dilli Haat stalls or Sagar Ratna</div>
+          <div class="tl-desc"><strong>Option A &#8212; Eat inside Dilli Haat:</strong> Each state has a food stall. Goa, Maharashtra, and Nagaland stalls are consistently great. Fun, cheap, regional.<br><br><strong>Option B &#8212; Sagar Ratna, Defence Colony:</strong> 10 min Ola. Classic South Indian &#8212; arguably Delhi&#8217;s best masala dosa. Clean, reliable, beloved since 1982.</div>
+          <div class="chips"><span class="chip chip-food">&#127860; Dilli Haat stalls &#8212; eat regional India</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">2:30</div>
+        <div class="tl-content">
+          <div class="tl-title">&#128565; Akshardham Temple &#183; Optional</div>
+          <div class="tl-desc"><strong>~20 min metro (Blue Line &#8594; Akshardham station).</strong> One of the world&#8217;s largest Hindu temples. The marble monument has 234 ornately carved pillars and 148 elephants around the base. <strong>Free entry to the main complex.</strong> No phones inside &#8212; leave at the cloak room. The evening light show at 7:45 PM is spectacular but only fits if you&#8217;re departing very late. <strong>Skip entirely if departing before 6 PM.</strong></div>
+          <div class="chips"><span class="chip chip-tip">&#10003; Free entry to main monument</span><span class="chip chip-warn">&#128245; No phones inside</span><span class="chip chip-tip">&#8987;&#65039; 1.5&#8211;2 hrs</span><span class="chip chip-warn">&#9200;&#65039; Skip if departing before 6 PM</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">5:00</div>
+        <div class="tl-content">
+          <div class="tl-title">Hotel &#183; Pick up luggage &#183; Last street chai</div>
+          <div class="tl-desc">Collect bags from hotel. <strong>Have one last kulhad chai from any street stall near the hotel &#8212; &#8377;15, non-negotiable.</strong> Delhi&#8217;s street chai is one of the great pleasures of Indian travel. Then head to your departure point.</div>
+          <div class="chips"><span class="chip chip-food">&#9749; Last street chai &#8212; &#8377;15</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">5:30</div>
+        <div class="tl-content">
+          <div class="tl-title">&#128661; Head to Airport / Railway Station</div>
+          <div class="tl-desc"><strong>Airport:</strong> Take the Airport Express Metro from New Delhi station &#8212; 20 min, &#8377;60 to T3. Leave by 5:30 PM for an 8 PM flight. <strong>Train:</strong> New Delhi (NDLS) or Hazrat Nizamuddin (NZM) for southbound trains &#8212; both 15 min from CP by auto.</div>
+          <div class="chips"><span class="chip chip-transport">&#128647; Airport Express from New Delhi Stn &#8212; 20 min</span><span class="chip chip-transport">&#128650; NDLS or Nizamuddin for trains</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-row">
+    <div class="summary-cell"><div class="s-label">Final sights</div><div class="s-val">India Gate &#183; Dilli Haat &#183; Akshardham</div></div>
+    <div class="summary-cell"><div class="s-label">Food stops</div><div class="s-val">Cafe Lota &#183; Dilli Haat stalls &#183; chai</div></div>
+    <div class="summary-cell"><div class="s-label">Take home</div><div class="s-val">Dilli Haat crafts &#183; spices &#183; memories</div></div>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div class="tips-section">
+  <h3>&#128273; Essential Tips</h3>
+  <div class="tips-grid">
+    <div class="tip-item">
+      <strong>&#128647; Master the Delhi Metro</strong>
+      Buy the Tourist Card (&#8377;300 per person for 3 days) on Day 1 at any station. Yellow Line: Old Delhi &#8596; CP. Blue Line: Akshardham, East Delhi. Violet Line: South Delhi (Hauz Khas area). Airport Express: New Delhi &#8594; T3 in 20 min (&#8377;60). Faster than every Ola during peak hours &#8212; use it by default and save Ola for nights and last-mile.
+    </div>
+    <div class="tip-item">
+      <strong>&#127842; Street food strategy</strong>
+      Paranthe Wali Gali, Chandni Chowk&#8217;s jalebi wallas, Bengali Market chaat, and CP&#8217;s roasted corn are all must-eats. Delhi street food is safe at high-turnover places with fresh oil &#8212; follow the queue. Carry hand sanitiser. Avoid pre-cut fruit at roadside stalls. The unspoken rule: if locals are standing there eating, it&#8217;s good.
+    </div>
+    <div class="tip-item">
+      <strong>&#127963;&#65039; Monument hacks</strong>
+      All ASI monuments (Red Fort, Qutub, Humayun&#8217;s) are &#8377;35 for Indian citizens &#8212; carry your ID. Hire a guide at each (&#8377;200&#8211;300 for 1.5 hrs) &#8212; 500&#8211;1,000 years of layered history is incomprehensible without context. Visit before 11 AM &#8212; emptier and cooler by 5&#8211;8 degrees. Saturday Qutub, Sunday Red Fort both have larger crowds &#8212; compensate by arriving sharp at opening.
+    </div>
+    <div class="tip-item">
+      <strong>&#127777;&#65039; Delhi weather &#8212; plan for your dates</strong>
+      Summer (Apr&#8211;Jun): 38&#8211;45&#176;C. Start all outdoor sights before 10 AM, rest indoors 1&#8211;4 PM strictly. Monsoon (Jul&#8211;Sep): 28&#8211;33&#176;C, afternoon showers &#8212; carry umbrella, monuments less crowded, gardens lush and beautiful. Winter (Nov&#8211;Feb): mornings ~8&#8211;12&#176;C, afternoons perfect. The itinerary works year-round &#8212; just adjust your start times.
+    </div>
+    <div class="tip-item">
+      <strong>&#128092; Safety in Old Delhi</strong>
+      Chandni Chowk and Jama Masjid lanes are genuinely dense on weekends. Keep bag zipped, in front of you at all times. Keep phones in pockets, not hands, while walking bazaars. Use cycle rickshaws inside the lanes &#8212; they know every shortcut and &#8377;50 is a bargain for the maze. Friday near Jama Masjid after 12 PM prayer gets very thick &#8212; time your visit for before noon.
+    </div>
+    <div class="tip-item">
+      <strong>&#127968; Best hotel zones</strong>
+      <strong>Budget:</strong> Paharganj &#8212; &#8377;1,200&#8211;2,000/night &#8226; Moustache Hostel or FabHotel near New Delhi station. <strong>Mid:</strong> Connaught Place area &#8212; &#8377;2,500&#8211;4,500/night &#8226; Bloom Hotel CP or ibis New Delhi. <strong>Comfort:</strong> Lutyen&#8217;s Delhi/Khan Market &#8212; &#8377;6,000&#8211;12,000 &#8226; The Lodhi or Leela Palace. <strong>CP area is the best all-round for 3 days</strong> &#8212; metro access, central location, and near PCO Bar.
+    </div>
+  </div>
+</div>
+
+<!-- MAPS -->
+<div class="maps-section">
+  <h3>&#128205; Save All These on Google Maps</h3>
+  <div class="maps-grid">
+    <div class="map-cat">&#127968; Stay (Suggested)</div>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Bloom+Hotel+Connaught+Place+New+Delhi" target="_blank"><span class="mi-icon">&#127968;</span> Bloom Hotel Connaught Place</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=The+Connaught+Hotel+New+Delhi" target="_blank"><span class="mi-icon">&#10024;</span> The Connaught (Mid-range)</a>
+
+    <div class="map-cat">&#128332; Old Delhi &#8212; Day 1</div>
+    <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJc5YQHwriDDkRqoSZCOJiL1Y" target="_blank"><span class="mi-icon">&#127963;&#65039;</span> Red Fort (Lal Qila)</a>
+    <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJrRMgU9riDDkR8GaNcBsWKco" target="_blank"><span class="mi-icon">&#128332;</span> Jama Masjid</a>
+    <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJVzE1YHPiDDkRIONrRLcGXFw" target="_blank"><span class="mi-icon">&#128722;</span> Chandni Chowk</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Paranthe+Wali+Gali+Chandni+Chowk+Delhi" target="_blank"><span class="mi-icon">&#129397;</span> Paranthe Wali Gali</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Karim's+Restaurant+Gali+Kababian+Delhi" target="_blank"><span class="mi-icon">&#129366;</span> Karim&#8217;s</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Nathu's+Sweets+Bengali+Market+Delhi" target="_blank"><span class="mi-icon">&#127828;</span> Nathu&#8217;s Sweets</a>
+
+    <div class="map-cat">&#127963;&#65039; Heritage &#8212; Day 2</div>
+    <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJN4GAACoDDTkRnq3uBJl5rBQ" target="_blank"><span class="mi-icon">&#128332;</span> Qutub Minar</a>
+    <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJf4N4RBoDDTkRuT3LBRwFBjg" target="_blank"><span class="mi-icon">&#127963;&#65039;</span> Humayun&#8217;s Tomb</a>
+    <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJP6iCGk0DDTkReUaSJP8C2as" target="_blank"><span class="mi-icon">&#127795;</span> Lodhi Garden</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Lodhi+Art+District+New+Delhi" target="_blank"><span class="mi-icon">&#127912;</span> Lodhi Art District</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Khan+Market+New+Delhi" target="_blank"><span class="mi-icon">&#128218;</span> Khan Market</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Lodi+Garden+Restaurant+New+Delhi" target="_blank"><span class="mi-icon">&#127807;</span> Lodi Garden Restaurant</a>
+
+    <div class="map-cat">&#127807; Day 3 Sights</div>
+    <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJC28IHbsDDTkR0lBaETirJN4" target="_blank"><span class="mi-icon">&#127963;&#65039;</span> India Gate</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Dilli+Haat+INA+New+Delhi" target="_blank"><span class="mi-icon">&#127912;</span> Dilli Haat (INA)</a>
+    <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJMYBxJqsDDTkRFDjxnfQhBSk" target="_blank"><span class="mi-icon">&#128565;</span> Akshardham Temple</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Cafe+Lota+National+Crafts+Museum+Delhi" target="_blank"><span class="mi-icon">&#9749;</span> Cafe Lota (Crafts Museum)</a>
+
+    <div class="map-cat">&#127869;&#65039; Restaurants</div>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Saravana+Bhavan+Connaught+Place+Delhi" target="_blank"><span class="mi-icon">&#129397;</span> Saravana Bhavan (CP)</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Bukhara+ITC+Maurya+Delhi" target="_blank"><span class="mi-icon">&#129366;</span> Bukhara (ITC Maurya)</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Gunpowder+Restaurant+Hauz+Khas+Delhi" target="_blank"><span class="mi-icon">&#129408;</span> Gunpowder (HKV)</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Hauz+Khas+Social+Delhi" target="_blank"><span class="mi-icon">&#127867;</span> Hauz Khas Social</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Al+Jawahar+Old+Delhi" target="_blank"><span class="mi-icon">&#127860;</span> Al Jawahar (Old Delhi)</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Sagar+Ratna+Defence+Colony+Delhi" target="_blank"><span class="mi-icon">&#129397;</span> Sagar Ratna</a>
+
+    <div class="map-cat">&#127866; Drinks &amp; Nightlife</div>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=PCO+Bar+Connaught+Place+Delhi" target="_blank"><span class="mi-icon">&#127864;</span> PCO Bar</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Raasta+Hauz+Khas+Village+Delhi" target="_blank"><span class="mi-icon">&#127926;</span> Raasta (HKV)</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Kitty+Su+The+Lalit+Delhi" target="_blank"><span class="mi-icon">&#128131;</span> Kitty Su (The Lalit)</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Wenger's+Bakery+Connaught+Place+Delhi" target="_blank"><span class="mi-icon">&#129398;</span> Wenger&#8217;s Bakery (CP)</a>
+
+    <div class="map-cat">&#128649; Transport</div>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=New+Delhi+Railway+Station" target="_blank"><span class="mi-icon">&#128650;</span> New Delhi Station (NDLS)</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Hazrat+Nizamuddin+Railway+Station+Delhi" target="_blank"><span class="mi-icon">&#128650;</span> Nizamuddin Station (NZM)</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Indira+Gandhi+International+Airport+Delhi" target="_blank"><span class="mi-icon">&#9992;&#65039;</span> IGI Airport (T1/T2/T3)</a>
+    <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=New+Delhi+Metro+Airport+Express+Station" target="_blank"><span class="mi-icon">&#128647;</span> Airport Express Metro</a>
+  </div>
+</div>
+
+<!-- COST SECTION -->
+<div class="cost-section">
+  <div class="cost-header">
+    <div class="cost-title-block">
+      <div class="cost-tag">Dynamic Cost Calculator</div>
+      <h3>&#128176; Expected Cost per Person</h3>
+      <div class="cost-subtitle">All figures in &#8377; &#183; 3 days &#183; Dates TBA &#183; Pre-booked items optional &amp; editable</div>
+    </div>
+    <div class="cost-controls">
+      <div class="cost-toggle-wrap">
+        <button class="cost-toggle active" id="btn-budget" onclick="setMode('budget',this)">&#127945; Budget</button>
+        <button class="cost-toggle" id="btn-comfort" onclick="setMode('comfort',this)">&#10024; Comfortable</button>
+        <button class="hint-btn" onclick="document.getElementById('hint-modal').classList.add('open')">&#128161; What&#8217;s different?</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="people-picker-wrap">
+    <div class="people-label-row">
+      <span class="people-label">&#128101; How many people?</span>
+      <span class="people-count-display" id="people-display">2 people</span>
+    </div>
+    <div class="people-pills" id="people-pills"></div>
+    <div class="transport-banner" id="transport-banner"></div>
+  </div>
+
+  <div class="prebooked-wrap">
+    <div class="prebooked-label-row">
+      <div>
+        <div class="prebooked-title">&#128203; Pre-booked Costs</div>
+        <div class="prebooked-sub">Toggle on/off &#183; Edit to your actual paid price &#183; Already confirmed spends</div>
+      </div>
+    </div>
+    <div class="prebooked-grid">
+      <div class="prebooked-item" id="pb-busup">
+        <div class="pb-left">
+          <label class="pb-switch"><input type="checkbox" id="chk-busup" checked onchange="render()"><span class="pb-slider"></span></label>
+          <div class="pb-info">
+            <div class="pb-name">&#9992;&#65039;/&#128650; Travel to Delhi</div>
+            <div class="pb-hint">Per person &#183; one-way</div>
+          </div>
+        </div>
+        <div class="pb-right">
+          <span class="pb-rupee">&#8377;</span>
+          <input class="pb-input" id="val-busup" type="number" value="1500" min="0" oninput="render()">
+        </div>
+      </div>
+      <div class="prebooked-item" id="pb-busdown">
+        <div class="pb-left">
+          <label class="pb-switch"><input type="checkbox" id="chk-busdown" checked onchange="render()"><span class="pb-slider"></span></label>
+          <div class="pb-info">
+            <div class="pb-name">&#9992;&#65039;/&#128650; Return Journey</div>
+            <div class="pb-hint">Per person &#183; return &#183; Day 3</div>
+          </div>
+        </div>
+        <div class="pb-right">
+          <span class="pb-rupee">&#8377;</span>
+          <input class="pb-input" id="val-busdown" type="number" value="1500" min="0" oninput="render()">
+        </div>
+      </div>
+      <div class="prebooked-item pb-full" id="pb-hotel">
+        <div class="pb-left">
+          <label class="pb-switch"><input type="checkbox" id="chk-hotel" checked onchange="render()"><span class="pb-slider"></span></label>
+          <div class="pb-info">
+            <div class="pb-name">&#127968; Hotel &#183; 2 nights &#183; TBD</div>
+            <div class="pb-hint" id="hotel-hint">2 nights &#183; price per room per night &#183; split by 2 per room</div>
+          </div>
+        </div>
+        <div class="pb-right">
+          <span class="pb-rupee">&#8377;</span>
+          <input class="pb-input" id="val-hotel" type="number" value="2200" min="0" oninput="render()">
+          <span class="pb-unit">/room/night</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cost-view" id="cost-body"></div>
+</div>
+
+</div><!-- end days-container -->
+
+<script>
+  function closeHint() { document.getElementById('hint-modal').classList.remove('open'); }
+
+  let currentPeople = 2;
+  let currentMode = 'budget';
+
+  const RATES = {
+    budget: {
+      metroCard: 300,
+      olaPerDay: 400,
+      food: { d1: 900, d2: 750, d3: 500 },
+      drinks: 1200,
+      attrs: 685,
+      snacks: 300,
+      buffer: 500,
+    },
+    comfort: {
+      metroCard: 300,
+      olaPerDay: 1800,
+      food: { d1: 3500, d2: 1400, d3: 900 },
+      drinks: 2800,
+      attrs: 685,
+      snacks: 500,
+      buffer: 800,
+      extras: 800,
+    }
+  };
+
+  function transportBannerText(n) {
+    return `<span class="tb-emoji">&#128647;</span><div><strong>Delhi Metro is your primary transport</strong><div class="tb-logic">${n} person${n>1?'s':''} &nbsp;&middot;&nbsp; Tourist Card &#8377;300/person (&#8377;200 deposit + &#8377;100 top-up) &nbsp;&middot;&nbsp; unlimited rides 3 days</div></div>`;
+  }
+
+  function fmt(n) { return '&#8377;' + Math.round(n).toLocaleString('en-IN'); }
+
+  function getPrebooked(n) {
+    const busUpOn = document.getElementById('chk-busup').checked;
+    const busDownOn = document.getElementById('chk-busdown').checked;
+    const hotelOn = document.getElementById('chk-hotel').checked;
+    const busUpVal = parseFloat(document.getElementById('val-busup').value) || 0;
+    const busDownVal = parseFloat(document.getElementById('val-busdown').value) || 0;
+    const hotelVal = parseFloat(document.getElementById('val-hotel').value) || 0;
+    const rooms = Math.ceil(n / 2);
+    const hotelPP = hotelOn ? (rooms * hotelVal * 2) / n : 0;
+    return {
+      busUpOn, busDownOn, hotelOn,
+      busUpPP: busUpOn ? busUpVal : 0,
+      busDownPP: busDownOn ? busDownVal : 0,
+      hotelPP, rooms,
+      total: (busUpOn ? busUpVal : 0) + (busDownOn ? busDownVal : 0) + hotelPP
+    };
+  }
+
+  function calc(n, mode) {
+    const r = RATES[mode];
+    const isComfort = mode === 'comfort';
+    const metroPP = r.metroCard;
+    const olaPP = (r.olaPerDay * 3) / n;
+    const travelTotal = metroPP + olaPP;
+    const foodPP = r.food.d1 + r.food.d2 + r.food.d3;
+    const drinkPP = r.drinks;
+    const attrPP = r.attrs + Math.round(500 / n);
+    const miscPP = r.snacks + r.buffer + (r.extras || 0);
+    return {
+      metroPP, olaPP, travelTotal, foodPP, drinkPP, attrPP, miscPP,
+      snacks: r.snacks, buffer: r.buffer, extras: r.extras || 0,
+      olaPerDay: r.olaPerDay, mode,
+      estimatedTotal: travelTotal + foodPP + drinkPP + attrPP + miscPP
+    };
+  }
+
+  function render() {
+    const n = currentPeople;
+    const mode = currentMode;
+    const c = calc(n, mode);
+    const pb = getPrebooked(n);
+    const isComfort = mode === 'comfort';
+    const grandTotal = c.estimatedTotal + pb.total;
+
+    document.getElementById('people-display').textContent = n + (n === 1 ? ' person' : ' people');
+    document.getElementById('transport-banner').innerHTML = transportBannerText(n);
+    document.querySelectorAll('.pp').forEach(el => el.classList.toggle('active', +el.dataset.n === n));
+    ['busup','busdown','hotel'].forEach(k => {
+      const chk = document.getElementById('chk-' + k);
+      const item = document.getElementById('pb-' + k);
+      if (item) item.classList.toggle('pb-disabled', !chk.checked);
+    });
+    document.getElementById('hotel-hint').textContent =
+      pb.rooms + ' room' + (pb.rooms > 1 ? 's' : '') + ' x 2 nights / ' + n + ' people = ' + Math.round(pb.hotelPP).toLocaleString('en-IN') + '/person';
+
+    document.getElementById('cost-body').innerHTML = `
+      <div class="estimated-label">
+        <span>&#128202; Estimated On-Trip Costs</span>
+        <span class="est-sub">Calculated for your group size &amp; mode &middot; 3 days</span>
+      </div>
+      <div class="cost-grid">
+        <div class="cost-category">
+          <div class="cost-cat-header">&#128647; Transport</div>
+          <div class="cost-row"><span>Metro Tourist Card (&#8377;300/person, 3-day unlimited)</span><span class="cost-amt">&#8377;300</span></div>
+          <div class="cost-row"><span>${isComfort ? 'Day cab hire' : 'Ola/Uber hops'} &#8377;${c.olaPerDay}/day &times; 3 days &divide; ${n}</span><span class="cost-amt">${fmt(c.olaPP)}</span></div>
+          <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.travelTotal)}</span></div>
+        </div>
+        <div class="cost-category">
+          <div class="cost-cat-header">&#127869;&#65039; Food &middot; 3 Days</div>
+          <div class="cost-row"><span>Day 1 &mdash; Nathu&#8217;s + Karim&#8217;s + ${isComfort ? 'Bukhara' : 'Al Jawahar'}</span><span class="cost-amt">${fmt(RATES[mode].food.d1)}</span></div>
+          <div class="cost-row"><span>Day 2 &mdash; Saravana + Lodi Restaurant + HKV Social</span><span class="cost-amt">${fmt(RATES[mode].food.d2)}</span></div>
+          <div class="cost-row"><span>Day 3 &mdash; Cafe Lota + Dilli Haat stalls + snacks</span><span class="cost-amt">${fmt(RATES[mode].food.d3)}</span></div>
+          <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.foodPP)}</span></div>
+        </div>
+        <div class="cost-category">
+          <div class="cost-cat-header">&#127866; Drinks &middot; 2 Nights</div>
+          <div class="cost-row"><span>Night 1 &mdash; PCO Bar (cocktails)</span><span class="cost-amt">${fmt(isComfort ? 1600 : 700)}</span></div>
+          <div class="cost-row"><span>Night 2 &mdash; Hauz Khas Village + Raasta</span><span class="cost-amt">${fmt(isComfort ? 1200 : 500)}</span></div>
+          <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.drinkPP)}</span></div>
+        </div>
+        <div class="cost-category">
+          <div class="cost-cat-header">&#128508;&#65039; Attractions &amp; Misc</div>
+          <div class="cost-row"><span>Red Fort &#8377;35 + guide &#8377;${Math.round(250/n)}</span><span class="cost-amt">&#8377;${35 + Math.round(250/n)}</span></div>
+          <div class="cost-row"><span>Jama Masjid minaret</span><span class="cost-amt">&#8377;100</span></div>
+          <div class="cost-row"><span>Qutub Minar &#8377;35 + guide &#8377;${Math.round(250/n)}</span><span class="cost-amt">&#8377;${35 + Math.round(250/n)}</span></div>
+          <div class="cost-row"><span>Humayun&#8217;s Tomb &#8377;35</span><span class="cost-amt">&#8377;35</span></div>
+          <div class="cost-row"><span>Dilli Haat entry &#8377;100</span><span class="cost-amt">&#8377;100</span></div>
+          <div class="cost-row"><span>Lodhi Garden, India Gate, Akshardham</span><span class="cost-amt">&#8377;0</span></div>
+          <div class="cost-row"><span>Street chai, pani puri, snacks, water</span><span class="cost-amt">${fmt(c.snacks)}</span></div>
+          ${isComfort ? `<div class="cost-row"><span>Dilli Haat / Khan Market shopping</span><span class="cost-amt">${fmt(c.extras)}</span></div>` : ''}
+          <div class="cost-row"><span>Emergency buffer</span><span class="cost-amt">${fmt(c.buffer)}</span></div>
+          <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.attrPP + c.miscPP)}</span></div>
+        </div>
+      </div>
+      <div class="cost-grand-total">
+        <div class="cgt-breakdown">
+          ${pb.busUpOn || pb.busDownOn || pb.hotelOn ? `
+          <div class="cgt-breakdown-rows">
+            ${pb.busUpOn ? `<div class="cgt-brow"><span>&#9992;&#65039;/&#128650; Travel to Delhi</span><span>${fmt(pb.busUpPP)}</span></div>` : ''}
+            ${pb.busDownOn ? `<div class="cgt-brow"><span>&#9992;&#65039;/&#128650; Return journey</span><span>${fmt(pb.busDownPP)}</span></div>` : ''}
+            ${pb.hotelOn ? `<div class="cgt-brow"><span>&#127968; Hotel (${pb.rooms} room${pb.rooms>1?'s':''} &times; 2 nights)</span><span>${fmt(pb.hotelPP)}</span></div>` : ''}
+            <div class="cgt-brow cgt-brow-sub"><span>Estimated on-trip</span><span>${fmt(c.estimatedTotal)}</span></div>
+          </div>` : ''}
+        </div>
+        <div class="cgt-left">
+          <div class="cgt-label">${isComfort ? '&#10024; Comfortable' : '&#127945; Budget'} &middot; ${n} ${n===1?'Person':'People'} &middot; Per Person</div>
+          <div class="cgt-amount">${fmt(grandTotal)}</div>
+        </div>
+        <div class="cgt-right">
+          <div class="cgt-carry-label">Carry in hand</div>
+          <div class="cgt-carry">${fmt(grandTotal * 1.1)}</div>
+          <div class="cgt-carry-note">+10% buffer</div>
+          <div class="cgt-group-total">Group total: <strong>${fmt(grandTotal * n)}</strong></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function setMode(mode, btn) {
+    currentMode = mode;
+    document.querySelectorAll('.cost-toggle').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const hi = document.getElementById('val-hotel');
+    if (!hi.dataset.edited) hi.value = mode === 'comfort' ? 4000 : 2200;
+    render();
+  }
+
+  function setPeople(n) { currentPeople = n; render(); }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('val-hotel').addEventListener('input', function() { this.dataset.edited = 'true'; });
+  });
+
+  function buildPills() {
+    const wrap = document.getElementById('people-pills');
+    for (let i = 1; i <= 12; i++) {
+      const b = document.createElement('button');
+      b.className = 'pp' + (i === 2 ? ' active' : '');
+      b.dataset.n = i;
+      b.textContent = i;
+      b.onclick = () => setPeople(i);
+      wrap.appendChild(b);
+    }
+  }
+
+  buildPills();
+  render();
+</script>
+</body>
+</html>

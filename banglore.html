@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bangalore Trip — Apr 12–14</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f5ede0;
+    --sand2: #eddfc8;
+    --ocean: #1a4a5c;
+    --ocean-light: #2d7a96;
+    --coral: #e05c3a;
+    --gold: #c9933a;
+    --green: #3a6b4a;
+    --text: #1c1c1c;
+    --muted: #6b6258;
+    --white: #fefaf5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--sand);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ocean);
+    color: var(--white);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -80px; right: -40px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(201,147,58,0.12);
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 64px);
+    line-height: 1.05;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 16px;
+    letter-spacing: 0.5px;
+  }
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* TRANSPORT BAR */
+  .transport-bar {
+    background: var(--ocean-light);
+    color: white;
+    padding: 14px 40px;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .transport-bar strong { font-weight: 500; }
+  .transport-bar .dot { opacity: 0.4; }
+
+  /* DAYS */
+  .days-container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  /* DAY CARD */
+  .day-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+  }
+  .day-header {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid var(--sand2);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .day-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ocean);
+    line-height: 1.2;
+  }
+  .day-theme {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .day-badge {
+    background: var(--ocean);
+    color: white;
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* BLOCKS */
+  .block {
+    border-bottom: 1px solid var(--sand2);
+  }
+  .block:last-child { border-bottom: none; }
+  .block-header {
+    padding: 18px 28px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .block-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .morning .block-icon { background: #fff4e0; }
+  .afternoon .block-icon { background: #e0f0ff; }
+  .evening .block-icon { background: #f0e8ff; }
+  .block-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* TIMELINE */
+  .timeline {
+    padding: 16px 28px 22px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 0 16px;
+    position: relative;
+  }
+  .tl-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 28px;
+    bottom: -4px;
+    width: 1px;
+    background: var(--sand2);
+  }
+  .tl-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 6px;
+    line-height: 1.4;
+    text-align: right;
+  }
+  .tl-dot-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 6px;
+    margin-right: -10px;
+  }
+  .tl-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--ocean-light);
+    flex-shrink: 0;
+    margin-top: 3px;
+    border: 2px solid var(--white);
+    outline: 1px solid var(--ocean-light);
+    position: relative;
+    z-index: 1;
+  }
+  .tl-content {
+    padding: 2px 0 20px 8px;
+  }
+  .tl-title {
+    font-weight: 500;
+    font-size: 14.5px;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+  .tl-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .tl-desc strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* CHIPS */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+  }
+  .chip-food { background: #fff0e6; color: #c9603a; border: 1px solid #f5d5c5; }
+  .chip-transport { background: #e6f0ff; color: #2d5a96; border: 1px solid #c5d5f5; }
+  .chip-tip { background: #e8f5ec; color: #2d6b4a; border: 1px solid #b5dfc5; }
+  .chip-warn { background: #fff8e0; color: #9b7a00; border: 1px solid #f0dfa0; }
+  .chip-drink { background: #f0e6ff; color: #6040a0; border: 1px solid #d5c5f5; }
+
+  /* SPECIAL CALLOUTS */
+  .callout {
+    margin: 0 28px 20px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+  }
+  .callout-trek { background: #e8f4ec; border: 1px solid #b5d9c0; color: #1c4a2c; }
+  .callout-warn { background: #fff8e6; border: 1px solid #f0dfa0; color: #5a4000; }
+  .callout-night { background: #f0e8ff; border: 1px solid #d5c5f5; color: #3a1c6a; }
+  .callout-icon { font-size: 16px; flex-shrink: 0; }
+
+  /* SUMMARY ROW */
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--sand2);
+    border-top: 1px solid var(--sand2);
+  }
+  .summary-cell {
+    background: var(--white);
+    padding: 14px 18px;
+    text-align: center;
+  }
+  .summary-cell .s-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .summary-cell .s-val {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ocean);
+  }
+
+  /* TIPS SECTION */
+  .tips-section {
+    background: var(--ocean);
+    color: white;
+    border-radius: 20px;
+    padding: 28px;
+    margin-top: 0;
+  }
+  .tips-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: var(--gold);
+  }
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .tip-item {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.8);
+  }
+  .tip-item strong {
+    display: block;
+    color: white;
+    font-weight: 500;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+
+  /* MAPS LIST */
+  .maps-section {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+  }
+  .maps-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--ocean);
+    margin-bottom: 18px;
+  }
+  .maps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .map-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    padding: 8px 12px;
+    background: var(--sand);
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.15s, transform 0.1s;
+  }
+  a.map-item:hover {
+    background: var(--sand2);
+    transform: translateY(-1px);
+  }
+  .map-item .mi-icon { font-size: 14px; }
+  .map-cat {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    grid-column: 1/-1;
+    margin-top: 4px;
+    padding-left: 4px;
+  }
+
+  /* COST SECTION */
+  .cost-section {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+  }
+
+  /* PRE-BOOKED SECTION */
+  .prebooked-wrap {
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--sand2);
+    background: var(--white);
+  }
+  body.dark .prebooked-wrap { border-color: #1e2e3e; }
+  .prebooked-label-row { display: flex; align-items: flex-start; margin-bottom: 14px; }
+  .prebooked-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+  .prebooked-sub { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+  .prebooked-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .prebooked-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--sand); border: 1.5px solid var(--sand2); border-radius: 12px;
+    padding: 12px 14px; transition: opacity 0.2s;
+  }
+  body.dark .prebooked-item { background: #0f1c28; border-color: #1e2e3e; }
+  .prebooked-item.pb-full { grid-column: 1 / -1; }
+  .prebooked-item.pb-disabled { opacity: 0.38; }
+  .pb-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .pb-info { min-width: 0; }
+  .pb-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .pb-hint { font-size: 10.5px; color: var(--muted); font-family: 'DM Mono', monospace; margin-top: 2px; }
+  .pb-right {
+    display: flex; align-items: center; gap: 4px;
+    background: var(--white); border: 1px solid var(--sand2);
+    border-radius: 8px; padding: 5px 10px; flex-shrink: 0;
+  }
+  body.dark .pb-right { background: #17222e; border-color: #2a3a4a; }
+  .pb-rupee { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .pb-input {
+    border: none; background: transparent;
+    font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500;
+    color: var(--text); width: 72px; text-align: right; outline: none;
+    -moz-appearance: textfield;
+  }
+  .pb-input::-webkit-outer-spin-button,
+  .pb-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .pb-unit { font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; white-space: nowrap; }
+  .pb-switch { position: relative; display: inline-block; width: 36px; height: 20px; flex-shrink: 0; }
+  .pb-switch input { opacity: 0; width: 0; height: 0; }
+  .pb-slider {
+    position: absolute; inset: 0; background: var(--sand2);
+    border-radius: 20px; cursor: pointer; transition: background 0.2s;
+  }
+  body.dark .pb-slider { background: #2a3a4a; }
+  .pb-slider::before {
+    content: ''; position: absolute;
+    height: 14px; width: 14px; left: 3px; top: 3px;
+    background: white; border-radius: 50%; transition: transform 0.2s;
+  }
+  .pb-switch input:checked + .pb-slider { background: var(--ocean-light); }
+  .pb-switch input:checked + .pb-slider::before { transform: translateX(16px); }
+
+  /* ESTIMATED LABEL */
+  .estimated-label {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    font-size: 13px; font-weight: 500; color: var(--text);
+    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--sand2); flex-wrap: wrap;
+  }
+  body.dark .estimated-label { border-color: #1e2e3e; }
+  .est-sub { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+  /* BREAKDOWN ROWS IN GRAND TOTAL */
+  .cgt-breakdown { width: 100%; margin-bottom: 4px; }
+  .cgt-breakdown-rows {
+    display: flex; flex-direction: column; gap: 4px;
+    background: rgba(255,255,255,0.06); border-radius: 10px;
+    padding: 10px 14px; margin-bottom: 14px;
+  }
+  .cgt-brow {
+    display: flex; justify-content: space-between;
+    font-size: 11.5px; color: rgba(255,255,255,0.6); font-family: 'DM Mono', monospace;
+  }
+  .cgt-brow-sub {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 4px; padding-top: 6px; color: rgba(255,255,255,0.45);
+  }
+
+  @media (max-width: 600px) {
+    .prebooked-grid { grid-template-columns: 1fr; }
+    .prebooked-item.pb-full { grid-column: 1; }
+    .prebooked-wrap { padding: 16px; }
+  }
+  .cost-header {
+    background: linear-gradient(135deg, #1a3a2a 0%, #0f2a38 100%);
+    padding: 28px 28px 24px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .cost-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .cost-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: white;
+    font-weight: 700;
+  }
+  .cost-subtitle {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    font-family: 'DM Mono', monospace;
+  }
+  .cost-controls { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+  .cost-toggle-wrap { display: flex; gap: 8px; }
+  .cost-toggle {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+    border-radius: 100px;
+    padding: 7px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .cost-toggle.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #1a1200;
+    font-weight: 500;
+  }
+
+  /* PEOPLE PICKER */
+  .people-picker-wrap {
+    background: var(--sand);
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--sand2);
+  }
+  body.dark .people-picker-wrap { background: #0f1c28; border-color: #1e2e3e; }
+  .people-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .people-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .people-count-display {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--ocean-light);
+    font-weight: 500;
+  }
+  .people-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .pp {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--sand2);
+    background: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  body.dark .pp { background: #17222e; border-color: #2a3a4a; }
+  .pp:hover { border-color: var(--ocean-light); color: var(--ocean-light); }
+  .pp.active {
+    background: var(--ocean-light);
+    border-color: var(--ocean-light);
+    color: white;
+    transform: scale(1.1);
+  }
+
+  /* SCOOTER BANNER */
+  .scooter-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    border: 1.5px solid var(--ocean-light);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  body.dark .scooter-banner { background: #0a1a28; }
+  .scooter-banner strong { color: var(--ocean-light); font-weight: 500; }
+  .sb-emoji { font-size: 20px; letter-spacing: -2px; flex-shrink: 0; }
+  .sb-logic { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-family: 'DM Mono', monospace; }
+
+  /* COST BODY */
+  .cost-view { padding: 24px 28px; }
+  .cost-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .cost-category {
+    background: var(--sand);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  body.dark .cost-category { background: #0f1c28; }
+  .cost-cat-header {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ocean-light);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--sand2);
+  }
+  body.dark .cost-cat-header { border-color: #1e2e3e; }
+  .cost-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 4px 0;
+    line-height: 1.5;
+  }
+  .cost-row span:first-child { flex: 1; }
+  .cost-amt {
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    color: var(--text);
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .cost-row.sub-total {
+    border-top: 1px solid var(--sand2);
+    margin-top: 6px;
+    padding-top: 8px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  body.dark .cost-row.sub-total { border-color: #1e2e3e; }
+  .cost-row.sub-total .cost-amt { color: var(--ocean-light); }
+
+  /* GRAND TOTAL */
+  .cost-grand-total {
+    margin-top: 20px;
+    background: linear-gradient(135deg, var(--ocean) 0%, #1a4a3a 100%);
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .cgt-left { flex: 1; }
+  .cgt-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 6px;
+  }
+  .cgt-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .cgt-right {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 14px 20px;
+    text-align: right;
+    min-width: 180px;
+  }
+  .cgt-carry-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 4px;
+  }
+  .cgt-carry {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+  }
+  .cgt-carry-note {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    font-family: 'DM Mono', monospace;
+    margin-top: 3px;
+  }
+  .cgt-group-total {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    font-family: 'DM Mono', monospace;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .cgt-group-total strong { color: rgba(255,255,255,0.85); }
+
+  @media (max-width: 600px) {
+    .cost-grid { grid-template-columns: 1fr; }
+    .cost-header { flex-direction: column; }
+    .cgt-amount { font-size: 32px; }
+    .cost-grand-total { flex-direction: column; }
+    .cgt-right { text-align: left; min-width: unset; width: 100%; }
+    .people-picker-wrap { padding: 16px; }
+  }
+
+  body.dark {
+    --sand: #111820;
+    --sand2: #1e2730;
+    --ocean: #0f2a38;
+    --ocean-light: #2d7a96;
+    --coral: #e05c3a;
+    --gold: #d4a44a;
+    --green: #3a6b4a;
+    --text: #e8e0d4;
+    --muted: #8a9aaa;
+    --white: #17222e;
+  }
+  body.dark .hero { background: #091318; }
+  body.dark .day-card { box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+  body.dark .transport-bar { background: #1a4a5c; }
+  body.dark .chip-food { background: #2a1a10; color: #e08060; border-color: #3a2a20; }
+  body.dark .chip-transport { background: #0a1a2a; color: #6ab0e0; border-color: #1a2a3a; }
+  body.dark .chip-tip { background: #0a1a10; color: #6ab080; border-color: #1a2a1a; }
+  body.dark .chip-warn { background: #1a1a00; color: #c0a020; border-color: #2a2a00; }
+  body.dark .chip-drink { background: #1a0a2a; color: #a080e0; border-color: #2a1a3a; }
+  body.dark .callout-trek { background: #0a1a10; border-color: #1a3a20; color: #a0d0b0; }
+  body.dark .callout-warn { background: #1a1500; border-color: #3a2a00; color: #c0a040; }
+  body.dark .callout-night { background: #150a20; border-color: #2a1a35; color: #c0a0e0; }
+  body.dark .morning .block-icon { background: #1a1500; }
+  body.dark .afternoon .block-icon { background: #0a1520; }
+  body.dark .evening .block-icon { background: #150a20; }
+  body.dark .map-item { background: #0f1c28; }
+  body.dark .maps-section { box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+
+  /* DARK MODE TOGGLE */
+  .dm-toggle {
+    position: fixed;
+    top: 16px; right: 16px;
+    z-index: 999;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    border-radius: 100px;
+    padding: 7px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .dm-toggle:hover { background: rgba(0,0,0,0.5); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 36px; }
+    .transport-bar { padding: 12px 20px; }
+    .timeline { padding: 14px 16px 18px; }
+    .block-header { padding: 16px 16px 0; }
+    .day-header { padding: 18px 16px 14px; }
+    .callout { margin: 0 16px 16px; }
+    .summary-row { grid-template-columns: 1fr 1fr 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .maps-grid { grid-template-columns: 1fr; }
+  }
+  /* EXPORT BUTTON */
+  .export-btn {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    z-index: 998;
+    background: var(--coral);
+    color: white;
+    border: none;
+    border-radius: 100px;
+    padding: 12px 22px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(224,92,58,0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .export-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(224,92,58,0.5); }
+
+  /* HINT MODAL */
+  .hint-btn {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.75);
+    border-radius: 100px;
+    padding: 5px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .hint-btn:hover { background: rgba(255,255,255,0.2); }
+  .modal-backdrop {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--white);
+    border-radius: 20px;
+    max-width: 520px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .modal-head {
+    background: linear-gradient(135deg, #1a3a2a 0%, #0f2a38 100%);
+    padding: 22px 24px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-head h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: white;
+    font-weight: 700;
+  }
+  .modal-close {
+    background: rgba(255,255,255,0.1);
+    border: none; color: white;
+    border-radius: 50%; width: 30px; height: 30px;
+    font-size: 16px; cursor: pointer; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .hint-col {
+    background: var(--sand);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  body.dark .hint-col { background: #0f1c28; }
+  .hint-col-head {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ocean);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  body.dark .hint-col-head { color: var(--ocean-light); }
+  .hint-row {
+    display: flex; gap: 10px;
+    font-size: 12px; color: var(--muted);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--sand2);
+    line-height: 1.5;
+  }
+  body.dark .hint-row { border-color: #1e2e3e; }
+  .hint-row:last-child { border-bottom: none; }
+  .hint-row .hcat { width: 90px; flex-shrink: 0; font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--muted); padding-top: 1px; }
+  .hint-row .hval { flex: 1; color: var(--text); }
+
+  /* PRINT STYLES */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .dm-toggle, .export-btn, .modal-backdrop { display: none !important; }
+    .cost-section, .hint-btn { display: none !important; }
+    body { background: white !important; --sand: #f5ede0; --white: #fff; --text: #1c1c1c; --muted: #6b6258; }
+    .hero { padding: 32px 28px 28px; }
+    .days-container { padding: 24px 16px 40px; gap: 24px; max-width: 100%; }
+    .day-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    .tips-section { break-inside: avoid; }
+    .maps-section { break-inside: avoid; }
+    .tl-item { break-inside: avoid; }
+    a.map-item { color: #1c1c1c !important; text-decoration: none; }
+    .transport-bar { background: #1a4a5c !important; }
+    .hero { background: #1a4a5c !important; }
+    .summary-row { break-inside: avoid; }
+    .callout { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<button class="dm-toggle" onclick="document.body.classList.toggle('dark');this.textContent=document.body.classList.contains('dark')?'☀️ Light':'🌙 Dark'">🌙 Dark</button>
+
+<button class="export-btn" onclick="window.print()">📄 Export as PDF</button>
+
+<!-- HINT MODAL -->
+<div class="modal-backdrop" id="hint-modal" onclick="if(event.target===this)closeHint()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h4>🎒 Budget vs ✨ Comfortable</h4>
+      <button class="modal-close" onclick="closeHint()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="hint-col">
+        <div class="hint-col-head">🎒 Budget Mode</div>
+        <div class="hint-row"><span class="hcat">🛵 Scooter</span><span class="hval">₹400/day per scooter — standard rental from local shops near hotel</span></div>
+        <div class="hint-row"><span class="hcat">🏨 Hotel</span><span class="hval">Basic AC room · ₹1,800/night per room · 2 sharing · Treebo/FabHotel/Ginger level</span></div>
+        <div class="hint-row"><span class="hcat">🍽️ Food</span><span class="hval">Darshinis, canteens, iconic budget spots like MTR &amp; Vidyarthi Bhavan · no ordering extras</span></div>
+        <div class="hint-row"><span class="hcat">🍺 Drinks</span><span class="hval">2–3 beers at Toit (₹380 each) · 2 cocktails at The Social · no cocktail upgrades</span></div>
+        <div class="hint-row"><span class="hcat">🌄 Nandi Hills</span><span class="hval">Shared cab ₹2,500 total · book via Ola/Uber outstation the night before</span></div>
+        <div class="hint-row"><span class="hcat">🚗 City rides</span><span class="hval">Walk or Rapido wherever possible · autos only when necessary</span></div>
+      </div>
+      <div class="hint-col">
+        <div class="hint-col-head">✨ Comfortable Mode</div>
+        <div class="hint-row"><span class="hcat">🛵 Scooter</span><span class="hval">₹600/day · better condition bike, cleaner rental · Activa or equivalent</span></div>
+        <div class="hint-row"><span class="hcat">🏨 Hotel</span><span class="hval">Good AC room · ₹3,000/night · ibis / Lemon Tree / Treebo Tryst level · essential in April heat</span></div>
+        <div class="hint-row"><span class="hcat">🍽️ Food</span><span class="hval">Order freely · starters, mains, dessert at all meals · no menu anxiety</span></div>
+        <div class="hint-row"><span class="hcat">🍺 Drinks</span><span class="hval">Full rounds at Toit · cocktails + food at The Social both nights · no limits</span></div>
+        <div class="hint-row"><span class="hcat">🌄 Nandi Hills</span><span class="hval">Comfortable cab ₹3,500 total · book dedicated Ola/Uber outstation</span></div>
+        <div class="hint-row"><span class="hcat">🚗 City rides</span><span class="hval">Ola/Uber freely · no sweating it on scooters during peak hour</span></div>
+        <div class="hint-row"><span class="hcat">🛍️ Extras</span><span class="hval">₹600 for Commercial Street buys, coffee stops, impulse picks</span></div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);text-align:center;font-family:'DM Mono',monospace;">
+        Both modes assume you're sensible — not splurging, not penny-pinching. Just different thresholds.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">📍 Bengaluru, Karnataka</div>
+  <h1>Three Days in<br><em>Bangalore</em></h1>
+  <div class="hero-sub">Apr 12 – 14 &nbsp;·&nbsp; Hotel TBD — suggest: ibis Bengaluru City Centre &nbsp;·&nbsp; 11 PM bus on Apr 14</div>
+  <div class="hero-pills">
+    <span class="pill">🛵 Scooters + Cab trip</span>
+    <span class="pill">🌿 Lalbagh Garden Day 1</span>
+    <span class="pill">🌄 Nandi Hills Sunrise Day 2</span>
+    <span class="pill">🦁 Bannerghatta Safari Day 3</span>
+    <span class="pill">🍺 Toit &amp; The Social — 2 nights out</span>
+  </div>
+</div>
+
+<!-- TRANSPORT BAR -->
+<div class="transport-bar">
+  <strong>🛵 Rent scooters Day 1 morning · Book cab for Nandi Hills the night before</strong>
+  <span class="dot">—</span>
+  <span>Scooters ₹400–600/day · Keep for all 3 days · Nandi Hills cab ~₹2,500–3,500 total (shared)</span>
+  <span class="dot">—</span>
+  <span>Use Rapido / Ola Bike for peak-hour city commuting — don't fight Bangalore traffic on a scooter</span>
+</div>
+
+<!-- MAIN -->
+<div class="days-container">
+
+  <!-- ───────── DAY 1 ───────── -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Day 1 · Saturday · April 12</div>
+        <div class="day-title">Arrive → Lalbagh → MG Road → Toit Brewpub</div>
+        <div class="day-theme">Easy settle-in day · City exploration · ~20 km riding · Sleep early tonight</div>
+      </div>
+      <div class="day-badge">Apr 12</div>
+    </div>
+
+    <!-- MORNING -->
+    <div class="block morning">
+      <div class="block-header">
+        <div class="block-icon">🌅</div>
+        <div class="block-label">Morning</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">8:00</div>
+          <div class="tl-content">
+            <div class="tl-title">Arrive in Bangalore · Check-in</div>
+            <div class="tl-desc">Freshen up. Leave bags if room isn't ready. Take 30 mins to decompress before heading out. Don't rush the first hour — you have the whole day.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">8:45</div>
+          <div class="tl-content">
+            <div class="tl-title">Rent Scooters · Near hotel main road</div>
+            <div class="tl-desc">Rental shops are on almost every main road in the city. Takes 10–15 mins. <strong>Carry DL + Aadhar.</strong> Ask to keep both scooters for all 3 days — saves you renting again. Cost ₹400–600/day each.</div>
+            <div class="chips"><span class="chip chip-transport">🛵 2 scooters needed</span><span class="chip chip-tip">📋 DL + Aadhar</span><span class="chip chip-warn">⚠️ Check brakes before leaving</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">9:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🍳 Breakfast · MTR (Mavalli Tiffin Room) · Lalbagh Road</div>
+            <div class="tl-desc">Bangalore institution since 1924. <strong>Masala dosa, idli, rava idli, kesari bath.</strong> The original MTR on Lalbagh Road is the one to go to — not the franchise outlets. Expect a short queue but it moves fast. <strong>Carry cash — card may not work at the counter.</strong></div>
+            <div class="chips"><span class="chip chip-food">🍽️ MTR Lalbagh Road</span><span class="chip chip-warn">💵 Cash preferred</span><span class="chip chip-tip">⏱️ 30–40 min</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🌿 Lalbagh Botanical Garden · Explore</div>
+            <div class="tl-desc"><strong>~5 min scooter from MTR.</strong> 240-acre garden, peaceful morning walk. Must-see: the Glass House (built in 1889, modelled on London's Crystal Palace), the Lalbagh Lake, rose gardens, and the ancient rock formation near the south entrance. <strong>Hyder Ali's original 18th-century garden layout is still intact.</strong></div>
+            <div class="chips"><span class="chip chip-tip">🎟️ Entry ₹100/person</span><span class="chip chip-tip">⏱️ 1.5–2 hrs</span><span class="chip chip-tip">📸 Best light till 11 AM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AFTERNOON -->
+    <div class="block afternoon">
+      <div class="block-header">
+        <div class="block-icon">☀️</div>
+        <div class="block-label">Afternoon</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">12:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🍽️ Lunch · Shri Udupi Home · Basavanagudi</div>
+            <div class="tl-desc">Classic Udupi vegetarian lunch — thali, sambar rice, payasam. <strong>10 min scooter from Lalbagh.</strong> Cheap, filling, authentic Karnataka cooking. Done by 1:30 PM.</div>
+            <div class="chips"><span class="chip chip-food">🍛 Udupi thali</span><span class="chip chip-tip">⏱️ 45 min</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">2:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🛍️ Commercial Street · Shopping</div>
+            <div class="tl-desc"><strong>~20 min scooter ride.</strong> Bangalore's best street shopping — kurtas, shoes, bags, t-shirts, accessories at 60–70% lower than mall prices. Streets are walkable. Explore Russell Market next door for the local vibe. <strong>Park on the side streets — Commercial Street itself gets very congested.</strong></div>
+            <div class="chips"><span class="chip chip-transport">🛵 Park near Koshy's lane</span><span class="chip chip-tip">⏱️ 1.5 hrs</span><span class="chip chip-tip">💳 Most shops accept UPI</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">4:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🚶 Brigade Road → MG Road Stroll</div>
+            <div class="tl-desc">Walk from Commercial Street to Brigade Road (~8 min walk). Then along MG Road — bookshops, cafés, familiar Bangalore buzz. Good for people-watching. Stop at a bakery or Café Coffee Day for a quick chai break before the evening.</div>
+            <div class="chips"><span class="chip chip-tip">🚶 Walkable stretch</span><span class="chip chip-food">☕ Stop at Koshy's for chai</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">5:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🌊 Ulsoor Lake · Evening walk</div>
+            <div class="tl-desc"><strong>~5 min ride from MG Road.</strong> Quiet evening stroll around the lake. Local joggers, old trees, occasional boat rides. Wind down here for 30–40 mins before heading to Indiranagar. Good golden-hour light.</div>
+            <div class="chips"><span class="chip chip-tip">🌅 Sunset walk</span><span class="chip chip-transport">🛵 5 min from MG Road</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVENING -->
+    <div class="block evening">
+      <div class="block-header">
+        <div class="block-icon">🌆</div>
+        <div class="block-label">Evening &amp; Night</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">7:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🍺 Dinner + Craft Beers · Toit Brewpub · Indiranagar</div>
+            <div class="tl-desc"><strong>~15 min scooter from Ulsoor.</strong> Toit is Bangalore's most beloved craft brewery. Two floors, warm amber lighting, great noise level. <strong>Must try: Toit Weiss, Tintin Toit Red.</strong> Food is solid too — fish and chips, nachos, grilled chicken. This is your Night 1 drinks spot. Arrive early (7 PM) to avoid the 8 PM weekend crowd.</div>
+            <div class="chips"><span class="chip chip-drink">🍺 Toit — best craft beers in BLR</span><span class="chip chip-food">🍟 Food + beers here</span><span class="chip chip-warn">⚠️ Get there before 7:30 PM</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🏨 Back to hotel · Sleep early</div>
+            <div class="tl-desc"><strong>4:30 AM wake-up tomorrow for Nandi Hills.</strong> Non-negotiable. Don't stay out past 10:30 PM tonight. Toit closes around 11 PM anyway. Pre-book the Nandi cab before sleeping — book Ola/Uber Outstation or call a local taxi.</div>
+            <div class="chips"><span class="chip chip-warn">😴 Sleep by 10:30 PM max</span><span class="chip chip-tip">📱 Book Nandi cab NOW</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-cell"><div class="s-label">Riding total</div><div class="s-val">~20 km city</div></div>
+      <div class="summary-cell"><div class="s-label">Food stops</div><div class="s-val">MTR · Udupi Home · Toit</div></div>
+      <div class="summary-cell"><div class="s-label">Lights out</div><div class="s-val">10:30 PM sharp</div></div>
+    </div>
+  </div>
+
+  <!-- ───────── DAY 2 ───────── -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Day 2 · Sunday · April 13</div>
+        <div class="day-title">Nandi Hills Sunrise → Bangalore Palace → The Social</div>
+        <div class="day-theme">The best day of the trip · Sunrise at 6 AM · History in the afternoon · City night out</div>
+      </div>
+      <div class="day-badge">Apr 13</div>
+    </div>
+
+    <div class="callout callout-trek">
+      <div class="callout-icon">🌄</div>
+      <div><strong>Nandi Hills plan:</strong> Hire a dedicated cab (book tonight via Ola Outstation or a local driver). Depart hotel at <strong>4:30 AM sharp</strong> to reach the summit before sunrise (~6:10 AM in April). Distance: ~60 km from the city, 1.5 hrs. <strong>Weekend heads-up:</strong> Karnataka Tourism sometimes limits entry on weekends due to crowds — check online or call ahead. Entry is ₹20/person. Carry: warm layer (it's ~17°C at the top), water, phone charged.</div>
+    </div>
+
+    <!-- MORNING -->
+    <div class="block morning">
+      <div class="block-header">
+        <div class="block-icon">🌅</div>
+        <div class="block-label">Early Morning</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">4:30</div>
+          <div class="tl-content">
+            <div class="tl-title">Depart hotel · Hired cab to Nandi Hills</div>
+            <div class="tl-desc">~60 km via NH648 / Bellary Road. <strong>Roads are empty at this hour</strong> — you'll make it in 1 hour 15 mins easily. Stay awake in the cab, the approach road through the ghats is actually beautiful. Bring a light jacket.</div>
+            <div class="chips"><span class="chip chip-transport">🚗 ~1.25 hrs by cab</span><span class="chip chip-warn">🧥 Carry a light jacket — 17°C at top</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">6:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🌄 Arrive Nandi Hills · Sunrise</div>
+            <div class="tl-desc">Ask the driver to park and wait. Walk up to the summit viewpoint — it's a short walk from the parking. Watch the sunrise over the Deccan Plateau. The valley below fills with a sea of clouds in good weather. <strong>On a clear April morning it's breathtaking.</strong> Walk along the fort ramparts, explore Tipu Sultan's Drop viewpoint (historically eerie), Bhoga Nandeeshwara Temple ruins inside.</div>
+            <div class="chips"><span class="chip chip-tip">📍 Go to Tipu Sultan's Drop viewpoint</span><span class="chip chip-tip">⏱️ Spend 1.5–2 hrs here</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">8:00</div>
+          <div class="tl-content">
+            <div class="tl-title">Descend · Begin drive back to Bangalore</div>
+            <div class="tl-desc">~1.5 hrs back with light Sunday morning traffic. The cab will have you back in the city by 9:30–10:00 AM. Grab a quick chai from a highway dhaba on the way — trust the process.</div>
+            <div class="chips"><span class="chip chip-transport">🚗 Back in BLR by 9:30 AM</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🍳 Brunch · Vidyarthi Bhavan · Basavanagudi</div>
+            <div class="tl-desc"><strong>Bangalore's most iconic breakfast spot since 1943.</strong> The masala dosa here is in a class of its own — crispy, loaded with filling, served on a banana leaf. Expect a queue. <strong>Opens at 6:30 AM; go straight from the drop-off.</strong> Cash only. Done by 11:00 AM.</div>
+            <div class="chips"><span class="chip chip-food">🥞 Vidyarthi Bhavan — legendary dosa</span><span class="chip chip-warn">💵 Cash only</span><span class="chip chip-warn">⏰ Queue expected — worth it</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AFTERNOON -->
+    <div class="block afternoon">
+      <div class="block-header">
+        <div class="block-icon">☀️</div>
+        <div class="block-label">Afternoon</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">11:30</div>
+          <div class="tl-content">
+            <div class="tl-title">Hotel · Rest</div>
+            <div class="tl-desc">You've been up since 4:30 AM. Get back, shower, sleep 1.5–2 hrs. <strong>You need this</strong> — tonight is your evening out and you want energy for it. Don't skip this rest.</div>
+            <div class="chips"><span class="chip chip-warn">😴 REST is mandatory — don't skip</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">1:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🏰 Ride to Bangalore Palace</div>
+            <div class="tl-desc"><strong>~20 min scooter from most hotels.</strong> Tudor-style palace built in 1887 by the Wadiyar dynasty. The interiors are surprisingly grand — armoured halls, stained glass, original furniture. <strong>Entry ₹230/person.</strong> Take a proper tour, ~1.5 hrs comfortably.</div>
+            <div class="chips"><span class="chip chip-tip">🎟️ Entry ₹230/person</span><span class="chip chip-tip">⏱️ 1.5 hrs</span><span class="chip chip-tip">📸 No photos inside galleries</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">3:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🌳 Cubbon Park · Walk &amp; Decompress</div>
+            <div class="tl-desc"><strong>10 min from Bangalore Palace.</strong> 300 acres of green lung in the middle of the city. Walk the main avenue under old rain trees. The Attara Kacheri (red brick High Court building) is visible from the park — great photo backdrop. Relax on a bench for 30 mins.</div>
+            <div class="chips"><span class="chip chip-tip">✅ Free entry</span><span class="chip chip-tip">📸 Attara Kacheri + Cubbon backdrop</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">5:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🏛️ Vidhana Soudha · Photo stop</div>
+            <div class="tl-desc">5 min walk from Cubbon Park. The granite legislative building is one of India's most striking government buildings — <strong>lights up magnificently after dark.</strong> Good photo from the road outside. Come back here at 7 PM too if you want the lit version.</div>
+            <div class="chips"><span class="chip chip-tip">📸 Photo from opposite road</span><span class="chip chip-tip">🌙 Looks better after dark</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">6:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🛵 Indiranagar 12th Main · Evening vibes</div>
+            <div class="tl-desc"><strong>~15 min scooter to Indiranagar.</strong> Bangalore's trendiest neighbourhood. Walk along 12th Main and 100 Feet Road — cafés spilling onto pavements, great food smells, young crowd. Window shop, grab a coffee, feel the city's energy before dinner.</div>
+            <div class="chips"><span class="chip chip-transport">🛵 15 min from Cubbon Park</span><span class="chip chip-food">☕ Stop at Third Wave Coffee</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVENING -->
+    <div class="block evening">
+      <div class="block-header">
+        <div class="block-icon">🌇</div>
+        <div class="block-label">Evening &amp; Night</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">7:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🍹 Dinner + Drinks · The Social · Indiranagar</div>
+            <div class="tl-desc">The Social Indiranagar is one of the best night spots in Bangalore — <strong>industrial-chic space, great cocktail menu, eclectic food, good music.</strong> Order the Bullet Train cocktail, pork ribs, loaded nachos. Usually has live DJ on Sunday nights. This is your proper night out. Arrive before 8 PM for good seating.</div>
+            <div class="chips"><span class="chip chip-drink">🍹 The Social — cocktails + vibe</span><span class="chip chip-food">🍽️ Dinner here too</span><span class="chip chip-tip">🎶 Live DJ on Sundays</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:30</div>
+          <div class="tl-content">
+            <div class="tl-title">Back to hotel</div>
+            <div class="tl-desc">Tomorrow is Bannerghatta safari morning — depart by 9 AM. Don't go too deep into the night. The Social winds down around 11 PM on weekdays anyway.</div>
+            <div class="chips"><span class="chip chip-warn">🕙 Back by 11 PM max</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-night" style="margin-top:0;">
+      <div class="callout-icon">🍺</div>
+      <div><strong>Drinks plan for Sunday night:</strong> Indiranagar evening stroll → The Social for dinner + cocktails. If you want to extend, <strong>Arbor Brewing Company</strong> is 5 min walk from The Social and has excellent craft beers. You could start there for pre-dinner beers and move to Social for food. Both close by midnight.</div>
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-cell"><div class="s-label">Nandi Hills cab</div><div class="s-val">~60 km each way</div></div>
+      <div class="summary-cell"><div class="s-label">Food stops</div><div class="s-val">Vidyarthi Bhavan · Palace · The Social</div></div>
+      <div class="summary-cell"><div class="s-label">Vibe</div><div class="s-val">Sunrise → Heritage → Night out</div></div>
+    </div>
+  </div>
+
+  <!-- ───────── DAY 3 ───────── -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Day 3 · Monday · April 14</div>
+        <div class="day-title">Checkout → Bannerghatta Safari → Cubbon → 11 PM Bus</div>
+        <div class="day-theme">Full day despite checkout · Wildlife in the morning · 11 PM bus · Leave hotel bags by 6 PM</div>
+      </div>
+      <div class="day-badge">Apr 14</div>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-icon">🚌</div>
+      <div><strong>Bus buffer rule:</strong> Your bus is 11 PM from Kempegowda Terminal (Majestic) or wherever your bus departs. Majestic is 20–40 min from most parts of the city. <strong>Be at the terminus by 10:00 PM.</strong> Leave your last location by 9:00 PM. Don't cut it close — auto-rickshaws can be slow finding the right bay.</div>
+    </div>
+
+    <!-- MORNING -->
+    <div class="block morning">
+      <div class="block-header">
+        <div class="block-icon">🌅</div>
+        <div class="block-label">Morning</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">7:30</div>
+          <div class="tl-content">
+            <div class="tl-title">Wake up · Checkout · Leave bags at hotel</div>
+            <div class="tl-desc">Check out of room. <strong>Ask reception to hold your luggage</strong> — they'll store it till 6 PM. You'll pick it up before heading to the bus stand. Don't waste time doing a full pack-out — just separate essentials for the day.</div>
+            <div class="chips"><span class="chip chip-tip">🧳 Leave bags at reception</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">8:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🍳 Breakfast · Nearby darshini or hotel café</div>
+            <div class="tl-desc">Today isn't an iconic-breakfast day — just eat something quick and filling. Any local darshini near the hotel will do: idli-vada, poori, upma. You need to be ready to ride by 9 AM.</div>
+            <div class="chips"><span class="chip chip-food">🍽️ Nearest darshini</span><span class="chip chip-tip">⏱️ 30 min, keep it quick</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">9:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🛵 Depart for Bannerghatta National Park</div>
+            <div class="tl-desc"><strong>~22 km south via Bannerghatta Road · ~45 min–1 hr by scooter.</strong> Road is highway-level till you approach the park — smooth ride. <strong>Monday morning is significantly less crowded than weekends.</strong> Book safari tickets online (KSTDC website or forest.karnataka.gov.in) the day before to skip the queue.</div>
+            <div class="chips"><span class="chip chip-transport">🛵 22 km south via Bannerghatta Rd</span><span class="chip chip-tip">📱 Pre-book safari tickets online</span><span class="chip chip-tip">🕙 Reach by ~10:00 AM</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🦁 Bannerghatta National Park · Safari + Butterfly Park</div>
+            <div class="tl-desc"><strong>Wildlife Safari (₹500/person approx):</strong> Glass-sided buses go through enclosures with lions, tigers, bears, deer, and elephants — surprisingly close-up. <strong>Butterfly Park (₹80):</strong> 1,000+ species of butterflies in an enclosed vivarium — actually stunning. Spend 2 hrs here total.</div>
+            <div class="chips"><span class="chip chip-tip">🎟️ Safari ~₹500/person</span><span class="chip chip-tip">🦋 Butterfly Park ₹80</span><span class="chip chip-tip">⏱️ 2 hrs total</span><span class="chip chip-warn">💵 Carry cash for extras</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AFTERNOON -->
+    <div class="block afternoon">
+      <div class="block-header">
+        <div class="block-icon">☀️</div>
+        <div class="block-label">Afternoon · The Farewell Loop</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">12:15</div>
+          <div class="tl-content">
+            <div class="tl-title">Ride back towards Koramangala</div>
+            <div class="tl-desc">~40 min ride back up. Reach Koramangala by 1 PM. Return scooter to rental point if convenient — otherwise keep till you pick up bags.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">1:15</div>
+          <div class="tl-content">
+            <div class="tl-title">🍽️ Lunch · Meghana Foods · Koramangala</div>
+            <div class="tl-desc"><strong>Bangalore's most famous biryani spot.</strong> Andhra-style dum biryani, served in huge portions. Get there before 1:30 PM — the queue gets long. Order the Chicken Biryani and the Boneless. It's not fancy, but it's genuinely excellent and a Bangalore food rite of passage.</div>
+            <div class="chips"><span class="chip chip-food">🍛 Meghana Foods — iconic biryani</span><span class="chip chip-warn">⏰ Go before 1:30 PM — queue builds fast</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">2:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🌳 Cubbon Park · Final chill</div>
+            <div class="tl-desc">Last relaxed hour. Sit under the old trees. Listen to nothing. You've earned this. Walk the inner path toward the State Library. <strong>Perfect end to the trip before the bus-stand sprint begins.</strong></div>
+            <div class="chips"><span class="chip chip-tip">✅ Free entry</span><span class="chip chip-tip">⏱️ 1 hr</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">4:00</div>
+          <div class="tl-content">
+            <div class="tl-title">Optional: Koshy's · Farewell drink</div>
+            <div class="tl-desc"><strong>St. Mark's Road · 10 min from Cubbon Park.</strong> Bangalore's most beloved old-school restaurant-bar since 1940. Dark wood, ceiling fans, lazy afternoon vibe. <strong>Get a beer or cold coffee and just sit.</strong> Perfect farewell to the city. Nothing hurried.</div>
+            <div class="chips"><span class="chip chip-drink">🍺 Koshy's — Bangalore classic</span><span class="chip chip-tip">⏱️ 45 min max</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">5:30</div>
+          <div class="tl-content">
+            <div class="tl-title">Return Scooters · Pick up Luggage</div>
+            <div class="tl-desc">Return scooters to rental shop. Head to hotel to pick up bags. Double-check everything — chargers, shoes, extra clothing. <strong>Don't leave without checking the hotel room one last time.</strong></div>
+            <div class="chips"><span class="chip chip-tip">🛵 Return scooters by 5:30 PM</span><span class="chip chip-warn">🧳 Check room carefully</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">7:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🍽️ Dinner · VV Puram Food Street or near Majestic</div>
+            <div class="tl-desc"><strong>If you have time:</strong> VV Puram "Thindi Beedi" (Food Street) is 15 min from Majestic — chaat, dosas, masala corn, mirchi bajji. Eat at a stall. <strong>Otherwise:</strong> get dinner at the Kempegowda Terminal food court or a restaurant near your platform. Don't skip dinner — the bus ride is long.</div>
+            <div class="chips"><span class="chip chip-food">🍢 VV Puram Food Street</span><span class="chip chip-tip">⏱️ Eat by 8:30 PM</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🚌 At Kempegowda Bus Terminal · Board Bus</div>
+            <div class="tl-desc">Majestic is large and multi-platform. Get there by 10 PM. Check your platform number in advance on the KSRTC app or your booking confirmation. Grab a last Bangalore coffee from the terminal stalls. <strong>Bus departs at 11 PM.</strong></div>
+            <div class="chips"><span class="chip chip-transport">🚌 11 PM bus departure</span><span class="chip chip-tip">📱 Check platform on KSRTC app</span><span class="chip chip-warn">⏰ Be there by 10 PM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-cell"><div class="s-label">Riding total</div><div class="s-val">~45 km</div></div>
+      <div class="summary-cell"><div class="s-label">Food stops</div><div class="s-val">Darshini · Meghana Foods · Koshy's</div></div>
+      <div class="summary-cell"><div class="s-label">Bus</div><div class="s-val">11:00 PM → Home</div></div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips-section">
+    <h3>🔑 Essential Tips</h3>
+    <div class="tips-grid">
+      <div class="tip-item">
+        <strong>🌄 Nandi Hills — book the cab first</strong>
+        Book your Ola/Uber Outstation (or a known local driver) for Day 2 the night before you arrive. Sunday weekend entry to Nandi Hills can be quota-limited — verify via Karnataka Tourism's website or call the Nandi Hills Forest Office. Depart by 4:30 AM, no later.
+      </div>
+      <div class="tip-item">
+        <strong>🍽️ MTR &amp; Vidyarthi Bhavan — go early</strong>
+        Both are Bangalore institutions with loyal regulars. MTR breakfast rush is 8–10 AM; Vidyarthi Bhavan is 8–11 AM. Arrive as they open. <strong>Both accept only cash</strong> — carry ₹500–800 each. These are not "nice restaurants," they're legends. Worth every bit of effort.
+      </div>
+      <div class="tip-item">
+        <strong>🛵 Avoid peak-hour riding</strong>
+        Bangalore's 8–10 AM and 5–8 PM traffic is genuinely brutal. Plan scooter rides outside these windows — or use Rapido/Ola Bike for those slots. Indiranagar, Koramangala, and MG Road get especially jammed. Stick to parallel roads (CMH Road, 80ft Road, etc.).
+      </div>
+      <div class="tip-item">
+        <strong>🦁 Bannerghatta safari tips</strong>
+        Pre-book online at forest.karnataka.gov.in or the KSTDC website. Monday is significantly less crowded than weekends. The lion and tiger safari is the best — do that first. Butterfly Park is separate; buy the combo ticket. Carries about 2 hrs total.
+      </div>
+      <div class="tip-item">
+        <strong>🌡️ April heat in Bangalore</strong>
+        Daytime is 28–34°C — warm but nothing like coastal Karnataka. Carry a water bottle always. Nandi Hills top will feel refreshingly cool (~17–19°C at sunrise). Commercial Street and Cubbon Park are much more comfortable in the morning. Avoid midday scooter rides.
+      </div>
+      <div class="tip-item">
+        <strong>🏨 Hotel suggestion</strong>
+        <strong>Budget:</strong> ibis Bengaluru City Centre (MG Road/Trinity Metro) — ₹2,500–3,000/night. Great location, clean, reliable. <strong>Comfort:</strong> Lemon Tree Premier, Ulsoor Lake or The Paul (Koramangala) — ₹4,500–6,000/night. Book 1–2 weeks ahead for April as the city fills up on weekends.
+      </div>
+    </div>
+  </div>
+
+  <!-- GOOGLE MAPS LIST -->
+  <div class="maps-section">
+    <h3>📍 Save All These on Google Maps</h3>
+    <div class="maps-grid">
+      <div class="map-cat">🏨 Stay (Suggested)</div>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=ibis+Bengaluru+City+Centre+MG+Road" target="_blank"><span class="mi-icon">🏨</span> ibis Bengaluru City Centre</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Lemon+Tree+Premier+Ulsoor+Lake+Bengaluru" target="_blank"><span class="mi-icon">✨</span> Lemon Tree Premier, Ulsoor Lake</a>
+
+      <div class="map-cat">🌿 Attractions</div>
+      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJYalRwFIUrjsRZ7m4-m8pVj4" target="_blank"><span class="mi-icon">🌿</span> Lalbagh Botanical Garden</a>
+      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJQ8EeATUUrjsRCVv35IjT9A" target="_blank"><span class="mi-icon">🌳</span> Cubbon Park</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Nandi+Hills+Chikkaballapura+Karnataka" target="_blank"><span class="mi-icon">🌄</span> Nandi Hills</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Bangalore+Palace+Vasanth+Nagar+Bengaluru" target="_blank"><span class="mi-icon">🏰</span> Bangalore Palace</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Bannerghatta+National+Park+Bengaluru" target="_blank"><span class="mi-icon">🦁</span> Bannerghatta National Park</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Vidhana+Soudha+Bengaluru" target="_blank"><span class="mi-icon">🏛️</span> Vidhana Soudha</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Ulsoor+Lake+Bengaluru" target="_blank"><span class="mi-icon">🌊</span> Ulsoor Lake</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Commercial+Street+Bengaluru" target="_blank"><span class="mi-icon">🛍️</span> Commercial Street</a>
+
+      <div class="map-cat">🍽️ Restaurants &amp; Cafés</div>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=MTR+Mavalli+Tiffin+Room+Lalbagh+Road+Bengaluru" target="_blank"><span class="mi-icon">🍛</span> MTR (Mavalli Tiffin Room)</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Vidyarthi+Bhavan+Basavanagudi+Bengaluru" target="_blank"><span class="mi-icon">🥞</span> Vidyarthi Bhavan</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Meghana+Foods+Koramangala+Bengaluru" target="_blank"><span class="mi-icon">🍛</span> Meghana Foods</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Koshy's+Restaurant+St+Mark's+Road+Bengaluru" target="_blank"><span class="mi-icon">🍺</span> Koshy's (St. Mark's Rd)</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=VV+Puram+Food+Street+Bengaluru" target="_blank"><span class="mi-icon">🍢</span> VV Puram Food Street</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Shri+Udupi+Home+Basavanagudi+Bengaluru" target="_blank"><span class="mi-icon">🍲</span> Shri Udupi Home</a>
+
+      <div class="map-cat">🍺 Drinks &amp; Nightlife</div>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Toit+Brewpub+Indiranagar+Bengaluru" target="_blank"><span class="mi-icon">🍺</span> Toit Brewpub</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=The+Social+Indiranagar+Bengaluru" target="_blank"><span class="mi-icon">🎶</span> The Social (Indiranagar)</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Arbor+Brewing+Company+Indiranagar+Bengaluru" target="_blank"><span class="mi-icon">🍻</span> Arbor Brewing Company</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Third+Wave+Coffee+Indiranagar+Bengaluru" target="_blank"><span class="mi-icon">☕</span> Third Wave Coffee</a>
+
+      <div class="map-cat">🚌 Transport</div>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Kempegowda+Bus+Terminal+Majestic+Bengaluru" target="_blank"><span class="mi-icon">🚌</span> Kempegowda Bus Terminal (Majestic)</a>
+      <div class="map-item" style="background:transparent;border:none;"></div>
+    </div>
+  </div>
+
+  <!-- COST BREAKDOWN -->
+  <div class="cost-section">
+
+    <!-- HEADER -->
+    <div class="cost-header">
+      <div class="cost-title-block">
+        <div class="cost-tag">Dynamic Cost Calculator</div>
+        <h3>💰 Expected Cost per Person</h3>
+        <div class="cost-subtitle">All figures in ₹ · Pre-booked items are optional &amp; editable</div>
+      </div>
+      <div class="cost-controls">
+        <div class="cost-toggle-wrap">
+          <button class="cost-toggle active" id="btn-budget" onclick="setMode('budget',this)">🎒 Budget</button>
+          <button class="cost-toggle" id="btn-comfort" onclick="setMode('comfort',this)">✨ Comfortable</button>
+          <button class="hint-btn" onclick="document.getElementById('hint-modal').classList.add('open')">💡 What's different?</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PEOPLE PICKER -->
+    <div class="people-picker-wrap">
+      <div class="people-label-row">
+        <span class="people-label">👥 How many people?</span>
+        <span class="people-count-display" id="people-display">3 people</span>
+      </div>
+      <div class="people-pills" id="people-pills"></div>
+      <div class="scooter-banner" id="scooter-banner"></div>
+    </div>
+
+    <!-- PRE-BOOKED SECTION -->
+    <div class="prebooked-wrap">
+      <div class="prebooked-label-row">
+        <div>
+          <div class="prebooked-title">📋 Pre-booked Costs</div>
+          <div class="prebooked-sub">Toggle on/off · Edit to your actual paid price · These are already confirmed spends</div>
+        </div>
+      </div>
+
+      <div class="prebooked-grid">
+
+        <!-- Bus to BLR -->
+        <div class="prebooked-item" id="pb-busup">
+          <div class="pb-left">
+            <label class="pb-switch">
+              <input type="checkbox" id="chk-busup" checked onchange="render()">
+              <span class="pb-slider"></span>
+            </label>
+            <div class="pb-info">
+              <div class="pb-name">🚌 Travel to Bangalore</div>
+              <div class="pb-hint">Per person · one-way</div>
+            </div>
+          </div>
+          <div class="pb-right">
+            <span class="pb-rupee">₹</span>
+            <input class="pb-input" id="val-busup" type="number" value="500" min="0" oninput="render()">
+          </div>
+        </div>
+
+        <!-- Bus home -->
+        <div class="prebooked-item" id="pb-busdown">
+          <div class="pb-left">
+            <label class="pb-switch">
+              <input type="checkbox" id="chk-busdown" checked onchange="render()">
+              <span class="pb-slider"></span>
+            </label>
+            <div class="pb-info">
+              <div class="pb-name">🚌 11 PM Bus Back Home</div>
+              <div class="pb-hint">Per person · return · Apr 14</div>
+            </div>
+          </div>
+          <div class="pb-right">
+            <span class="pb-rupee">₹</span>
+            <input class="pb-input" id="val-busdown" type="number" value="500" min="0" oninput="render()">
+          </div>
+        </div>
+
+        <!-- Hotel -->
+        <div class="prebooked-item pb-full" id="pb-hotel">
+          <div class="pb-left">
+            <label class="pb-switch">
+              <input type="checkbox" id="chk-hotel" checked onchange="render()">
+              <span class="pb-slider"></span>
+            </label>
+            <div class="pb-info">
+              <div class="pb-name">🏨 Hotel · TBD (suggest: ibis BCC)</div>
+              <div class="pb-hint" id="hotel-hint">2 nights · price per room per night · split by 2 per room</div>
+            </div>
+          </div>
+          <div class="pb-right">
+            <span class="pb-rupee">₹</span>
+            <input class="pb-input" id="val-hotel" type="number" value="1800" min="0" oninput="render()">
+            <span class="pb-unit">/room/night</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- COST BODY (estimated costs) -->
+    <div class="cost-view" id="cost-body"></div>
+
+  </div><!-- end cost-section -->
+
+</div><!-- end days-container -->
+
+<script>
+  function closeHint() {
+    document.getElementById('hint-modal').classList.remove('open');
+  }
+
+  let currentPeople = 3;
+  let currentMode = 'budget';
+
+  const RATES = {
+    budget: {
+      scooterPerDay: 400,
+      petrolTotal: 280,
+      cabNandiTotal: 2500,
+      autoMisc: 300,
+      food: { d1: 750, d2: 950, d3: 700 },
+      drinkShared: 0,
+      drinkPerPerson: 1700,
+      coconut: 150,
+      buffer: 400,
+      attractions: 850,
+    },
+    comfort: {
+      scooterPerDay: 600,
+      petrolTotal: 420,
+      cabNandiTotal: 3500,
+      autoMisc: 600,
+      food: { d1: 1100, d2: 1500, d3: 1000 },
+      drinkShared: 0,
+      drinkPerPerson: 2800,
+      coconut: 250,
+      buffer: 600,
+      extras: 600,
+      attractions: 850,
+    }
+  };
+
+  function scooty(n) { return Math.ceil(n / 2); }
+
+  function scooterBannerText(n) {
+    const s = scooty(n);
+    const emojis = ['🛵','🛵🛵','🛵🛵🛵','🛵🛵🛵🛵','🛵🛵🛵🛵🛵','🛵🛵🛵🛵🛵🛵'];
+    const emoji = emojis[Math.min(s - 1, 5)];
+    const logic = n === 1
+      ? 'You ride solo.'
+      : n % 2 === 0
+        ? `${n/s} per scooter — perfectly split.`
+        : `${s-1} scooter${s>2?'s':''} carry 2, one person rides solo.`;
+    return `<span class="sb-emoji">${emoji}</span><div><strong>${s} Scooter${s>1?'s':''} needed</strong><div class="sb-logic">${n} people → ${logic}</div></div>`;
+  }
+
+  function fmt(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+  function getPrebooked(n) {
+    const busUpOn   = document.getElementById('chk-busup').checked;
+    const busDownOn = document.getElementById('chk-busdown').checked;
+    const hotelOn   = document.getElementById('chk-hotel').checked;
+    const busUpVal   = parseFloat(document.getElementById('val-busup').value) || 0;
+    const busDownVal = parseFloat(document.getElementById('val-busdown').value) || 0;
+    const hotelVal   = parseFloat(document.getElementById('val-hotel').value) || 0;
+
+    const rooms = Math.ceil(n / 2);
+    const hotelPP = hotelOn ? (rooms * hotelVal * 2) / n : 0;
+    const busUpPP   = busUpOn   ? busUpVal   : 0;
+    const busDownPP = busDownOn ? busDownVal : 0;
+
+    return {
+      busUpOn, busDownOn, hotelOn,
+      busUpVal, busDownVal, hotelVal,
+      busUpPP, busDownPP, hotelPP,
+      rooms,
+      total: busUpPP + busDownPP + hotelPP
+    };
+  }
+
+  function calc(n, mode) {
+    const r = RATES[mode];
+    const s = scooty(n);
+    const scooterPP   = (s * r.scooterPerDay * 3) / n;
+    const petrolPP    = r.petrolTotal / n;
+    const cabNandiPP  = r.cabNandiTotal / n;
+    const autoPP      = r.autoMisc;
+    const travelTotal = scooterPP + petrolPP + cabNandiPP + autoPP;
+    const foodPP      = r.food.d1 + r.food.d2 + r.food.d3;
+    const drinkPP     = r.drinkPerPerson;
+    const attrPP      = r.attractions;
+    const miscPP      = r.coconut + r.buffer + (r.extras || 0);
+    return {
+      scooterPP, petrolPP, cabNandiPP, autoPP, travelTotal,
+      foodPP,
+      drinkPP,
+      attrPP,
+      miscPP, coconut: r.coconut, buffer: r.buffer, extras: r.extras || 0,
+      scooters: s,
+      scooterDayRate: r.scooterPerDay,
+      cabNandiTotal: r.cabNandiTotal,
+      mode,
+      estimatedTotal: travelTotal + foodPP + drinkPP + attrPP + miscPP
+    };
+  }
+
+  function render() {
+    const n = currentPeople;
+    const mode = currentMode;
+    const c = calc(n, mode);
+    const pb = getPrebooked(n);
+    const isComfort = mode === 'comfort';
+    const grandTotal = c.estimatedTotal + pb.total;
+
+    document.getElementById('people-display').textContent = n + (n === 1 ? ' person' : ' people');
+    document.getElementById('scooter-banner').innerHTML = scooterBannerText(n);
+    document.querySelectorAll('.pp').forEach(el => el.classList.toggle('active', +el.dataset.n === n));
+
+    // grey out pre-booked items when unchecked
+    ['busup','busdown','hotel'].forEach(k => {
+      const chk = document.getElementById('chk-' + k);
+      const item = document.getElementById('pb-' + k);
+      if (item) item.classList.toggle('pb-disabled', !chk.checked);
+    });
+
+    // hotel hint
+    document.getElementById('hotel-hint').textContent =
+      `${pb.rooms} room${pb.rooms>1?'s':''} × 2 nights ÷ ${n} people = ${fmt(pb.hotelPP)}/person`;
+
+    document.getElementById('cost-body').innerHTML = `
+      <div class="estimated-label">
+        <span>📊 Estimated On-Trip Costs</span>
+        <span class="est-sub">These are calculated based on your group size &amp; mode</span>
+      </div>
+      <div class="cost-grid">
+
+        <div class="cost-category">
+          <div class="cost-cat-header">🛵 Local Transport</div>
+          <div class="cost-row">
+            <span>${c.scooters} scooter${c.scooters>1?'s':''} × ₹${c.scooterDayRate}/day × 3 days ÷ ${n}</span>
+            <span class="cost-amt">${fmt(c.scooterPP)}</span>
+          </div>
+          <div class="cost-row">
+            <span>Petrol city riding ~90 km ÷ ${n}</span>
+            <span class="cost-amt">${fmt(c.petrolPP)}</span>
+          </div>
+          <div class="cost-row">
+            <span>Cab to Nandi Hills (₹${c.cabNandiTotal} total ÷ ${n})</span>
+            <span class="cost-amt">${fmt(c.cabNandiPP)}</span>
+          </div>
+          <div class="cost-row">
+            <span>Rapido / auto within city${isComfort ? ' + Ola/Uber freely' : ''}</span>
+            <span class="cost-amt">${fmt(c.autoPP)}</span>
+          </div>
+          <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.travelTotal)}</span></div>
+        </div>
+
+        <div class="cost-category">
+          <div class="cost-cat-header">🍽️ Food · 3 Days</div>
+          <div class="cost-row">
+            <span>Day 1 — MTR + Udupi Home lunch + Toit dinner</span>
+            <span class="cost-amt">${fmt(RATES[mode].food.d1)}</span>
+          </div>
+          <div class="cost-row">
+            <span>Day 2 — Vidyarthi Bhavan + Palace area + The Social</span>
+            <span class="cost-amt">${fmt(RATES[mode].food.d2)}</span>
+          </div>
+          <div class="cost-row">
+            <span>Day 3 — Darshini + Meghana Foods + bus snacks</span>
+            <span class="cost-amt">${fmt(RATES[mode].food.d3)}</span>
+          </div>
+          <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.foodPP)}</span></div>
+        </div>
+
+        <div class="cost-category">
+          <div class="cost-cat-header">🍺 Drinks · 2 Nights</div>
+          <div class="cost-row">
+            <span>Night 1 — Toit Brewpub ${isComfort ? '(premium beers, 3–4 rounds)' : '(3 craft beers)'}</span>
+            <span class="cost-amt">${fmt(isComfort ? 1500 : 1000)}</span>
+          </div>
+          <div class="cost-row">
+            <span>Night 2 — The Social ${isComfort ? '(cocktails + rounds freely)' : '(2 cocktails + chilling)'}</span>
+            <span class="cost-amt">${fmt(isComfort ? 1300 : 700)}</span>
+          </div>
+          <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.drinkPP)}</span></div>
+        </div>
+
+        <div class="cost-category">
+          <div class="cost-cat-header">🗺️ Attractions &amp; Misc</div>
+          <div class="cost-row"><span>Lalbagh Botanical Garden entry</span><span class="cost-amt">₹100</span></div>
+          <div class="cost-row"><span>Bangalore Palace entry</span><span class="cost-amt">₹230</span></div>
+          <div class="cost-row"><span>Bannerghatta Safari (KSTDC)</span><span class="cost-amt">₹500</span></div>
+          <div class="cost-row"><span>Nandi Hills + Butterfly Park</span><span class="cost-amt">₹100</span></div>
+          <div class="cost-row"><span>Street juices, snacks, coconut water</span><span class="cost-amt">${fmt(c.coconut)}</span></div>
+          ${isComfort ? `<div class="cost-row"><span>Commercial St buys / impulse</span><span class="cost-amt">${fmt(c.extras)}</span></div>` : ''}
+          <div class="cost-row"><span>Emergency buffer</span><span class="cost-amt">${fmt(c.buffer)}</span></div>
+          <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.attrPP + c.miscPP)}</span></div>
+        </div>
+
+      </div>
+
+      <!-- GRAND TOTAL -->
+      <div class="cost-grand-total">
+        <div class="cgt-breakdown">
+          ${pb.busUpOn || pb.busDownOn || pb.hotelOn ? `
+          <div class="cgt-breakdown-rows">
+            ${pb.busUpOn   ? `<div class="cgt-brow"><span>🚌 Travel to Bangalore</span><span>${fmt(pb.busUpPP)}</span></div>` : ''}
+            ${pb.busDownOn ? `<div class="cgt-brow"><span>🚌 11 PM bus home</span><span>${fmt(pb.busDownPP)}</span></div>` : ''}
+            ${pb.hotelOn   ? `<div class="cgt-brow"><span>🏨 Hotel (${pb.rooms} room${pb.rooms>1?'s':''})</span><span>${fmt(pb.hotelPP)}</span></div>` : ''}
+            <div class="cgt-brow cgt-brow-sub"><span>Estimated on-trip</span><span>${fmt(c.estimatedTotal)}</span></div>
+          </div>` : ''}
+        </div>
+        <div class="cgt-left">
+          <div class="cgt-label">${isComfort ? '✨ Comfortable' : '🎒 Budget'} · ${n} ${n===1?'Person':'People'} · Per Person</div>
+          <div class="cgt-amount">${fmt(grandTotal)}</div>
+        </div>
+        <div class="cgt-right">
+          <div class="cgt-carry-label">Carry in hand</div>
+          <div class="cgt-carry">${fmt(grandTotal * 1.1)}</div>
+          <div class="cgt-carry-note">+10% buffer</div>
+          <div class="cgt-group-total">Group total: <strong>${fmt(grandTotal * n)}</strong></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function setMode(mode, btn) {
+    currentMode = mode;
+    document.querySelectorAll('.cost-toggle').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    // update default hotel rate based on mode
+    const hotelInput = document.getElementById('val-hotel');
+    if (!hotelInput.dataset.edited) {
+      hotelInput.value = mode === 'comfort' ? 3000 : 1800;
+    }
+    render();
+  }
+
+  function setPeople(n) {
+    currentPeople = n;
+    render();
+  }
+
+  // Mark hotel as manually edited if user changes it
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('val-hotel').addEventListener('input', function() {
+      this.dataset.edited = 'true';
+    });
+  });
+
+  function buildPills() {
+    const wrap = document.getElementById('people-pills');
+    for (let i = 1; i <= 12; i++) {
+      const b = document.createElement('button');
+      b.className = 'pp' + (i === 3 ? ' active' : '');
+      b.dataset.n = i;
+      b.textContent = i;
+      b.onclick = () => setPeople(i);
+      wrap.appendChild(b);
+    }
+  }
+
+  buildPills();
+  render();
+</script>
+</body>
+</html>

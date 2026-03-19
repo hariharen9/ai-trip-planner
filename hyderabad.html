@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyderabad Trip — Jul 15–19</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f5ede0;
+    --sand2: #eddfc8;
+    --ocean: #1a4a5c;
+    --ocean-light: #2d7a96;
+    --coral: #e05c3a;
+    --gold: #c9933a;
+    --green: #3a6b4a;
+    --text: #1c1c1c;
+    --muted: #6b6258;
+    --white: #fefaf5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--sand);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: var(--ocean);
+    color: var(--white);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -80px; right: -40px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(201,147,58,0.12);
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 64px);
+    line-height: 1.05;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 16px;
+    letter-spacing: 0.5px;
+  }
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .transport-bar {
+    background: var(--ocean-light);
+    color: white;
+    padding: 14px 40px;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .transport-bar strong { font-weight: 500; }
+  .transport-bar .dot { opacity: 0.4; }
+
+  .days-container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .day-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+  }
+  .day-header {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid var(--sand2);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .day-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ocean);
+    line-height: 1.2;
+  }
+  .day-theme { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .day-badge {
+    background: var(--ocean);
+    color: white;
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .block { border-bottom: 1px solid var(--sand2); }
+  .block:last-child { border-bottom: none; }
+  .block-header {
+    padding: 18px 28px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .block-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .morning .block-icon { background: #fff4e0; }
+  .afternoon .block-icon { background: #e0f0ff; }
+  .evening .block-icon { background: #f0e8ff; }
+  .block-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .timeline {
+    padding: 16px 28px 22px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 0 16px;
+    position: relative;
+  }
+  .tl-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 28px;
+    bottom: -4px;
+    width: 1px;
+    background: var(--sand2);
+  }
+  .tl-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 6px;
+    line-height: 1.4;
+    text-align: right;
+  }
+  .tl-content { padding: 2px 0 20px 8px; }
+  .tl-title {
+    font-weight: 500;
+    font-size: 14.5px;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+  .tl-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .tl-desc strong { color: var(--text); font-weight: 500; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+  }
+  .chip-food { background: #fff0e6; color: #c9603a; border: 1px solid #f5d5c5; }
+  .chip-transport { background: #e6f0ff; color: #2d5a96; border: 1px solid #c5d5f5; }
+  .chip-tip { background: #e8f5ec; color: #2d6b4a; border: 1px solid #b5dfc5; }
+  .chip-warn { background: #fff8e0; color: #9b7a00; border: 1px solid #f0dfa0; }
+  .chip-drink { background: #f0e6ff; color: #6040a0; border: 1px solid #d5c5f5; }
+
+  .callout {
+    margin: 0 28px 20px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+  }
+  .callout-trek { background: #e8f4ec; border: 1px solid #b5d9c0; color: #1c4a2c; }
+  .callout-warn { background: #fff8e6; border: 1px solid #f0dfa0; color: #5a4000; }
+  .callout-night { background: #f0e8ff; border: 1px solid #d5c5f5; color: #3a1c6a; }
+  .callout-rain { background: #e6f0ff; border: 1px solid #b5cff5; color: #1c2a4a; }
+  .callout-icon { font-size: 16px; flex-shrink: 0; }
+
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--sand2);
+    border-top: 1px solid var(--sand2);
+  }
+  .summary-cell { background: var(--white); padding: 14px 18px; text-align: center; }
+  .summary-cell .s-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .summary-cell .s-val { font-size: 13px; font-weight: 500; color: var(--ocean); }
+
+  .tips-section {
+    background: var(--ocean);
+    color: white;
+    border-radius: 20px;
+    padding: 28px;
+  }
+  .tips-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: var(--gold);
+  }
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tip-item {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.8);
+  }
+  .tip-item strong {
+    display: block;
+    color: white;
+    font-weight: 500;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+
+  .maps-section {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+  }
+  .maps-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--ocean);
+    margin-bottom: 18px;
+  }
+  .maps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .map-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    padding: 8px 12px;
+    background: var(--sand);
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.15s, transform 0.1s;
+  }
+  a.map-item:hover { background: var(--sand2); transform: translateY(-1px); }
+  .map-item .mi-icon { font-size: 14px; }
+  .map-cat {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    grid-column: 1/-1;
+    margin-top: 4px;
+    padding-left: 4px;
+  }
+
+  .cost-section {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+  }
+
+  .prebooked-wrap {
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--sand2);
+    background: var(--white);
+  }
+  body.dark .prebooked-wrap { border-color: #1e2e3e; }
+  .prebooked-label-row { display: flex; align-items: flex-start; margin-bottom: 14px; }
+  .prebooked-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+  .prebooked-sub { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+  .prebooked-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .prebooked-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--sand); border: 1.5px solid var(--sand2); border-radius: 12px;
+    padding: 12px 14px; transition: opacity 0.2s;
+  }
+  body.dark .prebooked-item { background: #0f1c28; border-color: #1e2e3e; }
+  .prebooked-item.pb-full { grid-column: 1 / -1; }
+  .prebooked-item.pb-disabled { opacity: 0.38; }
+  .pb-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .pb-info { min-width: 0; }
+  .pb-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .pb-hint { font-size: 10.5px; color: var(--muted); font-family: 'DM Mono', monospace; margin-top: 2px; }
+  .pb-right {
+    display: flex; align-items: center; gap: 4px;
+    background: var(--white); border: 1px solid var(--sand2);
+    border-radius: 8px; padding: 5px 10px; flex-shrink: 0;
+  }
+  body.dark .pb-right { background: #17222e; border-color: #2a3a4a; }
+  .pb-rupee { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .pb-input {
+    border: none; background: transparent;
+    font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500;
+    color: var(--text); width: 72px; text-align: right; outline: none;
+    -moz-appearance: textfield;
+  }
+  .pb-input::-webkit-outer-spin-button,
+  .pb-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .pb-unit { font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; white-space: nowrap; }
+  .pb-switch { position: relative; display: inline-block; width: 36px; height: 20px; flex-shrink: 0; }
+  .pb-switch input { opacity: 0; width: 0; height: 0; }
+  .pb-slider {
+    position: absolute; inset: 0; background: var(--sand2);
+    border-radius: 20px; cursor: pointer; transition: background 0.2s;
+  }
+  body.dark .pb-slider { background: #2a3a4a; }
+  .pb-slider::before {
+    content: ''; position: absolute;
+    height: 14px; width: 14px; left: 3px; top: 3px;
+    background: white; border-radius: 50%; transition: transform 0.2s;
+  }
+  .pb-switch input:checked + .pb-slider { background: var(--ocean-light); }
+  .pb-switch input:checked + .pb-slider::before { transform: translateX(16px); }
+
+  .estimated-label {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    font-size: 13px; font-weight: 500; color: var(--text);
+    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--sand2); flex-wrap: wrap;
+  }
+  body.dark .estimated-label { border-color: #1e2e3e; }
+  .est-sub { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+  .cgt-breakdown { width: 100%; margin-bottom: 4px; }
+  .cgt-breakdown-rows {
+    display: flex; flex-direction: column; gap: 4px;
+    background: rgba(255,255,255,0.06); border-radius: 10px;
+    padding: 10px 14px; margin-bottom: 14px;
+  }
+  .cgt-brow {
+    display: flex; justify-content: space-between;
+    font-size: 11.5px; color: rgba(255,255,255,0.6); font-family: 'DM Mono', monospace;
+  }
+  .cgt-brow-sub {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 4px; padding-top: 6px; color: rgba(255,255,255,0.45);
+  }
+
+  @media (max-width: 600px) {
+    .prebooked-grid { grid-template-columns: 1fr; }
+    .prebooked-item.pb-full { grid-column: 1; }
+    .prebooked-wrap { padding: 16px; }
+  }
+  .cost-header {
+    background: linear-gradient(135deg, #1a3a2a 0%, #0f2a38 100%);
+    padding: 28px 28px 24px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .cost-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .cost-header h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: white; font-weight: 700; }
+  .cost-subtitle { font-size: 11.5px; color: rgba(255,255,255,0.5); margin-top: 4px; font-family: 'DM Mono', monospace; }
+  .cost-controls { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+  .cost-toggle-wrap { display: flex; gap: 8px; }
+  .cost-toggle {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+    border-radius: 100px;
+    padding: 7px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .cost-toggle.active { background: var(--gold); border-color: var(--gold); color: #1a1200; font-weight: 500; }
+
+  .people-picker-wrap {
+    background: var(--sand);
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--sand2);
+  }
+  body.dark .people-picker-wrap { background: #0f1c28; border-color: #1e2e3e; }
+  .people-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .people-label { font-size: 13px; font-weight: 500; color: var(--text); }
+  .people-count-display { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--ocean-light); font-weight: 500; }
+  .people-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .pp {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--sand2);
+    background: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  body.dark .pp { background: #17222e; border-color: #2a3a4a; }
+  .pp:hover { border-color: var(--ocean-light); color: var(--ocean-light); }
+  .pp.active { background: var(--ocean-light); border-color: var(--ocean-light); color: white; transform: scale(1.1); }
+
+  .scooter-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    border: 1.5px solid var(--ocean-light);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  body.dark .scooter-banner { background: #0a1a28; }
+  .scooter-banner strong { color: var(--ocean-light); font-weight: 500; }
+  .sb-emoji { font-size: 20px; letter-spacing: -2px; flex-shrink: 0; }
+  .sb-logic { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-family: 'DM Mono', monospace; }
+
+  .cost-view { padding: 24px 28px; }
+  .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cost-category { background: var(--sand); border-radius: 14px; padding: 16px; }
+  body.dark .cost-category { background: #0f1c28; }
+  .cost-cat-header {
+    font-size: 12px; font-weight: 500; color: var(--ocean-light);
+    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--sand2);
+  }
+  body.dark .cost-cat-header { border-color: #1e2e3e; }
+  .cost-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 8px; font-size: 12px; color: var(--muted); padding: 4px 0; line-height: 1.5;
+  }
+  .cost-row span:first-child { flex: 1; }
+  .cost-amt {
+    font-family: 'DM Mono', monospace; font-size: 11.5px;
+    color: var(--text); font-weight: 500; white-space: nowrap; flex-shrink: 0;
+  }
+  .cost-row.sub-total {
+    border-top: 1px solid var(--sand2); margin-top: 6px;
+    padding-top: 8px; font-weight: 500; color: var(--text);
+  }
+  body.dark .cost-row.sub-total { border-color: #1e2e3e; }
+  .cost-row.sub-total .cost-amt { color: var(--ocean-light); }
+
+  .cost-grand-total {
+    margin-top: 20px;
+    background: linear-gradient(135deg, var(--ocean) 0%, #1a4a3a 100%);
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .cgt-left { flex: 1; }
+  .cgt-label {
+    font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 6px;
+  }
+  .cgt-amount { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 700; color: var(--gold); line-height: 1; }
+  .cgt-right {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px; padding: 14px 20px; text-align: right; min-width: 180px;
+  }
+  .cgt-carry-label {
+    font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 4px;
+  }
+  .cgt-carry { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: white; }
+  .cgt-carry-note { font-size: 10px; color: rgba(255,255,255,0.4); font-family: 'DM Mono', monospace; margin-top: 3px; }
+  .cgt-group-total {
+    font-size: 11px; color: rgba(255,255,255,0.55); font-family: 'DM Mono', monospace;
+    margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .cgt-group-total strong { color: rgba(255,255,255,0.85); }
+
+  @media (max-width: 600px) {
+    .cost-grid { grid-template-columns: 1fr; }
+    .cost-header { flex-direction: column; }
+    .cgt-amount { font-size: 32px; }
+    .cost-grand-total { flex-direction: column; }
+    .cgt-right { text-align: left; min-width: unset; width: 100%; }
+    .people-picker-wrap { padding: 16px; }
+  }
+
+  body.dark {
+    --sand: #111820;
+    --sand2: #1e2730;
+    --ocean: #0f2a38;
+    --ocean-light: #2d7a96;
+    --coral: #e05c3a;
+    --gold: #d4a44a;
+    --green: #3a6b4a;
+    --text: #e8e0d4;
+    --muted: #8a9aaa;
+    --white: #17222e;
+  }
+  body.dark .hero { background: #091318; }
+  body.dark .day-card { box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+  body.dark .transport-bar { background: #1a4a5c; }
+  body.dark .chip-food { background: #2a1a10; color: #e08060; border-color: #3a2a20; }
+  body.dark .chip-transport { background: #0a1a2a; color: #6ab0e0; border-color: #1a2a3a; }
+  body.dark .chip-tip { background: #0a1a10; color: #6ab080; border-color: #1a2a1a; }
+  body.dark .chip-warn { background: #1a1a00; color: #c0a020; border-color: #2a2a00; }
+  body.dark .chip-drink { background: #1a0a2a; color: #a080e0; border-color: #2a1a3a; }
+  body.dark .callout-trek { background: #0a1a10; border-color: #1a3a20; color: #a0d0b0; }
+  body.dark .callout-warn { background: #1a1500; border-color: #3a2a00; color: #c0a040; }
+  body.dark .callout-night { background: #150a20; border-color: #2a1a35; color: #c0a0e0; }
+  body.dark .callout-rain { background: #0a1020; border-color: #1a2535; color: #90b0d0; }
+  body.dark .morning .block-icon { background: #1a1500; }
+  body.dark .afternoon .block-icon { background: #0a1520; }
+  body.dark .evening .block-icon { background: #150a20; }
+  body.dark .map-item { background: #0f1c28; }
+  body.dark .maps-section { box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+
+  .dm-toggle {
+    position: fixed; top: 16px; right: 16px; z-index: 999;
+    background: rgba(0,0,0,0.35); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15); color: white;
+    border-radius: 100px; padding: 7px 14px;
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .dm-toggle:hover { background: rgba(0,0,0,0.5); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 36px; }
+    .transport-bar { padding: 12px 20px; }
+    .timeline { padding: 14px 16px 18px; }
+    .block-header { padding: 16px 16px 0; }
+    .day-header { padding: 18px 16px 14px; }
+    .callout { margin: 0 16px 16px; }
+    .summary-row { grid-template-columns: 1fr 1fr 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .maps-grid { grid-template-columns: 1fr; }
+  }
+  .export-btn {
+    position: fixed; bottom: 24px; right: 24px; z-index: 998;
+    background: var(--coral); color: white; border: none;
+    border-radius: 100px; padding: 12px 22px;
+    font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500;
+    cursor: pointer; box-shadow: 0 4px 20px rgba(224,92,58,0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .export-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(224,92,58,0.5); }
+
+  .hint-btn {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.75); border-radius: 100px; padding: 5px 12px;
+    font-family: 'DM Mono', monospace; font-size: 11px; cursor: pointer;
+    transition: background 0.2s; display: flex; align-items: center; gap: 5px;
+  }
+  .hint-btn:hover { background: rgba(255,255,255,0.2); }
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55); z-index: 1000;
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--white); border-radius: 20px;
+    max-width: 520px; width: 100%; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .modal-head {
+    background: linear-gradient(135deg, #1a3a2a 0%, #0f2a38 100%);
+    padding: 22px 24px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-head h4 { font-family: 'Playfair Display', serif; font-size: 18px; color: white; font-weight: 700; }
+  .modal-close {
+    background: rgba(255,255,255,0.1); border: none; color: white;
+    border-radius: 50%; width: 30px; height: 30px; font-size: 16px;
+    cursor: pointer; line-height: 1; display: flex; align-items: center; justify-content: center;
+  }
+  .modal-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .hint-col { background: var(--sand); border-radius: 14px; padding: 16px; }
+  body.dark .hint-col { background: #0f1c28; }
+  .hint-col-head {
+    font-size: 13px; font-weight: 600; color: var(--ocean);
+    margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  body.dark .hint-col-head { color: var(--ocean-light); }
+  .hint-row {
+    display: flex; gap: 10px; font-size: 12px; color: var(--muted);
+    padding: 5px 0; border-bottom: 1px solid var(--sand2); line-height: 1.5;
+  }
+  body.dark .hint-row { border-color: #1e2e3e; }
+  .hint-row:last-child { border-bottom: none; }
+  .hint-row .hcat { width: 90px; flex-shrink: 0; font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--muted); padding-top: 1px; }
+  .hint-row .hval { flex: 1; color: var(--text); }
+
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .dm-toggle, .export-btn, .modal-backdrop { display: none !important; }
+    .cost-section, .hint-btn { display: none !important; }
+    body { background: white !important; --sand: #f5ede0; --white: #fff; --text: #1c1c1c; --muted: #6b6258; }
+    .hero { padding: 32px 28px 28px; }
+    .days-container { padding: 24px 16px 40px; gap: 24px; max-width: 100%; }
+    .day-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    .tips-section { break-inside: avoid; }
+    .maps-section { break-inside: avoid; }
+    .tl-item { break-inside: avoid; }
+    a.map-item { color: #1c1c1c !important; text-decoration: none; }
+    .transport-bar { background: #1a4a5c !important; }
+    .hero { background: #1a4a5c !important; }
+    .summary-row { break-inside: avoid; }
+    .callout { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<button class="dm-toggle" onclick="document.body.classList.toggle('dark');this.textContent=document.body.classList.contains('dark')?'☀️ Light':'🌙 Dark'">🌙 Dark</button>
+<button class="export-btn" onclick="window.print()">📄 Export as PDF</button>
+
+<!-- HINT MODAL -->
+<div class="modal-backdrop" id="hint-modal" onclick="if(event.target===this)closeHint()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h4>🎒 Budget vs ✨ Comfortable</h4>
+      <button class="modal-close" onclick="closeHint()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="hint-col">
+        <div class="hint-col-head">🎒 Budget Mode</div>
+        <div class="hint-row"><span class="hcat">🚗 Transport</span><span class="hval">Ola/Uber pool + auto-rickshaws · ₹1,000–1,200/day for 2 people combined</span></div>
+        <div class="hint-row"><span class="hcat">🏨 Hotel</span><span class="hval">Budget AC room · ₹1,800–2,500/night · Ginger / Treebo / FabHotel level · Banjara Hills area</span></div>
+        <div class="hint-row"><span class="hcat">🍽️ Food</span><span class="hval">Shah Ghouse, Shadab, local dhabas · one biryani per meal · no extras</span></div>
+        <div class="hint-row"><span class="hcat">🍺 Drinks</span><span class="hval">Couple of beers at 10 Downing Street or SodaBottleOpenerWala on 2 evenings</span></div>
+        <div class="hint-row"><span class="hcat">🎠 Ramoji FC</span><span class="hval">Cab booked day before · standard Ola/Uber outstation ₹2,000 return</span></div>
+        <div class="hint-row"><span class="hcat">🎟️ Entry</span><span class="hval">Ramoji FC ₹1,350/person · Golconda ₹35/person · Salar Jung ₹20 · Chowmahalla ₹80</span></div>
+      </div>
+      <div class="hint-col">
+        <div class="hint-col-head">✨ Comfortable Mode</div>
+        <div class="hint-row"><span class="hcat">🚗 Transport</span><span class="hval">Full-day cab hire ₹2,500/day · Ola Prime for short hops · no auto-bargaining</span></div>
+        <div class="hint-row"><span class="hcat">🏨 Hotel</span><span class="hval">Good AC hotel · ₹4,000–6,000/night · Novotel / Marriott / Taj Deccan level · Banjara Hills or Jubilee Hills</span></div>
+        <div class="hint-row"><span class="hcat">🍽️ Food</span><span class="hval">Order freely · Paradise, Bawarchi, Jewel of Nizam · starters + mains + dessert every meal</span></div>
+        <div class="hint-row"><span class="hcat">🍺 Drinks</span><span class="hval">3 evenings out · cocktails at Hard Rock Hyderabad or FARZI Cafe · no limits on rounds</span></div>
+        <div class="hint-row"><span class="hcat">🎠 Ramoji FC</span><span class="hval">Hired AC cab ₹3,000 return · full premium ticket with Wonders of the World show</span></div>
+        <div class="hint-row"><span class="hcat">🛍️ Extras</span><span class="hval">₹800 for Laad Bazaar bangles, pearls, Charminar keepsakes, Shilparamam crafts</span></div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);text-align:center;font-family:'DM Mono',monospace;">
+        July is monsoon — budget for a good raincoat/poncho and waterproof bag covers regardless of mode.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">📍 Hyderabad, Telangana</div>
+  <h1>Five Days in<br><em>Hyderabad</em></h1>
+  <div class="hero-sub">Jul 15 – 19 &nbsp;·&nbsp; Hotel TBD — suggest: Novotel Hyderabad Convention Centre or Ginger Begumpet &nbsp;·&nbsp; 2 People</div>
+  <div class="hero-pills">
+    <span class="pill">🚗 Hired cabs + Ola/Uber</span>
+    <span class="pill">🕌 Charminar + Old City Day 1</span>
+    <span class="pill">🏰 Golconda Fort Day 2</span>
+    <span class="pill">🏛️ Salar Jung Museum Day 3</span>
+    <span class="pill">🎠 Ramoji Film City Day 4</span>
+    <span class="pill">🦚 Nehru Zoo + Crafts Day 5</span>
+    <span class="pill">☔ July Monsoon — plan accordingly</span>
+  </div>
+</div>
+
+<!-- TRANSPORT BAR -->
+<div class="transport-bar">
+  <strong>🚗 Hired cab or Ola/Uber outstation for Golconda &amp; Ramoji Film City · Autos + Ola for Old City hops</strong>
+  <span class="dot">—</span>
+  <span>Full-day cab ₹2,000–2,500 · Ramoji FC is 30 km from city · Bargain autos in Old City — ₹50–100/ride</span>
+  <span class="dot">—</span>
+  <span>☔ July monsoon: afternoon showers likely · Indoor fallback: Salar Jung Museum, Chowmahalla Palace, malls</span>
+</div>
+
+<!-- DAYS -->
+<div class="days-container">
+
+  <!-- ───────── DAY 1 ───────── -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Day 1 · Tuesday · July 15</div>
+        <div class="day-title">Arrive → Charminar → Laad Bazaar → Old City Dinner</div>
+        <div class="day-theme">Settle in and dive straight into the Old City · Easy paced · Mostly walking</div>
+      </div>
+      <div class="day-badge">Jul 15</div>
+    </div>
+
+    <div class="callout callout-rain">
+      <div class="callout-icon">☔</div>
+      <div><strong>July monsoon heads-up:</strong> Hyderabad's July rains tend to be afternoon/evening showers — usually 1–3 hrs, not all-day downpours. The Old City is fine to explore in the morning. <strong>Carry a compact umbrella always.</strong> Charminar is open even in rain; Laad Bazaar stalls have overhangs. Plan indoor time (Chowmahalla Palace, cafés) for 3–5 PM if it pours.</div>
+    </div>
+
+    <!-- MORNING -->
+    <div class="block morning">
+      <div class="block-header">
+        <div class="block-icon">🌅</div>
+        <div class="block-label">Morning</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">9:00</div>
+          <div class="tl-content">
+            <div class="tl-title">Arrive · Check-in · Settle</div>
+            <div class="tl-desc">Check in, freshen up, have breakfast at the hotel. Take 45 minutes — don't rush. Book tomorrow's Golconda cab now before stepping out. Rest of the day is self-contained in the Old City area — no car needed.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:00</div>
+          <div class="tl-content">
+            <div class="tl-title">☕ Irani Chai at Nimrah Café · Charminar</div>
+            <div class="tl-desc">Your first Hyderabad ritual. <strong>Nimrah is right next to Charminar — impossible to miss.</strong> The original Irani chai: strong, milky, slightly smoky. Pair with Osmania biscuits. ₹20 for tea, ₹10 per biscuit. This is non-negotiable. Eat here before anything else in the city.</div>
+            <div class="chips"><span class="chip chip-food">☕ Nimrah Café — Irani chai</span><span class="chip chip-tip">🍪 Osmania biscuits — get a full plate</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🕌 Charminar · Climb + Explore</div>
+            <div class="tl-desc">Built in 1591 by Sultan Muhammad Quli Qutb Shah. <strong>Entry ₹35 (Indian).</strong> Climb all four minarets for a 360-degree view over the Old City — the best aerial view you'll get of Hyderabad's Old Quarter, the mosques, the chaos below. Early morning means fewer people. Spend 45 mins here — don't rush the top.</div>
+            <div class="chips"><span class="chip chip-tip">🎟️ Entry ₹35/person</span><span class="chip chip-tip">⏱️ 45 min</span><span class="chip chip-tip">📸 View is best before 11 AM</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:30</div>
+          <div class="tl-content">
+            <div class="tl-title">💎 Laad Bazaar · Bangles + Pearls + Street Food</div>
+            <div class="tl-desc">The street immediately behind Charminar. <strong>Hyderabad's most iconic market.</strong> Famous for: glass bangles (₹50–500), artificial pearls, silver jewellery, Hyderabadi ittar, embroidered cloth. Take your time — 400-year-old trade lanes, incredible chaos, genuinely good stuff. <strong>Bargain everything by 30%.</strong> Street pani puri and mirchi bajji stalls line the lane.</div>
+            <div class="chips"><span class="chip chip-tip">💎 Pearl necklaces from ₹500</span><span class="chip chip-warn">💵 Cash only — no UPI at small stalls</span><span class="chip chip-tip">⏱️ 1–1.5 hrs</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AFTERNOON -->
+    <div class="block afternoon">
+      <div class="block-header">
+        <div class="block-icon">☀️</div>
+        <div class="block-label">Afternoon</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">1:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🍛 Lunch · Shah Ghouse Café · Tolichowki</div>
+            <div class="tl-desc"><strong>15 min auto from Charminar.</strong> Hyderabad's most beloved hole-in-the-wall biryani. The haleem here is legendary — thick, slow-cooked, served with fried onions and lime. Also order the Mutton Biryani. <strong>Expect a queue. Go by 1 PM before it runs out.</strong> Cash only.</div>
+            <div class="chips"><span class="chip chip-food">🍛 Shah Ghouse — haleem + biryani</span><span class="chip chip-warn">⚠️ Runs out by 2:30 PM</span><span class="chip chip-warn">💵 Cash only</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">2:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🏛️ Chowmahalla Palace</div>
+            <div class="tl-desc"><strong>10 min auto from Shah Ghouse.</strong> The official seat of the Nizams of Hyderabad. Entry ₹80. Two courtyards, Khilwat Mubarak (main durbar hall), vintage car collection from the 1900s, silver furniture, antique hookahs. Well-maintained, cool interiors. <strong>Perfect shelter if it rains — grand architecture and museum-level displays.</strong> 1–1.5 hrs.</div>
+            <div class="chips"><span class="chip chip-tip">🎟️ Entry ₹80/person</span><span class="chip chip-tip">⏱️ 1–1.5 hrs</span><span class="chip chip-tip">🚗 Vintage car collection inside</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">4:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🕌 Mecca Masjid · Brief visit</div>
+            <div class="tl-desc"><strong>3 min walk from Chowmahalla.</strong> One of the oldest and largest mosques in India — construction began in 1617. Capacity of 10,000 worshippers. Even as a visitor (non-prayer hours) you can enter the outer courtyard. <strong>Dress respectfully — cover shoulders and knees.</strong></div>
+            <div class="chips"><span class="chip chip-warn">👗 Cover up — shoulders + knees</span><span class="chip chip-tip">✅ Free entry</span><span class="chip chip-tip">⏱️ 20 min</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">5:00</div>
+          <div class="tl-content">
+            <div class="tl-title">Back to hotel · Rest &amp; freshen up</div>
+            <div class="tl-desc">~20–30 min Ola/Uber back to hotel. Evening thunder common in July — good time to be inside for an hour. Freshen up for dinner.</div>
+            <div class="chips"><span class="chip chip-transport">🚗 ~25 min Ola to hotel</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVENING -->
+    <div class="block evening">
+      <div class="block-header">
+        <div class="block-icon">🌆</div>
+        <div class="block-label">Evening &amp; Night</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">7:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🍛 Dinner · Bawarchi Restaurant · RTC Cross Roads</div>
+            <div class="tl-desc">If Shah Ghouse was Hyderabad's soul, Bawarchi is its heart — the most consistent chicken biryani in the city. <strong>15 min from most Banjara Hills hotels.</strong> Sit down, order the Chicken Biryani and Mirchi ka Salan. Large portions, deeply spiced. The line moves fast. One of those places that earns its crowd.</div>
+            <div class="chips"><span class="chip chip-food">🍛 Bawarchi — chicken biryani</span><span class="chip chip-tip">⏱️ 45 min</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">9:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🍺 Drinks · 10 Downing Street · Banjara Hills</div>
+            <div class="tl-desc"><strong>Banjara Hills, 10 min from Bawarchi.</strong> Classic Hyderabad bar — not flashy, not boring. Good beer selection, decent cocktails, consistently good crowd. Perfect Night 1 drinks spot — not too loud, not too quiet. 2–3 rounds and you're done for the night.</div>
+            <div class="chips"><span class="chip chip-drink">🍺 10 Downing Street</span><span class="chip chip-tip">🌙 Good for 2 people — cosy tables</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-cell"><div class="s-label">Sights covered</div><div class="s-val">Charminar · Laad · Chowmahalla</div></div>
+      <div class="summary-cell"><div class="s-label">Food stops</div><div class="s-val">Nimrah · Shah Ghouse · Bawarchi</div></div>
+      <div class="summary-cell"><div class="s-label">Transport</div><div class="s-val">Autos + Ola all day</div></div>
+    </div>
+  </div>
+
+  <!-- ───────── DAY 2 ───────── -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Day 2 · Wednesday · July 16</div>
+        <div class="day-title">Golconda Fort → Qutb Shahi Tombs → Hussain Sagar Evening</div>
+        <div class="day-theme">History-heavy day · Start early before heat + rain · ~40 km total driving</div>
+      </div>
+      <div class="day-badge">Jul 16</div>
+    </div>
+
+    <div class="callout callout-trek">
+      <div class="callout-icon">🏰</div>
+      <div><strong>Golconda plan:</strong> Hire a cab (book last night). Leave hotel by <strong>8:00 AM sharp</strong> — Golconda is only comfortable before 11 AM. It's 11 km from the city, 30 min drive. Golconda Fort is large — wear comfortable shoes, carry 1.5L water each, and bring your umbrella. The acoustics demonstration at the main gate happens every 30 mins — worth watching. <strong>Entry ₹35 (Indian).</strong> Budget 2 hrs minimum.</div>
+    </div>
+
+    <!-- MORNING -->
+    <div class="block morning">
+      <div class="block-header">
+        <div class="block-icon">🌅</div>
+        <div class="block-label">Morning</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">7:30</div>
+          <div class="tl-content">
+            <div class="tl-title">Quick breakfast · Hotel or nearby darshini</div>
+            <div class="tl-desc">Eat fast and light — idli, upma, or toast. You're heading to a fort and want to be agile. <strong>Cab should be at the hotel by 8:00 AM.</strong></div>
+            <div class="chips"><span class="chip chip-food">🥣 Hotel breakfast or local canteen</span><span class="chip chip-warn">⏰ Cab at 8:00 AM sharp</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">8:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🏰 Golconda Fort · Explore</div>
+            <div class="tl-desc">One of India's finest medieval forts — 16th century, 11 km circumference, 87 semicircular bastions. <strong>Don't miss:</strong> the clapping acoustic trick at Fateh Darwaza (the main gate) — a clap here is audible at Bala Hissar (the citadel top) 1 km away. Climb to the Bala Hissar for panoramic views over Hyderabad. Also see: the old water supply system, the Ramdas Prison, and the Taramati and Premamati Mosques. <strong>Hire a guide at the gate (₹200) — worth every rupee.</strong></div>
+            <div class="chips"><span class="chip chip-tip">🎟️ Entry ₹35/person</span><span class="chip chip-tip">👤 Guide ₹200 — strongly recommended</span><span class="chip chip-tip">⏱️ 2–2.5 hrs</span><span class="chip chip-warn">🥾 Wear good shoes</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🪦 Qutb Shahi Tombs · Walk over from Golconda</div>
+            <div class="tl-desc"><strong>1 km walk from Golconda's Ibrahim Bagh gate · or 5 min cab ride.</strong> Seven domed tombs of the Qutb Shahi dynasty, built between the 15th–17th century. Recently restored — looks spectacular, especially with overcast monsoon skies behind the domes. <strong>Entry ₹35.</strong> Walk the pathway between all seven tombs — each has a distinct architectural personality. 1 hr here.</div>
+            <div class="chips"><span class="chip chip-tip">🎟️ Entry ₹35/person</span><span class="chip chip-tip">⏱️ 1 hr</span><span class="chip chip-tip">📸 Monsoon sky makes great photos</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AFTERNOON -->
+    <div class="block afternoon">
+      <div class="block-header">
+        <div class="block-icon">☀️</div>
+        <div class="block-label">Afternoon</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">12:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🍛 Lunch · Paradise Biryani · Secunderabad or Banjara Hills</div>
+            <div class="tl-desc"><strong>The name everyone knows.</strong> Established 1953, Paradise is the OG Hyderabadi biryani chain — and the original Secunderabad branch still holds its quality. Order the Mutton Biryani. Don't be put off by the size — it's a Hyderabad portion. <strong>The mirchi ka salan and raita come with it.</strong> Budget 1 hr here.</div>
+            <div class="chips"><span class="chip chip-food">🍛 Paradise — Mutton Biryani</span><span class="chip chip-tip">⏱️ 1 hr</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">2:00</div>
+          <div class="tl-content">
+            <div class="tl-title">Hotel · Rest · Afternoon nap</div>
+            <div class="tl-desc">You've walked a fort and two heritage sites in the heat. Go back, rest 1.5 hrs. <strong>Afternoons in July have the highest chance of rain</strong> — this timing works out. Head back out at 5 PM when it typically clears.</div>
+            <div class="chips"><span class="chip chip-warn">😴 Rest is non-negotiable today</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">5:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🌊 Hussain Sagar Lake · Tank Bund Walk</div>
+            <div class="tl-desc"><strong>~15 min Ola from Banjara Hills.</strong> The 16 km² artificial lake built in 1562. Walk along the Tank Bund — the promenade has statues of famous Telangana figures, great views of the giant Bharat Statue in the middle of the lake. <strong>Take a boat to the Bharat Statue (₹100/person, 15 min).</strong> The lake glows nicely at dusk — monsoon clouds make it dramatic. Very pleasant post-rain.</div>
+            <div class="chips"><span class="chip chip-tip">⛵ Boat to Bharat Statue ₹100</span><span class="chip chip-tip">⏱️ 1.5 hrs</span><span class="chip chip-tip">📸 Best at sunset</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVENING -->
+    <div class="block evening">
+      <div class="block-header">
+        <div class="block-icon">🌇</div>
+        <div class="block-label">Evening &amp; Night</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">7:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🍽️ Dinner · Waterfront Restaurant · Necklace Road</div>
+            <div class="tl-desc"><strong>Right on Hussain Sagar · 10 min walk from Tank Bund.</strong> Open-air seating over the lake. Order the Hyderabadi grilled fish, kebabs, and dal baati. The monsoon atmosphere here is exceptional — breeze off the lake, lights reflecting on water. Book ahead or arrive by 7:30 PM for lakeside seating.</div>
+            <div class="chips"><span class="chip chip-food">🌊 Waterfront — lakeside dinner</span><span class="chip chip-tip">📞 Call ahead for lakeside seating</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">9:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🍹 Drinks · FARZI Café · Jubilee Hills</div>
+            <div class="tl-desc">One of Hyderabad's best cocktail bars — molecular gastronomy cocktails, incredible presentation, great crowd on a Wednesday night. <strong>20 min Ola from Necklace Road.</strong> Order the Desi Sour or the Irani Negroni. This is your Night 2 drinks stop. Closes around midnight.</div>
+            <div class="chips"><span class="chip chip-drink">🍹 FARZI Café — cocktails</span><span class="chip chip-transport">🚗 20 min from Necklace Rd</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-cell"><div class="s-label">Heritage covered</div><div class="s-val">Golconda · Qutb Shahi · Hussain Sagar</div></div>
+      <div class="summary-cell"><div class="s-label">Food stops</div><div class="s-val">Paradise Biryani · Waterfront</div></div>
+      <div class="summary-cell"><div class="s-label">Vibe</div><div class="s-val">Fort → History → Lake → Cocktails</div></div>
+    </div>
+  </div>
+
+  <!-- ───────── DAY 3 ───────── -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Day 3 · Thursday · July 17</div>
+        <div class="day-title">Salar Jung Museum → Birla Mandir → Banjara Hills Evening</div>
+        <div class="day-theme">Indoor-heavy day — perfect for monsoon · Culture morning · Calm evening</div>
+      </div>
+      <div class="day-badge">Jul 17</div>
+    </div>
+
+    <div class="callout callout-trek">
+      <div class="callout-icon">🏛️</div>
+      <div><strong>Salar Jung Museum:</strong> Opens 10 AM. This is one of the largest one-man art collections in the world — collected by Mir Yousuf Ali Khan (Salar Jung III) over 50 years. <strong>Never rush this museum — 35,000+ artefacts, 38 galleries.</strong> The Veiled Rebecca (marble sculpture), the Musical Clock, the Mughal Jade Collection, and the Double Statue of Mephistopheles are must-sees. Entry ₹20. Spend at least 2.5–3 hrs. Closed on Fridays.</div>
+    </div>
+
+    <!-- MORNING -->
+    <div class="block morning">
+      <div class="block-header">
+        <div class="block-icon">🌅</div>
+        <div class="block-label">Morning</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">9:00</div>
+          <div class="tl-content">
+            <div class="tl-title">☕ Irani Chai Round 2 · Café Madina or Lucky Restaurant</div>
+            <div class="tl-desc"><strong>Both near the Old City.</strong> Café Madina (est. 1950) near Charminar is the quieter, older version of Nimrah. Lucky Restaurant near Mozamjahi Market has the flakiest Osmania biscuits in the city. Take your pick — both are 10 min Ola from most hotels. Breakfast here and then walk to the museum.</div>
+            <div class="chips"><span class="chip chip-food">☕ Lucky Restaurant — Osmania biscuits</span><span class="chip chip-tip">⏱️ 30 min, eat slow</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🏛️ Salar Jung Museum · Full exploration</div>
+            <div class="tl-desc"><strong>Walk from Old City breakfast — or 5 min Ola.</strong> 38 galleries over 3 floors. Strategy: start with the Indian Art section on the ground floor, then move to European galleries. The <strong>Veiled Rebecca</strong> (an impossibly realistic veiled face carved from a single marble block) is on the 1st floor — this alone is worth the trip. The <strong>Musical Clock</strong> performs every hour — plan to be near it at 11 AM or 12 PM. <strong>Bring earphones and use Google Arts &amp; Culture for augmented context.</strong></div>
+            <div class="chips"><span class="chip chip-tip">🎟️ Entry ₹20/person</span><span class="chip chip-tip">⏱️ 2.5–3 hrs minimum</span><span class="chip chip-warn">❌ Closed on Fridays</span><span class="chip chip-tip">🕰️ Musical Clock at 11 AM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AFTERNOON -->
+    <div class="block afternoon">
+      <div class="block-header">
+        <div class="block-icon">☀️</div>
+        <div class="block-label">Afternoon</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">1:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🍛 Lunch · Shadab Hotel · Near Charminar</div>
+            <div class="tl-desc"><strong>Old City institution since 1953.</strong> Their Haleem is arguably the best in the city — Shadab and Shah Ghouse fight for this title every year. Also try the Paya (trotters) soup if you're adventurous. <strong>10 min Ola from Salar Jung.</strong></div>
+            <div class="chips"><span class="chip chip-food">🍲 Shadab — haleem</span><span class="chip chip-tip">⏱️ 45 min</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">2:30</div>
+          <div class="tl-content">
+            <div class="tl-title">Hotel · Rest</div>
+            <div class="tl-desc">Another solid afternoon rest. You've been doing a lot of walking and July is draining. 1.5 hrs indoors. Head out at 5 PM for the best evening of the trip — Birla Mandir at golden hour.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">5:30</div>
+          <div class="tl-content">
+            <div class="tl-title">⛪ Birla Mandir · Sunset</div>
+            <div class="tl-desc"><strong>15 min Ola from most hotels.</strong> White marble temple built in 1976 on Kaala Pahad (Black Mountain), 280 feet above sea level. Dedicated to Venkateshwara. <strong>Free entry.</strong> The evening aarti is at 6:30 PM — time it right. The view from the hilltop temple covers Hussain Sagar and the whole city to the west — genuinely spectacular at sunset, especially with monsoon clouds. Shoes off at the entrance; lockers available.</div>
+            <div class="chips"><span class="chip chip-tip">✅ Free entry</span><span class="chip chip-tip">🛐 Aarti at 6:30 PM</span><span class="chip chip-warn">👣 Shoes off at entrance</span><span class="chip chip-tip">📸 Best sunset view in Hyderabad</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVENING -->
+    <div class="block evening">
+      <div class="block-header">
+        <div class="block-icon">🌇</div>
+        <div class="block-label">Evening &amp; Night</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">8:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🍽️ Dinner · Jewel of Nizam · Banjara Hills</div>
+            <div class="tl-desc"><strong>The most elegant Hyderabadi meal of the trip.</strong> Royal Nizam-era recipes, beautifully plated. Order the Nawabi Dum Biryani, Murgh Musallam, and Sheer Khurma for dessert. Not cheap — but this is your one sit-down upscale dinner. An experience, not just a meal. Book in advance.</div>
+            <div class="chips"><span class="chip chip-food">👑 Jewel of Nizam — Nizam-era cuisine</span><span class="chip chip-tip">📞 Reservation recommended</span><span class="chip chip-warn">💳 Higher budget — ₹1,500–2,500/person</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:30</div>
+          <div class="tl-content">
+            <div class="tl-title">Rest · Early night</div>
+            <div class="tl-desc"><strong>Ramoji Film City tomorrow — leave by 8:30 AM.</strong> Tonight is a quiet one. Back to hotel after dinner. Don't plan drinks tonight — you'll thank yourself in the morning.</div>
+            <div class="chips"><span class="chip chip-warn">😴 Sleep by 11 PM — Ramoji early start</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-cell"><div class="s-label">Culture covered</div><div class="s-val">Salar Jung · Birla Mandir</div></div>
+      <div class="summary-cell"><div class="s-label">Food stops</div><div class="s-val">Lucky Café · Shadab · Jewel of Nizam</div></div>
+      <div class="summary-cell"><div class="s-label">Lights out</div><div class="s-val">11 PM — early Ramoji start</div></div>
+    </div>
+  </div>
+
+  <!-- ───────── DAY 4 ───────── -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Day 4 · Friday · July 18</div>
+        <div class="day-title">Full Day — Ramoji Film City</div>
+        <div class="day-theme">The biggest day of the trip · Depart 8:30 AM · Return by 7 PM · ~30 km from city</div>
+      </div>
+      <div class="day-badge">Jul 18</div>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-icon">🎬</div>
+      <div><strong>Ramoji Film City essentials:</strong> The world's largest film studio complex — 2,000 acres, 50+ permanent outdoor sets. Book your cab for 8:30 AM. Buy tickets online at ramojifilmcity.com (₹1,350/person standard · ₹1,650 with Wonders of the World show — worth it). Gates open 9 AM. Take the shuttle bus inside — it's massive. <strong>Must-do inside:</strong> Film sets from Tollywood/Bollywood, EFX show, Discovery Ride, Ramoji Nagar outdoor sets, Food Street. Carry umbrella. Indoor shows continue even in rain.</div>
+    </div>
+
+    <!-- MORNING -->
+    <div class="block morning">
+      <div class="block-header">
+        <div class="block-icon">🌅</div>
+        <div class="block-label">Morning</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">8:00</div>
+          <div class="tl-content">
+            <div class="tl-title">Breakfast · Hotel</div>
+            <div class="tl-desc">Eat a proper, filling breakfast at the hotel. There's food inside Ramoji Film City but it's overpriced park food. <strong>Carry water bottles and some snacks</strong> — you'll walk a lot. Cab at 8:30 AM.</div>
+            <div class="chips"><span class="chip chip-warn">🎒 Pack snacks, water, umbrella</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">8:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🚗 Depart · Cab to Ramoji Film City</div>
+            <div class="tl-desc"><strong>30 km via Outer Ring Road · 45 min–1 hr depending on traffic.</strong> Ask cab driver to wait on premises (most agree to wait 7–8 hrs for a fixed return fare — negotiate this when booking). Friday traffic on ORR is usually smooth.</div>
+            <div class="chips"><span class="chip chip-transport">🚗 30 km via ORR · ~50 min</span><span class="chip chip-tip">📱 Book return fare with cab upfront</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">9:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🎬 Enter Ramoji Film City · Morning zone</div>
+            <div class="tl-desc">Pick up your tickets (pre-booked). Board the shuttle bus — these run every 15 minutes inside the complex. <strong>Start with the active film sets in the morning</strong> — there's a higher chance of seeing actual film shoots happening. The main studio sets include recreated European streets, Mughal courtyards, forest sets, and hospital sets. Walk the Filmcity indoor studio trail first.</div>
+            <div class="chips"><span class="chip chip-tip">🎟️ ₹1,350/person — pre-book online</span><span class="chip chip-tip">🎥 Morning = higher chance of live shoots</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🎪 EFX Show + Discovery of India Ride</div>
+            <div class="tl-desc">The EFX show is a 30-min special effects live theatre performance — stunning production value, worth every minute. The Discovery of India Ride is a dark ride through Indian history. <strong>Check the show timings at the entrance — book slots if needed.</strong> Both are fully indoor and unaffected by rain.</div>
+            <div class="chips"><span class="chip chip-tip">🎭 Book EFX show time at entrance</span><span class="chip chip-tip">⏱️ ~1.5 hrs combined</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AFTERNOON -->
+    <div class="block afternoon">
+      <div class="block-header">
+        <div class="block-icon">☀️</div>
+        <div class="block-label">Afternoon</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">1:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🍛 Lunch · Ramoji Film City Food Court</div>
+            <div class="tl-desc">Inside the park near Filmcity Square. Overpriced but convenient — budget ₹400–600/person for a meal here. They have Hyderabadi biryani (decent version), South Indian, fast food. <strong>Alternatively, the outdoor stalls near the film sets are cheaper and more fun.</strong></div>
+            <div class="chips"><span class="chip chip-food">🍛 Film City Food Court</span><span class="chip chip-warn">💵 Expensive — budget ₹500/person</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">2:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🏙️ Ramoji Nagar Outdoor Sets + Wonders of the World</div>
+            <div class="tl-desc">The outdoor recreation sets are the most photogenic — there's a re-created European town, Indian streets, a Japan quarter, a mountain village. <strong>If you bought the premium ticket: Wonders of the World show</strong> features scale replicas of Eiffel Tower, Colosseum, Taj Mahal etc. with a cultural performance around them. Runs 3–4 PM typically — check schedule at entrance.</div>
+            <div class="chips"><span class="chip chip-tip">🌍 Wonders show ~3 PM — check timing</span><span class="chip chip-tip">📸 Best photo spots in the park</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">5:00</div>
+          <div class="tl-content">
+            <div class="tl-title">Evening Walk · Film City Market + Last Shuttle</div>
+            <div class="tl-desc">Browse the souvenir stalls near the exit. Last shuttle back to the main gate at 5:30 PM before the park closes at 6 PM. <strong>Your cab should be at the pickup point by 6:15 PM.</strong></div>
+            <div class="chips"><span class="chip chip-warn">⏰ Last shuttle 5:30 PM</span><span class="chip chip-transport">🚗 Cab pickup 6:15 PM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVENING -->
+    <div class="block evening">
+      <div class="block-header">
+        <div class="block-icon">🌇</div>
+        <div class="block-label">Evening</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">7:30</div>
+          <div class="tl-content">
+            <div class="tl-title">Back to hotel · Rest</div>
+            <div class="tl-desc">You've been on your feet all day. Freshen up. Low-key evening tonight.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">8:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🍽️ Dinner · SodaBottleOpenerWala · Banjara Hills</div>
+            <div class="tl-desc"><strong>Parsi-themed café-bar, Banjara Hills.</strong> Great food — Salli Chicken, Patra ni Machhi, Anda Ghotala. Relaxed vibe, good cocktails. This is your Night 3 drinks spot — unwinding after a big day. No rush, no loud music, just a good end to Day 4.</div>
+            <div class="chips"><span class="chip chip-food">🍽️ SodaBottleOpenerWala</span><span class="chip chip-drink">🍹 Good cocktails + Parsi food</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-cell"><div class="s-label">Distance</div><div class="s-val">~60 km return to Ramoji</div></div>
+      <div class="summary-cell"><div class="s-label">Food</div><div class="s-val">Hotel breakfast · Film City · SodaBOW</div></div>
+      <div class="summary-cell"><div class="s-label">Vibe</div><div class="s-val">Full film city day → chill dinner</div></div>
+    </div>
+  </div>
+
+  <!-- ───────── DAY 5 ───────── -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Day 5 · Saturday · July 19</div>
+        <div class="day-title">Nehru Zoo → Shilparamam → Begum Bazaar → Departure</div>
+        <div class="day-theme">Easy last day · Wildlife morning · Crafts + shopping afternoon · Depart evening</div>
+      </div>
+      <div class="day-badge">Jul 19</div>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-icon">✈️</div>
+      <div><strong>Departure note:</strong> Adjust the Day 5 pace based on your departure time. If flying: RGIA Airport is 22 km from the city — 45 min in normal traffic, 1.5 hrs in peak. <strong>If taking a train:</strong> Secunderabad or Hyderabad Deccan (Nampally) are well-connected. Add buffer time accordingly. The schedule below assumes a late afternoon/evening departure. If you're leaving before 2 PM, skip Shilparamam and Begum Bazaar.</div>
+    </div>
+
+    <!-- MORNING -->
+    <div class="block morning">
+      <div class="block-header">
+        <div class="block-icon">🌅</div>
+        <div class="block-label">Morning</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">7:30</div>
+          <div class="tl-content">
+            <div class="tl-title">Wake up · Checkout · Leave bags at reception</div>
+            <div class="tl-desc">Check out, store bags at hotel till departure. Take only a daypack. Have hotel breakfast — this is your last Irani chai morning (or nearby café if hotel isn't great).</div>
+            <div class="chips"><span class="chip chip-tip">🧳 Bags at reception till departure</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">9:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🦒 Nehru Zoological Park</div>
+            <div class="tl-desc"><strong>One of the best zoos in India</strong> — 380 acres, 1,500+ animals. Opens at 8:30 AM. Must-see: the white tigers, Asiatic lions, African Safari section, and the Prehistoric Animals section (life-size dinosaur replicas — genuinely fun). <strong>July is excellent for the zoo</strong> — animals are active in the cooler monsoon weather, and the greenery is lush. Take the battery bus (₹25) to cover the distance comfortably.</div>
+            <div class="chips"><span class="chip chip-tip">🎟️ Entry ₹80 · Battery bus ₹25</span><span class="chip chip-tip">⏱️ 2 hrs comfortably</span><span class="chip chip-tip">☔ July = lush + cooler for animals</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🍛 Lunch · Paradise or Kritunga · Near Jubilee Hills</div>
+            <div class="tl-desc">Kritunga is a local favourite for Andhra-style meals — fiery, unapologetically spiced rice meals with multiple curries. Good farewell-to-the-south lunch. Alternatively, any Paradise outlet nearby if you want one last biryani.</div>
+            <div class="chips"><span class="chip chip-food">🌶️ Kritunga — Andhra rice meals</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AFTERNOON -->
+    <div class="block afternoon">
+      <div class="block-header">
+        <div class="block-icon">☀️</div>
+        <div class="block-label">Afternoon</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">1:30</div>
+          <div class="tl-content">
+            <div class="tl-title">🎨 Shilparamam Crafts Village · Hitech City</div>
+            <div class="tl-desc"><strong>~20 min Ola from Jubilee Hills.</strong> Open-air living crafts museum — Telangana and Andhra artisans demonstrating and selling traditional crafts: Bidri metalwork, Kalamkari fabric, Nirmal paintings, Kondapalli toys, Dokra tribal jewellery, Banjaara embroidery. <strong>Everything is authentic and directly from the artisan</strong> — no middlemen, fair prices. Great for last-minute gifts. The atmosphere is village-like, with thatched stalls and narrow paths. Entry ₹50.</div>
+            <div class="chips"><span class="chip chip-tip">🎟️ Entry ₹50</span><span class="chip chip-tip">🛍️ Bidriware + Kalamkari worth buying</span><span class="chip chip-tip">⏱️ 1 hr</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">3:00</div>
+          <div class="tl-content">
+            <div class="tl-title">🛍️ Begum Bazaar · Last Shopping Stop</div>
+            <div class="tl-desc"><strong>~25 min from Shilparamam.</strong> Hyderabad's largest wholesale market — spices, dry fruits, Irani chai powder, Hyderabadi ittar, saffron, pickles, and local snacks. <strong>Buy: Irani chai mix, karachi biscuits, Hyderabadi haleem masala packet, saffron.</strong> Everything costs a fraction of what it would at an airport. Keep this for last — it's heavy to carry around all day. <strong>Carry cash.</strong></div>
+            <div class="chips"><span class="chip chip-tip">🌿 Irani chai + haleem masala to take home</span><span class="chip chip-warn">💵 Cash only at wholesale stalls</span><span class="chip chip-tip">⏱️ 45 min–1 hr</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">5:00</div>
+          <div class="tl-content">
+            <div class="tl-title">Hotel · Pick up luggage · Head to station/airport</div>
+            <div class="tl-desc">Collect bags from hotel reception. <strong>Airport (RGIA): Leave by 5:30 PM if flight is after 8 PM.</strong> Train/bus: Secunderabad is 15 min, Nampally is 20 min from Banjara Hills. Have one last Irani chai at a dhaba on the way — it's tradition.</div>
+            <div class="chips"><span class="chip chip-transport">✈️ Airport 45 min via ORR</span><span class="chip chip-transport">🚂 Secunderabad 15 min from Banjara Hills</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-cell"><div class="s-label">Final sights</div><div class="s-val">Nehru Zoo · Shilparamam</div></div>
+      <div class="summary-cell"><div class="s-label">Food stops</div><div class="s-val">Hotel · Kritunga · Begum Bazaar</div></div>
+      <div class="summary-cell"><div class="s-label">Take home</div><div class="s-val">Irani chai mix · haleem masala</div></div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips-section">
+    <h3>🔑 Essential Tips</h3>
+    <div class="tips-grid">
+      <div class="tip-item">
+        <strong>☔ July monsoon strategy</strong>
+        Hyderabad's monsoon rains are afternoon-heavy (3–6 PM). Plan outdoor sights for mornings. Museums, Chowmahalla Palace, and Ramoji Film City's indoor sections are good afternoon fallbacks. Carry a compact umbrella every single day — not optional. July makes the city green and beautiful; don't let rain intimidate you.
+      </div>
+      <div class="tip-item">
+        <strong>🍛 Biryani rules of Hyderabad</strong>
+        Dum biryani is cooked sealed with dough — never rushed. Shah Ghouse for haleem, Bawarchi for chicken biryani, Paradise for the OG experience, Shadab for the Old City vibe. You'll eat biryani 4–5 times this trip — that's correct. Each place is distinct. Don't feel the need to stick to one.
+      </div>
+      <div class="tip-item">
+        <strong>💵 Cash is essential in Old City</strong>
+        Laad Bazaar, Begum Bazaar, Shah Ghouse, Shadab, and most Old City stalls and eateries run primarily on cash. Carry ₹3,000–4,000 cash at all times when in the Old City. ATMs are around but not always reliable. Draw cash before Day 1 morning.
+      </div>
+      <div class="tip-item">
+        <strong>🚗 Get a reliable cab contact</strong>
+        Download Ola, Uber, AND Rapido. For Golconda and Ramoji Film City, the best option is a day-hired cab from a local driver — ask your hotel front desk for a trusted number. Day hire rates (8 hrs/80 km): ₹1,800–2,500 total. Far more convenient than booking Ola by the trip.
+      </div>
+      <div class="tip-item">
+        <strong>🕌 Old City etiquette</strong>
+        Charminar and Mecca Masjid are active religious sites. Dress modestly — cover shoulders and knees (all genders). Women may receive unsolicited attention; stay in pairs in the narrow lanes of Laad Bazaar. The Old City is safe and welcoming — just be mindful, especially during Friday prayer times.
+      </div>
+      <div class="tip-item">
+        <strong>🏨 Best hotel areas</strong>
+        <strong>Budget:</strong> Ginger Begumpet or Treebo near Himayatnagar — ₹1,800–2,500/night, well-connected. <strong>Mid:</strong> ibis Hitec City or Novotel Convention Centre — ₹3,500–4,500/night. <strong>Comfort:</strong> Taj Deccan or Marriott Hyderabad — ₹7,000–12,000/night. Stay in Banjara Hills or Jubilee Hills for the best access to restaurants and nightlife.
+      </div>
+    </div>
+  </div>
+
+  <!-- GOOGLE MAPS LIST -->
+  <div class="maps-section">
+    <h3>📍 Save All These on Google Maps</h3>
+    <div class="maps-grid">
+      <div class="map-cat">🏨 Stay (Suggested)</div>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Novotel+Hyderabad+Convention+Centre" target="_blank"><span class="mi-icon">✨</span> Novotel Hyderabad Convention Centre</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Ginger+Begumpet+Hyderabad" target="_blank"><span class="mi-icon">🏨</span> Ginger Begumpet (Budget)</a>
+
+      <div class="map-cat">🕌 Old City — Day 1</div>
+      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJl8nj_-FVmzkRWRbCBEMQnUk" target="_blank"><span class="mi-icon">🕌</span> Charminar</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Nimrah+Café+Charminar+Hyderabad" target="_blank"><span class="mi-icon">☕</span> Nimrah Café (Irani Chai)</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Laad+Bazaar+Hyderabad" target="_blank"><span class="mi-icon">💎</span> Laad Bazaar</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Chowmahalla+Palace+Hyderabad" target="_blank"><span class="mi-icon">🏛️</span> Chowmahalla Palace</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Mecca+Masjid+Hyderabad" target="_blank"><span class="mi-icon">🕌</span> Mecca Masjid</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Shah+Ghouse+Café+Tolichowki+Hyderabad" target="_blank"><span class="mi-icon">🍛</span> Shah Ghouse Café</a>
+
+      <div class="map-cat">🏰 Heritage — Day 2</div>
+      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJt2LJb-BVmzkRTdAIL6xK5Ks" target="_blank"><span class="mi-icon">🏰</span> Golconda Fort</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Qutb+Shahi+Tombs+Hyderabad" target="_blank"><span class="mi-icon">🪦</span> Qutb Shahi Tombs</a>
+      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJxwiN0eBWmzkR4V_AoFYwmMk" target="_blank"><span class="mi-icon">🌊</span> Hussain Sagar Lake</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Tank+Bund+Hyderabad" target="_blank"><span class="mi-icon">🚶</span> Tank Bund Promenade</a>
+
+      <div class="map-cat">🏛️ Culture — Day 3</div>
+      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJD3qAMjhWmzkR4yNYyQl7PUM" target="_blank"><span class="mi-icon">🏛️</span> Salar Jung Museum</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Birla+Mandir+Hyderabad" target="_blank"><span class="mi-icon">⛪</span> Birla Mandir</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Lucky+Restaurant+Mozamjahi+Market+Hyderabad" target="_blank"><span class="mi-icon">☕</span> Lucky Restaurant</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Shadab+Restaurant+Hyderabad" target="_blank"><span class="mi-icon">🍲</span> Shadab Restaurant</a>
+
+      <div class="map-cat">🎬 Ramoji + Wildlife — Days 4 &amp; 5</div>
+      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJNbBuHTRUmzkRODy14dq9MuM" target="_blank"><span class="mi-icon">🎬</span> Ramoji Film City</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Nehru+Zoological+Park+Hyderabad" target="_blank"><span class="mi-icon">🦒</span> Nehru Zoological Park</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Shilparamam+Crafts+Village+Hitech+City+Hyderabad" target="_blank"><span class="mi-icon">🎨</span> Shilparamam Crafts Village</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Begum+Bazaar+Hyderabad" target="_blank"><span class="mi-icon">🛍️</span> Begum Bazaar</a>
+
+      <div class="map-cat">🍛 Biryani &amp; Restaurants</div>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Bawarchi+Restaurant+RTC+Crossroads+Hyderabad" target="_blank"><span class="mi-icon">🍛</span> Bawarchi Restaurant</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Paradise+Biryani+Secunderabad+Hyderabad" target="_blank"><span class="mi-icon">🍛</span> Paradise Biryani</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Jewel+of+Nizam+Banjara+Hills+Hyderabad" target="_blank"><span class="mi-icon">👑</span> Jewel of Nizam</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Waterfront+Restaurant+Necklace+Road+Hyderabad" target="_blank"><span class="mi-icon">🌊</span> Waterfront Restaurant</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=SodaBottleOpenerWala+Banjara+Hills+Hyderabad" target="_blank"><span class="mi-icon">🍽️</span> SodaBottleOpenerWala</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Kritunga+Restaurant+Jubilee+Hills+Hyderabad" target="_blank"><span class="mi-icon">🌶️</span> Kritunga (Andhra Meals)</a>
+
+      <div class="map-cat">🍺 Drinks &amp; Nightlife</div>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=10+Downing+Street+Banjara+Hills+Hyderabad" target="_blank"><span class="mi-icon">🍺</span> 10 Downing Street</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=FARZI+Café+Jubilee+Hills+Hyderabad" target="_blank"><span class="mi-icon">🍹</span> FARZI Café</a>
+
+      <div class="map-cat">🚉 Transport</div>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Rajiv+Gandhi+International+Airport+Hyderabad" target="_blank"><span class="mi-icon">✈️</span> RGIA Airport</a>
+      <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=Secunderabad+Railway+Station" target="_blank"><span class="mi-icon">🚂</span> Secunderabad Railway Station</a>
+    </div>
+  </div>
+
+  <!-- COST BREAKDOWN -->
+  <div class="cost-section">
+
+    <div class="cost-header">
+      <div class="cost-title-block">
+        <div class="cost-tag">Dynamic Cost Calculator</div>
+        <h3>💰 Expected Cost per Person</h3>
+        <div class="cost-subtitle">All figures in ₹ · 5 days · Pre-booked items optional &amp; editable</div>
+      </div>
+      <div class="cost-controls">
+        <div class="cost-toggle-wrap">
+          <button class="cost-toggle active" id="btn-budget" onclick="setMode('budget',this)">🎒 Budget</button>
+          <button class="cost-toggle" id="btn-comfort" onclick="setMode('comfort',this)">✨ Comfortable</button>
+          <button class="hint-btn" onclick="document.getElementById('hint-modal').classList.add('open')">💡 What's different?</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PEOPLE PICKER -->
+    <div class="people-picker-wrap">
+      <div class="people-label-row">
+        <span class="people-label">👥 How many people?</span>
+        <span class="people-count-display" id="people-display">2 people</span>
+      </div>
+      <div class="people-pills" id="people-pills"></div>
+      <div class="scooter-banner" id="scooter-banner"></div>
+    </div>
+
+    <!-- PRE-BOOKED SECTION -->
+    <div class="prebooked-wrap">
+      <div class="prebooked-label-row">
+        <div>
+          <div class="prebooked-title">📋 Pre-booked Costs</div>
+          <div class="prebooked-sub">Toggle on/off · Edit to your actual paid price · These are already confirmed spends</div>
+        </div>
+      </div>
+      <div class="prebooked-grid">
+        <div class="prebooked-item" id="pb-busup">
+          <div class="pb-left">
+            <label class="pb-switch"><input type="checkbox" id="chk-busup" checked onchange="render()"><span class="pb-slider"></span></label>
+            <div class="pb-info">
+              <div class="pb-name">✈️/🚂 Travel to Hyderabad</div>
+              <div class="pb-hint">Per person · one-way</div>
+            </div>
+          </div>
+          <div class="pb-right">
+            <span class="pb-rupee">₹</span>
+            <input class="pb-input" id="val-busup" type="number" value="1200" min="0" oninput="render()">
+          </div>
+        </div>
+        <div class="prebooked-item" id="pb-busdown">
+          <div class="pb-left">
+            <label class="pb-switch"><input type="checkbox" id="chk-busdown" checked onchange="render()"><span class="pb-slider"></span></label>
+            <div class="pb-info">
+              <div class="pb-name">✈️/🚂 Return Journey</div>
+              <div class="pb-hint">Per person · return · Jul 19</div>
+            </div>
+          </div>
+          <div class="pb-right">
+            <span class="pb-rupee">₹</span>
+            <input class="pb-input" id="val-busdown" type="number" value="1200" min="0" oninput="render()">
+          </div>
+        </div>
+        <div class="prebooked-item pb-full" id="pb-hotel">
+          <div class="pb-left">
+            <label class="pb-switch"><input type="checkbox" id="chk-hotel" checked onchange="render()"><span class="pb-slider"></span></label>
+            <div class="pb-info">
+              <div class="pb-name">🏨 Hotel · 4 nights · TBD</div>
+              <div class="pb-hint" id="hotel-hint">4 nights · price per room per night · split by 2 per room</div>
+            </div>
+          </div>
+          <div class="pb-right">
+            <span class="pb-rupee">₹</span>
+            <input class="pb-input" id="val-hotel" type="number" value="2000" min="0" oninput="render()">
+            <span class="pb-unit">/room/night</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cost-view" id="cost-body"></div>
+
+  </div><!-- end cost-section -->
+
+</div><!-- end days-container -->
+
+<script>
+  function closeHint() {
+    document.getElementById('hint-modal').classList.remove('open');
+  }
+
+  let currentPeople = 2;
+  let currentMode = 'budget';
+
+  const RATES = {
+    budget: {
+      cabPerDay: 1000,
+      ramojicab: 2000,
+      autoMisc: 800,
+      food: { d1: 650, d2: 800, d3: 900, d4: 700, d5: 500 },
+      drinks: 1400,
+      attractions: 1840,
+      snacks: 300,
+      buffer: 600,
+    },
+    comfort: {
+      cabPerDay: 2000,
+      ramojicab: 3000,
+      autoMisc: 1200,
+      food: { d1: 1000, d2: 1300, d3: 1800, d4: 1100, d5: 800 },
+      drinks: 3200,
+      attractions: 2490,
+      snacks: 500,
+      buffer: 1000,
+      extras: 800,
+    }
+  };
+
+  function cabBannerText(n) {
+    const cabs = Math.ceil(n / 4);
+    const emojis = ['🚗','🚗🚗','🚗🚗🚗'];
+    const emoji = emojis[Math.min(cabs - 1, 2)];
+    const logic = n <= 4
+      ? `All ${n} fit in one cab — split fare equally.`
+      : `${cabs} cabs needed — split fare per cab.`;
+    return `<span class="sb-emoji">${emoji}</span><div><strong>${cabs} Cab${cabs > 1 ? 's' : ''} per trip</strong><div class="sb-logic">${n} people → ${logic}</div></div>`;
+  }
+
+  function fmt(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+  function getPrebooked(n) {
+    const busUpOn   = document.getElementById('chk-busup').checked;
+    const busDownOn = document.getElementById('chk-busdown').checked;
+    const hotelOn   = document.getElementById('chk-hotel').checked;
+    const busUpVal   = parseFloat(document.getElementById('val-busup').value) || 0;
+    const busDownVal = parseFloat(document.getElementById('val-busdown').value) || 0;
+    const hotelVal   = parseFloat(document.getElementById('val-hotel').value) || 0;
+
+    const rooms = Math.ceil(n / 2);
+    const hotelPP = hotelOn ? (rooms * hotelVal * 4) / n : 0;
+    const busUpPP   = busUpOn   ? busUpVal   : 0;
+    const busDownPP = busDownOn ? busDownVal : 0;
+
+    return {
+      busUpOn, busDownOn, hotelOn,
+      busUpVal, busDownVal, hotelVal,
+      busUpPP, busDownPP, hotelPP,
+      rooms,
+      total: busUpPP + busDownPP + hotelPP
+    };
+  }
+
+  function calc(n, mode) {
+    const r = RATES[mode];
+    const cabs = Math.ceil(n / 4);
+    // city cab: 4 days of local riding (Day 4 cab is special Ramoji)
+    const cityTransportPP = (r.cabPerDay * 4 * cabs) / n;
+    const ramojicabPP     = (r.ramojicab * cabs) / n;
+    const autoPP          = r.autoMisc;
+    const travelTotal     = cityTransportPP + ramojicabPP + autoPP;
+
+    const foodPP     = r.food.d1 + r.food.d2 + r.food.d3 + r.food.d4 + r.food.d5;
+    const drinkPP    = r.drinks;
+    const attrPP     = r.attractions;
+    const miscPP     = r.snacks + r.buffer + (r.extras || 0);
+    const estimatedTotal = travelTotal + foodPP + drinkPP + attrPP + miscPP;
+
+    return {
+      cityTransportPP, ramojicabPP, autoPP, travelTotal,
+      foodPP, drinkPP, attrPP, miscPP,
+      snacks: r.snacks, buffer: r.buffer, extras: r.extras || 0,
+      cabs,
+      cabPerDay: r.cabPerDay,
+      ramojicabTotal: r.ramojicab * cabs,
+      mode,
+      estimatedTotal
+    };
+  }
+
+  function render() {
+    const n = currentPeople;
+    const mode = currentMode;
+    const c = calc(n, mode);
+    const pb = getPrebooked(n);
+    const isComfort = mode === 'comfort';
+    const grandTotal = c.estimatedTotal + pb.total;
+
+    document.getElementById('people-display').textContent = n + (n === 1 ? ' person' : ' people');
+    document.getElementById('scooter-banner').innerHTML = cabBannerText(n);
+    document.querySelectorAll('.pp').forEach(el => el.classList.toggle('active', +el.dataset.n === n));
+
+    ['busup','busdown','hotel'].forEach(k => {
+      const chk = document.getElementById('chk-' + k);
+      const item = document.getElementById('pb-' + k);
+      if (item) item.classList.toggle('pb-disabled', !chk.checked);
+    });
+
+    document.getElementById('hotel-hint').textContent =
+      `${pb.rooms} room${pb.rooms>1?'s':''} × 4 nights ÷ ${n} people = ${fmt(pb.hotelPP)}/person`;
+
+    document.getElementById('cost-body').innerHTML = `
+      <div class="estimated-label">
+        <span>📊 Estimated On-Trip Costs</span>
+        <span class="est-sub">Calculated for your group size &amp; mode · 5 days</span>
+      </div>
+      <div class="cost-grid">
+
+        <div class="cost-category">
+          <div class="cost-cat-header">🚗 Local Transport</div>
+          <div class="cost-row">
+            <span>${c.cabs} cab${c.cabs>1?'s':''} × ₹${c.cabPerDay}/day × 4 city days ÷ ${n}</span>
+            <span class="cost-amt">${fmt(c.cityTransportPP)}</span>
+          </div>
+          <div class="cost-row">
+            <span>Ramoji Film City cab return (₹${c.ramojicabTotal} ÷ ${n})</span>
+            <span class="cost-amt">${fmt(c.ramojicabPP)}</span>
+          </div>
+          <div class="cost-row">
+            <span>Autos in Old City + misc Ola${isComfort ? ' + Ola Prime' : ''}</span>
+            <span class="cost-amt">${fmt(c.autoPP)}</span>
+          </div>
+          <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.travelTotal)}</span></div>
+        </div>
+
+        <div class="cost-category">
+          <div class="cost-cat-header">🍛 Food · 5 Days</div>
+          <div class="cost-row">
+            <span>Day 1 — Nimrah + Shah Ghouse + Bawarchi</span>
+            <span class="cost-amt">${fmt(RATES[mode].food.d1)}</span>
+          </div>
+          <div class="cost-row">
+            <span>Day 2 — Breakfast + Paradise + Waterfront</span>
+            <span class="cost-amt">${fmt(RATES[mode].food.d2)}</span>
+          </div>
+          <div class="cost-row">
+            <span>Day 3 — Lucky Café + Shadab + Jewel of Nizam</span>
+            <span class="cost-amt">${fmt(RATES[mode].food.d3)}</span>
+          </div>
+          <div class="cost-row">
+            <span>Day 4 — Hotel + Ramoji FC food + SodaBOW</span>
+            <span class="cost-amt">${fmt(RATES[mode].food.d4)}</span>
+          </div>
+          <div class="cost-row">
+            <span>Day 5 — Hotel + Kritunga + airport snacks</span>
+            <span class="cost-amt">${fmt(RATES[mode].food.d5)}</span>
+          </div>
+          <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.foodPP)}</span></div>
+        </div>
+
+        <div class="cost-category">
+          <div class="cost-cat-header">🍺 Drinks · 3 Nights</div>
+          <div class="cost-row">
+            <span>Night 1 — 10 Downing Street (beers)</span>
+            <span class="cost-amt">${fmt(isComfort ? 1200 : 600)}</span>
+          </div>
+          <div class="cost-row">
+            <span>Night 2 — FARZI Café (cocktails)</span>
+            <span class="cost-amt">${fmt(isComfort ? 1500 : 600)}</span>
+          </div>
+          <div class="cost-row">
+            <span>Night 4 — SodaBottleOpenerWala (casual rounds)</span>
+            <span class="cost-amt">${fmt(isComfort ? 500 : 200)}</span>
+          </div>
+          <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.drinkPP)}</span></div>
+        </div>
+
+        <div class="cost-category">
+          <div class="cost-cat-header">🗺️ Attractions &amp; Misc</div>
+          <div class="cost-row"><span>Charminar entry ₹35 × ${n} ÷ ${n}</span><span class="cost-amt">₹35</span></div>
+          <div class="cost-row"><span>Chowmahalla Palace ₹80</span><span class="cost-amt">₹80</span></div>
+          <div class="cost-row"><span>Golconda Fort ₹35 + guide ₹200÷${n}</span><span class="cost-amt">₹${Math.round(35 + 200/n)}</span></div>
+          <div class="cost-row"><span>Qutb Shahi Tombs ₹35</span><span class="cost-amt">₹35</span></div>
+          <div class="cost-row"><span>Salar Jung Museum ₹20</span><span class="cost-amt">₹20</span></div>
+          <div class="cost-row"><span>Hussain Sagar boat ₹100</span><span class="cost-amt">₹100</span></div>
+          <div class="cost-row"><span>Ramoji FC ticket ${isComfort ? '(premium ₹1,650)' : '(standard ₹1,350)'}</span><span class="cost-amt">${isComfort ? '₹1,650' : '₹1,350'}</span></div>
+          <div class="cost-row"><span>Nehru Zoo ₹80 + bus ₹25</span><span class="cost-amt">₹105</span></div>
+          <div class="cost-row"><span>Shilparamam entry ₹50</span><span class="cost-amt">₹50</span></div>
+          <div class="cost-row"><span>Chai, snacks, Begum Bazaar buys</span><span class="cost-amt">${fmt(c.snacks)}</span></div>
+          ${isComfort ? `<div class="cost-row"><span>Laad Bazaar, pearls, crafts shopping</span><span class="cost-amt">${fmt(c.extras)}</span></div>` : ''}
+          <div class="cost-row"><span>Emergency buffer</span><span class="cost-amt">${fmt(c.buffer)}</span></div>
+          <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.attrPP + c.miscPP)}</span></div>
+        </div>
+
+      </div>
+
+      <!-- GRAND TOTAL -->
+      <div class="cost-grand-total">
+        <div class="cgt-breakdown">
+          ${pb.busUpOn || pb.busDownOn || pb.hotelOn ? `
+          <div class="cgt-breakdown-rows">
+            ${pb.busUpOn   ? `<div class="cgt-brow"><span>✈️/🚂 Travel to Hyderabad</span><span>${fmt(pb.busUpPP)}</span></div>` : ''}
+            ${pb.busDownOn ? `<div class="cgt-brow"><span>✈️/🚂 Return journey</span><span>${fmt(pb.busDownPP)}</span></div>` : ''}
+            ${pb.hotelOn   ? `<div class="cgt-brow"><span>🏨 Hotel (${pb.rooms} room${pb.rooms>1?'s':''} × 4 nights)</span><span>${fmt(pb.hotelPP)}</span></div>` : ''}
+            <div class="cgt-brow cgt-brow-sub"><span>Estimated on-trip</span><span>${fmt(c.estimatedTotal)}</span></div>
+          </div>` : ''}
+        </div>
+        <div class="cgt-left">
+          <div class="cgt-label">${isComfort ? '✨ Comfortable' : '🎒 Budget'} · ${n} ${n===1?'Person':'People'} · Per Person</div>
+          <div class="cgt-amount">${fmt(grandTotal)}</div>
+        </div>
+        <div class="cgt-right">
+          <div class="cgt-carry-label">Carry in hand</div>
+          <div class="cgt-carry">${fmt(grandTotal * 1.1)}</div>
+          <div class="cgt-carry-note">+10% buffer</div>
+          <div class="cgt-group-total">Group total: <strong>${fmt(grandTotal * n)}</strong></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function setMode(mode, btn) {
+    currentMode = mode;
+    document.querySelectorAll('.cost-toggle').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const hotelInput = document.getElementById('val-hotel');
+    if (!hotelInput.dataset.edited) {
+      hotelInput.value = mode === 'comfort' ? 4500 : 2000;
+    }
+    render();
+  }
+
+  function setPeople(n) {
+    currentPeople = n;
+    render();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('val-hotel').addEventListener('input', function() {
+      this.dataset.edited = 'true';
+    });
+  });
+
+  function buildPills() {
+    const wrap = document.getElementById('people-pills');
+    for (let i = 1; i <= 12; i++) {
+      const b = document.createElement('button');
+      b.className = 'pp' + (i === 2 ? ' active' : '');
+      b.dataset.n = i;
+      b.textContent = i;
+      b.onclick = () => setPeople(i);
+      wrap.appendChild(b);
+    }
+  }
+
+  buildPills();
+  render();
+</script>
+</body>
+</html>
