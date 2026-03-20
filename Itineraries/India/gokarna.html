@@ -1,1782 +1,3527 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gokarna Trip — Mar 27–29</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --sand: #f5ede0;
-    --sand2: #eddfc8;
-    --ocean: #1a4a5c;
-    --ocean-light: #2d7a96;
-    --coral: #e05c3a;
-    --gold: #c9933a;
-    --green: #3a6b4a;
-    --text: #1c1c1c;
-    --muted: #6b6258;
-    --white: #fefaf5;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gokarna Trip — Mar 27–29</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --sand: #f5ede0;
+      --sand2: #eddfc8;
+      --ocean: #1a4a5c;
+      --ocean-light: #2d7a96;
+      --coral: #e05c3a;
+      --gold: #c9933a;
+      --green: #3a6b4a;
+      --text: #1c1c1c;
+      --muted: #6b6258;
+      --white: #fefaf5;
+    }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-  body {
-    background: var(--sand);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    min-height: 100vh;
-  }
+    body {
+      background: var(--sand);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
 
-  /* HERO */
-  .hero {
-    background: var(--ocean);
-    color: var(--white);
-    padding: 60px 40px 50px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    bottom: -60px; left: -60px;
-    width: 300px; height: 300px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.04);
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    top: -80px; right: -40px;
-    width: 400px; height: 400px;
-    border-radius: 50%;
-    background: rgba(201,147,58,0.12);
-  }
-  .hero-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 14px;
-  }
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(36px, 7vw, 64px);
-    line-height: 1.05;
-    font-weight: 700;
-    margin-bottom: 10px;
-  }
-  .hero h1 em {
-    font-style: italic;
-    color: var(--gold);
-  }
-  .hero-sub {
-    font-size: 14px;
-    color: rgba(255,255,255,0.55);
-    margin-top: 16px;
-    letter-spacing: 0.5px;
-  }
-  .hero-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 24px;
-  }
-  .pill {
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 100px;
-    padding: 5px 14px;
-    font-size: 12px;
-    color: rgba(255,255,255,0.75);
-    font-family: 'DM Mono', monospace;
-  }
+    /* HERO */
+    .hero {
+      background: var(--ocean);
+      color: var(--white);
+      padding: 60px 40px 50px;
+      position: relative;
+      overflow: hidden;
+    }
 
-  /* TRANSPORT BAR */
-  .transport-bar {
-    background: var(--ocean-light);
-    color: white;
-    padding: 14px 40px;
-    font-size: 12.5px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .transport-bar strong { font-weight: 500; }
-  .transport-bar .dot { opacity: 0.4; }
+    .hero::before {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+    }
 
-  /* DAYS */
-  .days-container {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 40px 20px 60px;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-  }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -40px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: rgba(201, 147, 58, 0.12);
+    }
 
-  /* DAY CARD */
-  .day-card {
-    background: var(--white);
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
-  }
-  .day-header {
-    padding: 24px 28px 20px;
-    border-bottom: 1px solid var(--sand2);
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .day-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-  .day-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--ocean);
-    line-height: 1.2;
-  }
-  .day-theme {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-  .day-badge {
-    background: var(--ocean);
-    color: white;
-    border-radius: 12px;
-    padding: 6px 14px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
 
-  /* BLOCKS */
-  .block {
-    border-bottom: 1px solid var(--sand2);
-  }
-  .block:last-child { border-bottom: none; }
-  .block-header {
-    padding: 18px 28px 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .block-icon {
-    width: 30px; height: 30px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    flex-shrink: 0;
-  }
-  .morning .block-icon { background: #fff4e0; }
-  .afternoon .block-icon { background: #e0f0ff; }
-  .evening .block-icon { background: #f0e8ff; }
-  .block-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 7vw, 64px);
+      line-height: 1.05;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
 
-  /* TIMELINE */
-  .timeline {
-    padding: 16px 28px 22px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-  .tl-item {
-    display: grid;
-    grid-template-columns: 64px 1fr;
-    gap: 0 16px;
-    position: relative;
-  }
-  .tl-item:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    left: 30px;
-    top: 28px;
-    bottom: -4px;
-    width: 1px;
-    background: var(--sand2);
-  }
-  .tl-time {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    padding-top: 6px;
-    line-height: 1.4;
-    text-align: right;
-  }
-  .tl-dot-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 6px;
-    margin-right: -10px;
-  }
-  .tl-dot {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: var(--ocean-light);
-    flex-shrink: 0;
-    margin-top: 3px;
-    border: 2px solid var(--white);
-    outline: 1px solid var(--ocean-light);
-    position: relative;
-    z-index: 1;
-  }
-  .tl-content {
-    padding: 2px 0 20px 8px;
-  }
-  .tl-title {
-    font-weight: 500;
-    font-size: 14.5px;
-    color: var(--text);
-    line-height: 1.3;
-    margin-bottom: 3px;
-  }
-  .tl-desc {
-    font-size: 12.5px;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-  .tl-desc strong {
-    color: var(--text);
-    font-weight: 500;
-  }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
 
-  /* CHIPS */
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-top: 6px;
-  }
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    padding: 3px 9px;
-    border-radius: 100px;
-    font-family: 'DM Mono', monospace;
-  }
-  .chip-food { background: #fff0e6; color: #c9603a; border: 1px solid #f5d5c5; }
-  .chip-transport { background: #e6f0ff; color: #2d5a96; border: 1px solid #c5d5f5; }
-  .chip-tip { background: #e8f5ec; color: #2d6b4a; border: 1px solid #b5dfc5; }
-  .chip-warn { background: #fff8e0; color: #9b7a00; border: 1px solid #f0dfa0; }
-  .chip-drink { background: #f0e6ff; color: #6040a0; border: 1px solid #d5c5f5; }
+    .hero-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.55);
+      margin-top: 16px;
+      letter-spacing: 0.5px;
+    }
 
-  /* SPECIAL CALLOUTS */
-  .callout {
-    margin: 0 28px 20px;
-    padding: 14px 18px;
-    border-radius: 12px;
-    font-size: 12.5px;
-    line-height: 1.6;
-    display: flex;
-    gap: 10px;
-  }
-  .callout-trek { background: #e8f4ec; border: 1px solid #b5d9c0; color: #1c4a2c; }
-  .callout-warn { background: #fff8e6; border: 1px solid #f0dfa0; color: #5a4000; }
-  .callout-night { background: #f0e8ff; border: 1px solid #d5c5f5; color: #3a1c6a; }
-  .callout-icon { font-size: 16px; flex-shrink: 0; }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
 
-  /* SUMMARY ROW */
-  .summary-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--sand2);
-    border-top: 1px solid var(--sand2);
-  }
-  .summary-cell {
-    background: var(--white);
-    padding: 14px 18px;
-    text-align: center;
-  }
-  .summary-cell .s-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 3px;
-  }
-  .summary-cell .s-val {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ocean);
-  }
+    .pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.75);
+      font-family: 'DM Mono', monospace;
+    }
 
-  /* TIPS SECTION */
-  .tips-section {
-    background: var(--ocean);
-    color: white;
-    border-radius: 20px;
-    padding: 28px;
-    margin-top: 0;
-  }
-  .tips-section h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    margin-bottom: 18px;
-    color: var(--gold);
-  }
-  .tips-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .tip-item {
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 12px;
-    padding: 14px;
-    font-size: 12.5px;
-    line-height: 1.6;
-    color: rgba(255,255,255,0.8);
-  }
-  .tip-item strong {
-    display: block;
-    color: white;
-    font-weight: 500;
-    margin-bottom: 3px;
-    font-size: 13px;
-  }
+    /* TRANSPORT BAR */
+    .transport-bar {
+      background: var(--ocean-light);
+      color: white;
+      padding: 14px 40px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-  /* MAPS LIST */
-  .maps-section {
-    background: var(--white);
-    border-radius: 20px;
-    padding: 28px;
-    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
-  }
-  .maps-section h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    color: var(--ocean);
-    margin-bottom: 18px;
-  }
-  .maps-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .map-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12.5px;
-    padding: 8px 12px;
-    background: var(--sand);
-    border-radius: 8px;
-    color: var(--text);
-    text-decoration: none;
-    transition: background 0.15s, transform 0.1s;
-  }
-  a.map-item:hover {
-    background: var(--sand2);
-    transform: translateY(-1px);
-  }
-  .map-item .mi-icon { font-size: 14px; }
-  .map-cat {
-    font-family: 'DM Mono', monospace;
-    font-size: 9.5px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    grid-column: 1/-1;
-    margin-top: 4px;
-    padding-left: 4px;
-  }
+    .transport-bar strong {
+      font-weight: 500;
+    }
 
-  /* COST SECTION */
-  .cost-section {
-    background: var(--white);
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
-  }
+    .transport-bar .dot {
+      opacity: 0.4;
+    }
 
-  /* PRE-BOOKED SECTION */
-  .prebooked-wrap {
-    padding: 20px 28px;
-    border-bottom: 1px solid var(--sand2);
-    background: var(--white);
-  }
-  body.dark .prebooked-wrap { border-color: #1e2e3e; }
-  .prebooked-label-row { display: flex; align-items: flex-start; margin-bottom: 14px; }
-  .prebooked-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
-  .prebooked-sub { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
-  .prebooked-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .prebooked-item {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    background: var(--sand); border: 1.5px solid var(--sand2); border-radius: 12px;
-    padding: 12px 14px; transition: opacity 0.2s;
-  }
-  body.dark .prebooked-item { background: #0f1c28; border-color: #1e2e3e; }
-  .prebooked-item.pb-full { grid-column: 1 / -1; }
-  .prebooked-item.pb-disabled { opacity: 0.38; }
-  .pb-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
-  .pb-info { min-width: 0; }
-  .pb-name { font-size: 13px; font-weight: 500; color: var(--text); }
-  .pb-hint { font-size: 10.5px; color: var(--muted); font-family: 'DM Mono', monospace; margin-top: 2px; }
-  .pb-right {
-    display: flex; align-items: center; gap: 4px;
-    background: var(--white); border: 1px solid var(--sand2);
-    border-radius: 8px; padding: 5px 10px; flex-shrink: 0;
-  }
-  body.dark .pb-right { background: #17222e; border-color: #2a3a4a; }
-  .pb-rupee { font-size: 13px; color: var(--muted); font-weight: 500; }
-  .pb-input {
-    border: none; background: transparent;
-    font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500;
-    color: var(--text); width: 72px; text-align: right; outline: none;
-    -moz-appearance: textfield;
-  }
-  .pb-input::-webkit-outer-spin-button,
-  .pb-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  .pb-unit { font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; white-space: nowrap; }
-  .pb-switch { position: relative; display: inline-block; width: 36px; height: 20px; flex-shrink: 0; }
-  .pb-switch input { opacity: 0; width: 0; height: 0; }
-  .pb-slider {
-    position: absolute; inset: 0; background: var(--sand2);
-    border-radius: 20px; cursor: pointer; transition: background 0.2s;
-  }
-  body.dark .pb-slider { background: #2a3a4a; }
-  .pb-slider::before {
-    content: ''; position: absolute;
-    height: 14px; width: 14px; left: 3px; top: 3px;
-    background: white; border-radius: 50%; transition: transform 0.2s;
-  }
-  .pb-switch input:checked + .pb-slider { background: var(--ocean-light); }
-  .pb-switch input:checked + .pb-slider::before { transform: translateX(16px); }
+    /* DAYS */
+    .days-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
 
-  /* ESTIMATED LABEL */
-  .estimated-label {
-    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-    font-size: 13px; font-weight: 500; color: var(--text);
-    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--sand2); flex-wrap: wrap;
-  }
-  body.dark .estimated-label { border-color: #1e2e3e; }
-  .est-sub { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+    /* DAY CARD */
+    .day-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.07);
+    }
 
-  /* BREAKDOWN ROWS IN GRAND TOTAL */
-  .cgt-breakdown { width: 100%; margin-bottom: 4px; }
-  .cgt-breakdown-rows {
-    display: flex; flex-direction: column; gap: 4px;
-    background: rgba(255,255,255,0.06); border-radius: 10px;
-    padding: 10px 14px; margin-bottom: 14px;
-  }
-  .cgt-brow {
-    display: flex; justify-content: space-between;
-    font-size: 11.5px; color: rgba(255,255,255,0.6); font-family: 'DM Mono', monospace;
-  }
-  .cgt-brow-sub {
-    border-top: 1px solid rgba(255,255,255,0.1);
-    margin-top: 4px; padding-top: 6px; color: rgba(255,255,255,0.45);
-  }
+    .day-header {
+      padding: 24px 28px 20px;
+      border-bottom: 1px solid var(--sand2);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
 
-  @media (max-width: 600px) {
-    .prebooked-grid { grid-template-columns: 1fr; }
-    .prebooked-item.pb-full { grid-column: 1; }
-    .prebooked-wrap { padding: 16px; }
-  }
-  .cost-header {
-    background: linear-gradient(135deg, #1a3a2a 0%, #0f2a38 100%);
-    padding: 28px 28px 24px;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .cost-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 6px;
-  }
-  .cost-header h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    color: white;
-    font-weight: 700;
-  }
-  .cost-subtitle {
-    font-size: 11.5px;
-    color: rgba(255,255,255,0.5);
-    margin-top: 4px;
-    font-family: 'DM Mono', monospace;
-  }
-  .cost-controls { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
-  .cost-toggle-wrap { display: flex; gap: 8px; }
-  .cost-toggle {
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.2);
-    color: rgba(255,255,255,0.7);
-    border-radius: 100px;
-    padding: 7px 16px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .cost-toggle.active {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: #1a1200;
-    font-weight: 500;
-  }
+    .day-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
 
-  /* PEOPLE PICKER */
-  .people-picker-wrap {
-    background: var(--sand);
-    padding: 20px 28px;
-    border-bottom: 1px solid var(--sand2);
-  }
-  body.dark .people-picker-wrap { background: #0f1c28; border-color: #1e2e3e; }
-  .people-label-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
-  .people-label {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
-  }
-  .people-count-display {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    color: var(--ocean-light);
-    font-weight: 500;
-  }
-  .people-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 14px;
-  }
-  .pp {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    border: 1.5px solid var(--sand2);
-    background: var(--white);
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.15s;
-    display: flex; align-items: center; justify-content: center;
-  }
-  body.dark .pp { background: #17222e; border-color: #2a3a4a; }
-  .pp:hover { border-color: var(--ocean-light); color: var(--ocean-light); }
-  .pp.active {
-    background: var(--ocean-light);
-    border-color: var(--ocean-light);
-    color: white;
-    transform: scale(1.1);
-  }
+    .day-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ocean);
+      line-height: 1.2;
+    }
 
-  /* SCOOTER BANNER */
-  .scooter-banner {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--white);
-    border: 1.5px solid var(--ocean-light);
-    border-radius: 12px;
-    padding: 12px 16px;
-    font-size: 13px;
-    color: var(--text);
-    line-height: 1.5;
-  }
-  body.dark .scooter-banner { background: #0a1a28; }
-  .scooter-banner strong { color: var(--ocean-light); font-weight: 500; }
-  .sb-emoji { font-size: 20px; letter-spacing: -2px; flex-shrink: 0; }
-  .sb-logic { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-family: 'DM Mono', monospace; }
+    .day-theme {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
 
-  /* COST BODY */
-  .cost-view { padding: 24px 28px; }
-  .cost-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  .cost-category {
-    background: var(--sand);
-    border-radius: 14px;
-    padding: 16px;
-  }
-  body.dark .cost-category { background: #0f1c28; }
-  .cost-cat-header {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ocean-light);
-    margin-bottom: 10px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--sand2);
-  }
-  body.dark .cost-cat-header { border-color: #1e2e3e; }
-  .cost-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--muted);
-    padding: 4px 0;
-    line-height: 1.5;
-  }
-  .cost-row span:first-child { flex: 1; }
-  .cost-amt {
-    font-family: 'DM Mono', monospace;
-    font-size: 11.5px;
-    color: var(--text);
-    font-weight: 500;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .cost-row.sub-total {
-    border-top: 1px solid var(--sand2);
-    margin-top: 6px;
-    padding-top: 8px;
-    font-weight: 500;
-    color: var(--text);
-  }
-  body.dark .cost-row.sub-total { border-color: #1e2e3e; }
-  .cost-row.sub-total .cost-amt { color: var(--ocean-light); }
+    .day-badge {
+      background: var(--ocean);
+      color: white;
+      border-radius: 12px;
+      padding: 6px 14px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
-  /* GRAND TOTAL */
-  .cost-grand-total {
-    margin-top: 20px;
-    background: linear-gradient(135deg, var(--ocean) 0%, #1a4a3a 100%);
-    border-radius: 16px;
-    padding: 24px 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-  .cgt-left { flex: 1; }
-  .cgt-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.55);
-    margin-bottom: 6px;
-  }
-  .cgt-amount {
-    font-family: 'Playfair Display', serif;
-    font-size: 42px;
-    font-weight: 700;
-    color: var(--gold);
-    line-height: 1;
-  }
-  .cgt-right {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 12px;
-    padding: 14px 20px;
-    text-align: right;
-    min-width: 180px;
-  }
-  .cgt-carry-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.45);
-    margin-bottom: 4px;
-  }
-  .cgt-carry {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: white;
-  }
-  .cgt-carry-note {
-    font-size: 10px;
-    color: rgba(255,255,255,0.4);
-    font-family: 'DM Mono', monospace;
-    margin-top: 3px;
-  }
-  .cgt-group-total {
-    font-size: 11px;
-    color: rgba(255,255,255,0.55);
-    font-family: 'DM Mono', monospace;
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-  }
-  .cgt-group-total strong { color: rgba(255,255,255,0.85); }
+    /* BLOCKS */
+    .block {
+      border-bottom: 1px solid var(--sand2);
+    }
 
-  @media (max-width: 600px) {
-    .cost-grid { grid-template-columns: 1fr; }
-    .cost-header { flex-direction: column; }
-    .cgt-amount { font-size: 32px; }
-    .cost-grand-total { flex-direction: column; }
-    .cgt-right { text-align: left; min-width: unset; width: 100%; }
-    .people-picker-wrap { padding: 16px; }
-  }
+    .block:last-child {
+      border-bottom: none;
+    }
+
+    .block-header {
+      padding: 18px 28px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .block-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .morning .block-icon {
+      background: #fff4e0;
+    }
+
+    .afternoon .block-icon {
+      background: #e0f0ff;
+    }
+
+    .evening .block-icon {
+      background: #f0e8ff;
+    }
+
+    .block-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* TIMELINE */
+    .timeline {
+      padding: 16px 28px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 0 16px;
+      position: relative;
+    }
+
+    .tl-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 30px;
+      top: 28px;
+      bottom: -4px;
+      width: 1px;
+      background: var(--sand2);
+    }
+
+    .tl-time {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 6px;
+      line-height: 1.4;
+      text-align: right;
+    }
+
+    .tl-dot-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 6px;
+      margin-right: -10px;
+    }
+
+    .tl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ocean-light);
+      flex-shrink: 0;
+      margin-top: 3px;
+      border: 2px solid var(--white);
+      outline: 1px solid var(--ocean-light);
+      position: relative;
+      z-index: 1;
+    }
+
+    .tl-content {
+      padding: 2px 0 20px 8px;
+    }
+
+    .tl-title {
+      font-weight: 500;
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .tl-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .tl-desc strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* CHIPS */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 100px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .chip-food {
+      background: #fff0e6;
+      color: #c9603a;
+      border: 1px solid #f5d5c5;
+    }
+
+    .chip-transport {
+      background: #e6f0ff;
+      color: #2d5a96;
+      border: 1px solid #c5d5f5;
+    }
+
+    .chip-tip {
+      background: #e8f5ec;
+      color: #2d6b4a;
+      border: 1px solid #b5dfc5;
+    }
+
+    .chip-warn {
+      background: #fff8e0;
+      color: #9b7a00;
+      border: 1px solid #f0dfa0;
+    }
+
+    .chip-drink {
+      background: #f0e6ff;
+      color: #6040a0;
+      border: 1px solid #d5c5f5;
+    }
+
+    /* SPECIAL CALLOUTS */
+    .callout {
+      margin: 0 28px 20px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      display: flex;
+      gap: 10px;
+    }
+
+    .callout-trek {
+      background: #e8f4ec;
+      border: 1px solid #b5d9c0;
+      color: #1c4a2c;
+    }
+
+    .callout-warn {
+      background: #fff8e6;
+      border: 1px solid #f0dfa0;
+      color: #5a4000;
+    }
+
+    .callout-night {
+      background: #f0e8ff;
+      border: 1px solid #d5c5f5;
+      color: #3a1c6a;
+    }
+
+    .callout-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    /* SUMMARY ROW */
+    .summary-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--sand2);
+      border-top: 1px solid var(--sand2);
+    }
+
+    .summary-cell {
+      background: var(--white);
+      padding: 14px 18px;
+      text-align: center;
+    }
+
+    .summary-cell .s-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .summary-cell .s-val {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ocean);
+    }
+
+    /* TIPS SECTION */
+    .tips-section {
+      background: var(--ocean);
+      color: white;
+      border-radius: 20px;
+      padding: 28px;
+      margin-top: 0;
+    }
+
+    .tips-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      margin-bottom: 18px;
+      color: var(--gold);
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .tip-item {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .tip-item strong {
+      display: block;
+      color: white;
+      font-weight: 500;
+      margin-bottom: 3px;
+      font-size: 13px;
+    }
+
+    /* MAPS LIST */
+    .maps-section {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    .maps-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--ocean);
+      margin-bottom: 18px;
+    }
+
+    .maps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .map-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      padding: 8px 12px;
+      background: var(--sand);
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    a.map-item:hover {
+      background: var(--sand2);
+      transform: translateY(-1px);
+    }
+
+    .map-item .mi-icon {
+      font-size: 14px;
+    }
+
+    .map-cat {
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      grid-column: 1/-1;
+      margin-top: 4px;
+      padding-left: 4px;
+    }
+
+    /* COST SECTION */
+    .cost-section {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    /* PRE-BOOKED SECTION */
+    .prebooked-wrap {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--sand2);
+      background: var(--white);
+    }
+
+    body.dark .prebooked-wrap {
+      border-color: #1e2e3e;
+    }
+
+    .prebooked-label-row {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .prebooked-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .prebooked-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .prebooked-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .prebooked-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--sand);
+      border: 1.5px solid var(--sand2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      transition: opacity 0.2s;
+    }
+
+    body.dark .prebooked-item {
+      background: #0f1c28;
+      border-color: #1e2e3e;
+    }
+
+    .prebooked-item.pb-full {
+      grid-column: 1 / -1;
+    }
+
+    .prebooked-item.pb-disabled {
+      opacity: 0.38;
+    }
+
+    .pb-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pb-info {
+      min-width: 0;
+    }
+
+    .pb-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .pb-hint {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      margin-top: 2px;
+    }
+
+    .pb-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--white);
+      border: 1px solid var(--sand2);
+      border-radius: 8px;
+      padding: 5px 10px;
+      flex-shrink: 0;
+    }
+
+    body.dark .pb-right {
+      background: #17222e;
+      border-color: #2a3a4a;
+    }
+
+    .pb-rupee {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .pb-input {
+      border: none;
+      background: transparent;
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      width: 72px;
+      text-align: right;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .pb-input::-webkit-outer-spin-button,
+    .pb-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .pb-unit {
+      font-size: 10px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      white-space: nowrap;
+    }
+
+    .pb-switch {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .pb-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .pb-slider {
+      position: absolute;
+      inset: 0;
+      background: var(--sand2);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    body.dark .pb-slider {
+      background: #2a3a4a;
+    }
+
+    .pb-slider::before {
+      content: '';
+      position: absolute;
+      height: 14px;
+      width: 14px;
+      left: 3px;
+      top: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    .pb-switch input:checked+.pb-slider {
+      background: var(--ocean-light);
+    }
+
+    .pb-switch input:checked+.pb-slider::before {
+      transform: translateX(16px);
+    }
+
+    /* ESTIMATED LABEL */
+    .estimated-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--sand2);
+      flex-wrap: wrap;
+    }
+
+    body.dark .estimated-label {
+      border-color: #1e2e3e;
+    }
+
+    .est-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* BREAKDOWN ROWS IN GRAND TOTAL */
+    .cgt-breakdown {
+      width: 100%;
+      margin-bottom: 4px;
+    }
+
+    .cgt-breakdown-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .cgt-brow {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.6);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .cgt-brow-sub {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 4px;
+      padding-top: 6px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 600px) {
+      .prebooked-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .prebooked-item.pb-full {
+        grid-column: 1;
+      }
+
+      .prebooked-wrap {
+        padding: 16px;
+      }
+    }
+
+    .cost-header {
+      background: linear-gradient(135deg, #1a3a2a 0%, #0f2a38 100%);
+      padding: 28px 28px 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cost-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .cost-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: white;
+      font-weight: 700;
+    }
+
+    .cost-subtitle {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 4px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .cost-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .cost-toggle-wrap {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cost-toggle {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.7);
+      border-radius: 100px;
+      padding: 7px 16px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cost-toggle.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #1a1200;
+      font-weight: 500;
+    }
+
+    /* PEOPLE PICKER */
+    .people-picker-wrap {
+      background: var(--sand);
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--sand2);
+    }
+
+    body.dark .people-picker-wrap {
+      background: #0f1c28;
+      border-color: #1e2e3e;
+    }
+
+    .people-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .people-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .people-count-display {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--ocean-light);
+      font-weight: 500;
+    }
+
+    .people-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pp {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--sand2);
+      background: var(--white);
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.dark .pp {
+      background: #17222e;
+      border-color: #2a3a4a;
+    }
+
+    .pp:hover {
+      border-color: var(--ocean-light);
+      color: var(--ocean-light);
+    }
+
+    .pp.active {
+      background: var(--ocean-light);
+      border-color: var(--ocean-light);
+      color: white;
+      transform: scale(1.1);
+    }
+
+    /* SCOOTER BANNER */
+    .scooter-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border: 1.5px solid var(--ocean-light);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    body.dark .scooter-banner {
+      background: #0a1a28;
+    }
+
+    .scooter-banner strong {
+      color: var(--ocean-light);
+      font-weight: 500;
+    }
+
+    .sb-emoji {
+      font-size: 20px;
+      letter-spacing: -2px;
+      flex-shrink: 0;
+    }
+
+    .sb-logic {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* COST BODY */
+    .cost-view {
+      padding: 24px 28px;
+    }
+
+    .cost-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .cost-category {
+      background: var(--sand);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    body.dark .cost-category {
+      background: #0f1c28;
+    }
+
+    .cost-cat-header {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ocean-light);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--sand2);
+    }
+
+    body.dark .cost-cat-header {
+      border-color: #1e2e3e;
+    }
+
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 0;
+      line-height: 1.5;
+    }
+
+    .cost-row span:first-child {
+      flex: 1;
+    }
+
+    .cost-amt {
+      font-family: 'DM Mono', monospace;
+      font-size: 11.5px;
+      color: var(--text);
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cost-row.sub-total {
+      border-top: 1px solid var(--sand2);
+      margin-top: 6px;
+      padding-top: 8px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    body.dark .cost-row.sub-total {
+      border-color: #1e2e3e;
+    }
+
+    .cost-row.sub-total .cost-amt {
+      color: var(--ocean-light);
+    }
+
+    /* GRAND TOTAL */
+    .cost-grand-total {
+      margin-top: 20px;
+      background: linear-gradient(135deg, var(--ocean) 0%, #1a4a3a 100%);
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cgt-left {
+      flex: 1;
+    }
+
+    .cgt-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 6px;
+    }
+
+    .cgt-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .cgt-right {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px 20px;
+      text-align: right;
+      min-width: 180px;
+    }
+
+    .cgt-carry-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 4px;
+    }
+
+    .cgt-carry {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .cgt-carry-note {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.4);
+      font-family: 'DM Mono', monospace;
+      margin-top: 3px;
+    }
+
+    .cgt-group-total {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.55);
+      font-family: 'DM Mono', monospace;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cgt-group-total strong {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    @media (max-width: 600px) {
+      .cost-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cost-header {
+        flex-direction: column;
+      }
+
+      .cgt-amount {
+        font-size: 32px;
+      }
+
+      .cost-grand-total {
+        flex-direction: column;
+      }
+
+      .cgt-right {
+        text-align: left;
+        min-width: unset;
+        width: 100%;
+      }
+
+      .people-picker-wrap {
+        padding: 16px;
+      }
+    }
 
 
-  body.dark {
-    --sand: #111820;
-    --sand2: #1e2730;
-    --ocean: #0f2a38;
-    --ocean-light: #2d7a96;
-    --coral: #e05c3a;
-    --gold: #d4a44a;
-    --green: #3a6b4a;
-    --text: #e8e0d4;
-    --muted: #8a9aaa;
-    --white: #17222e;
-  }
-  body.dark .hero { background: #091318; }
-  body.dark .day-card { box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
-  body.dark .transport-bar { background: #1a4a5c; }
-  body.dark .chip-food { background: #2a1a10; color: #e08060; border-color: #3a2a20; }
-  body.dark .chip-transport { background: #0a1a2a; color: #6ab0e0; border-color: #1a2a3a; }
-  body.dark .chip-tip { background: #0a1a10; color: #6ab080; border-color: #1a2a1a; }
-  body.dark .chip-warn { background: #1a1a00; color: #c0a020; border-color: #2a2a00; }
-  body.dark .chip-drink { background: #1a0a2a; color: #a080e0; border-color: #2a1a3a; }
-  body.dark .callout-trek { background: #0a1a10; border-color: #1a3a20; color: #a0d0b0; }
-  body.dark .callout-warn { background: #1a1500; border-color: #3a2a00; color: #c0a040; }
-  body.dark .callout-night { background: #150a20; border-color: #2a1a35; color: #c0a0e0; }
-  body.dark .morning .block-icon { background: #1a1500; }
-  body.dark .afternoon .block-icon { background: #0a1520; }
-  body.dark .evening .block-icon { background: #150a20; }
-  body.dark .map-item { background: #0f1c28; }
-  body.dark .maps-section { box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+    body.dark {
+      --sand: #111820;
+      --sand2: #1e2730;
+      --ocean: #0f2a38;
+      --ocean-light: #2d7a96;
+      --coral: #e05c3a;
+      --gold: #d4a44a;
+      --green: #3a6b4a;
+      --text: #e8e0d4;
+      --muted: #8a9aaa;
+      --white: #17222e;
+    }
 
-  /* DARK MODE TOGGLE */
-  .dm-toggle {
-    position: fixed;
-    top: 16px; right: 16px;
-    z-index: 999;
-    background: rgba(0,0,0,0.35);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,0.15);
-    color: white;
-    border-radius: 100px;
-    padding: 7px 14px;
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .dm-toggle:hover { background: rgba(0,0,0,0.5); }
+    body.dark .hero {
+      background: #091318;
+    }
 
-  @media (max-width: 600px) {
-    .hero { padding: 40px 20px 36px; }
-    .transport-bar { padding: 12px 20px; }
-    .timeline { padding: 14px 16px 18px; }
-    .block-header { padding: 16px 16px 0; }
-    .day-header { padding: 18px 16px 14px; }
-    .callout { margin: 0 16px 16px; }
-    .summary-row { grid-template-columns: 1fr 1fr 1fr; }
-    .tips-grid { grid-template-columns: 1fr; }
-    .maps-grid { grid-template-columns: 1fr; }
-  }
-  /* EXPORT BUTTON */
-  .export-btn {
-    position: fixed;
-    bottom: 24px; right: 24px;
-    z-index: 998;
-    background: var(--coral);
-    color: white;
-    border: none;
-    border-radius: 100px;
-    padding: 12px 22px;
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    box-shadow: 0 4px 20px rgba(224,92,58,0.4);
-    transition: transform 0.15s, box-shadow 0.15s;
-    display: flex; align-items: center; gap: 7px;
-  }
-  .export-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(224,92,58,0.5); }
+    body.dark .day-card {
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    }
 
-  /* HINT MODAL */
-  .hint-btn {
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.2);
-    color: rgba(255,255,255,0.75);
-    border-radius: 100px;
-    padding: 5px 12px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    cursor: pointer;
-    transition: background 0.2s;
-    display: flex; align-items: center; gap: 5px;
-  }
-  .hint-btn:hover { background: rgba(255,255,255,0.2); }
-  .modal-backdrop {
-    display: none;
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.55);
-    z-index: 1000;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal-box {
-    background: var(--white);
-    border-radius: 20px;
-    max-width: 520px;
-    width: 100%;
-    overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-  }
-  .modal-head {
-    background: linear-gradient(135deg, #1a3a2a 0%, #0f2a38 100%);
-    padding: 22px 24px 18px;
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  .modal-head h4 {
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    color: white;
-    font-weight: 700;
-  }
-  .modal-close {
-    background: rgba(255,255,255,0.1);
-    border: none; color: white;
-    border-radius: 50%; width: 30px; height: 30px;
-    font-size: 16px; cursor: pointer; line-height: 1;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .modal-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
-  .hint-col {
-    background: var(--sand);
-    border-radius: 14px;
-    padding: 16px;
-  }
-  body.dark .hint-col { background: #0f1c28; }
-  .hint-col-head {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ocean);
-    margin-bottom: 10px;
-    display: flex; align-items: center; gap: 6px;
-  }
-  body.dark .hint-col-head { color: var(--ocean-light); }
-  .hint-row {
-    display: flex; gap: 10px;
-    font-size: 12px; color: var(--muted);
-    padding: 5px 0;
-    border-bottom: 1px solid var(--sand2);
-    line-height: 1.5;
-  }
-  body.dark .hint-row { border-color: #1e2e3e; }
-  .hint-row:last-child { border-bottom: none; }
-  .hint-row .hcat { width: 90px; flex-shrink: 0; font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--muted); padding-top: 1px; }
-  .hint-row .hval { flex: 1; color: var(--text); }
+    body.dark .transport-bar {
+      background: #1a4a5c;
+    }
 
-  /* PRINT STYLES */
-  @media print {
-    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    .dm-toggle, .export-btn, .modal-backdrop { display: none !important; }
-    .cost-section, .hint-btn { display: none !important; }
-    body { background: white !important; --sand: #f5ede0; --white: #fff; --text: #1c1c1c; --muted: #6b6258; }
-    .hero { padding: 32px 28px 28px; }
-    .days-container { padding: 24px 16px 40px; gap: 24px; max-width: 100%; }
-    .day-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
-    .tips-section { break-inside: avoid; }
-    .maps-section { break-inside: avoid; }
-    .tl-item { break-inside: avoid; }
-    a.map-item { color: #1c1c1c !important; text-decoration: none; }
-    .transport-bar { background: #1a4a5c !important; }
-    .hero { background: #1a4a5c !important; }
-    .summary-row { break-inside: avoid; }
-    .callout { break-inside: avoid; }
-  }
-</style>
+    body.dark .chip-food {
+      background: #2a1a10;
+      color: #e08060;
+      border-color: #3a2a20;
+    }
+
+    body.dark .chip-transport {
+      background: #0a1a2a;
+      color: #6ab0e0;
+      border-color: #1a2a3a;
+    }
+
+    body.dark .chip-tip {
+      background: #0a1a10;
+      color: #6ab080;
+      border-color: #1a2a1a;
+    }
+
+    body.dark .chip-warn {
+      background: #1a1a00;
+      color: #c0a020;
+      border-color: #2a2a00;
+    }
+
+    body.dark .chip-drink {
+      background: #1a0a2a;
+      color: #a080e0;
+      border-color: #2a1a3a;
+    }
+
+    body.dark .callout-trek {
+      background: #0a1a10;
+      border-color: #1a3a20;
+      color: #a0d0b0;
+    }
+
+    body.dark .callout-warn {
+      background: #1a1500;
+      border-color: #3a2a00;
+      color: #c0a040;
+    }
+
+    body.dark .callout-night {
+      background: #150a20;
+      border-color: #2a1a35;
+      color: #c0a0e0;
+    }
+
+    body.dark .morning .block-icon {
+      background: #1a1500;
+    }
+
+    body.dark .afternoon .block-icon {
+      background: #0a1520;
+    }
+
+    body.dark .evening .block-icon {
+      background: #150a20;
+    }
+
+    body.dark .map-item {
+      background: #0f1c28;
+    }
+
+    body.dark .maps-section {
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* DARK MODE TOGGLE */
+    .dm-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: white;
+      border-radius: 100px;
+      padding: 7px 14px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .dm-toggle:hover {
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 40px 20px 36px;
+      }
+
+      .transport-bar {
+        padding: 12px 20px;
+      }
+
+      .timeline {
+        padding: 14px 16px 18px;
+      }
+
+      .block-header {
+        padding: 16px 16px 0;
+      }
+
+      .day-header {
+        padding: 18px 16px 14px;
+      }
+
+      .callout {
+        margin: 0 16px 16px;
+      }
+
+      .summary-row {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .maps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* EXPORT BUTTON */
+    .export-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 998;
+      background: var(--coral);
+      color: white;
+      border: none;
+      border-radius: 100px;
+      padding: 12px 22px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(224, 92, 58, 0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .export-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(224, 92, 58, 0.5);
+    }
+
+    /* HINT MODAL */
+    .hint-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.75);
+      border-radius: 100px;
+      padding: 5px 12px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hint-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-head {
+      background: linear-gradient(135deg, #1a3a2a 0%, #0f2a38 100%);
+      padding: 22px 24px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: white;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: white;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hint-col {
+      background: var(--sand);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    body.dark .hint-col {
+      background: #0f1c28;
+    }
+
+    .hint-col-head {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ocean);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body.dark .hint-col-head {
+      color: var(--ocean-light);
+    }
+
+    .hint-row {
+      display: flex;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 5px 0;
+      border-bottom: 1px solid var(--sand2);
+      line-height: 1.5;
+    }
+
+    body.dark .hint-row {
+      border-color: #1e2e3e;
+    }
+
+    .hint-row:last-child {
+      border-bottom: none;
+    }
+
+    .hint-row .hcat {
+      width: 90px;
+      flex-shrink: 0;
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      padding-top: 1px;
+    }
+
+    .hint-row .hval {
+      flex: 1;
+      color: var(--text);
+    }
+
+
+    /* ── SCROLL PROGRESS ── */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--coral));
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* ── DAY NAV ── */
+    .day-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--sand);
+      border-bottom: 1px solid var(--sand2);
+      padding: 0 20px;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      transition: background 0.2s;
+    }
+
+    .day-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    body.dark .day-nav {
+      background: var(--sand);
+    }
+
+    .day-nav-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 12px 18px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .day-nav-btn:hover {
+      color: var(--ocean-light);
+    }
+
+    .day-nav-btn.active {
+      color: var(--ocean-light);
+      border-bottom-color: var(--ocean-light);
+    }
+
+    /* ── DAY STATS STRIP ── */
+    .day-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--sand2);
+      border-bottom: 1px solid var(--sand2);
+    }
+
+    .day-stat {
+      background: var(--white);
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    .ds-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .ds-val {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ocean);
+    }
+
+    body.dark .ds-val {
+      color: var(--ocean-light);
+    }
+
+    /* ── INLINE MAP LINK ── */
+    .tl-maplink {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      color: var(--ocean-light);
+      text-decoration: none;
+      border: 1px solid var(--sand2);
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin-top: 5px;
+      transition: background 0.15s;
+    }
+
+    .tl-maplink:hover {
+      background: var(--sand);
+    }
+
+    body.dark .tl-maplink:hover {
+      background: #0f1c28;
+    }
+
+    /* ── NEW CHIP TYPES ── */
+    .chip-cash {
+      background: #fce8e0;
+      color: #a03020;
+      border: 1px solid #f0c0b0;
+    }
+
+    .chip-book {
+      background: #e0f8ff;
+      color: #006080;
+      border: 1px solid #b0e0f0;
+    }
+
+    body.dark .chip-cash {
+      background: #200a08;
+      color: #e07060;
+      border-color: #380f0f;
+    }
+
+    body.dark .chip-book {
+      background: #002a36;
+      color: #40b0d0;
+      border-color: #003d4d;
+    }
+
+    /* ── TIP SECTION HEADER ── */
+    .tips-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+
+    .tips-count {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* ── TIP TAGS ── */
+    .tip-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(201, 147, 58, 0.18);
+      border-radius: 4px;
+      padding: 2px 6px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    /* ── MAP ITEM ARROW ── */
+    .mi-name {
+      flex: 1;
+    }
+
+    .mi-arrow {
+      font-size: 10px;
+      color: var(--muted);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    a.map-item:hover .mi-arrow {
+      opacity: 1;
+    }
+
+    /* ── HERO WEATHER BADGE ── */
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-weather-badge {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* ── CURRENCY TOGGLE ── */
+    .currency-toggle-wrap {
+      display: flex;
+      gap: 5px;
+    }
+
+    .curr-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.5);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .curr-btn.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: white;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* ── SAVINGS BAR ── */
+    .savings-bar {
+      background: var(--sand);
+      border-top: 1px solid var(--sand2);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    body.dark .savings-bar {
+      background: #0a1520;
+      border-color: #1e2e3e;
+    }
+
+    .savings-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .savings-track {
+      flex: 1;
+      height: 6px;
+      background: var(--sand2);
+      border-radius: 3px;
+      overflow: hidden;
+      min-width: 60px;
+    }
+
+    body.dark .savings-track {
+      background: #1e2e3e;
+    }
+
+    .savings-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      border-radius: 3px;
+      transition: width 0.4s ease;
+    }
+
+    .savings-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ── WEATHER & PACKING ── */
+    .weather-packing {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    body.dark .weather-packing {
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .wp-header {
+      background: linear-gradient(135deg, #0f2a1a 0%, #1a3a4a 100%);
+      padding: 22px 28px 18px;
+    }
+
+    .wp-header-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .wp-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: white;
+      font-weight: 700;
+    }
+
+    .wp-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--sand2);
+    }
+
+    .wp-col {
+      background: var(--white);
+      padding: 20px 24px;
+    }
+
+    .wp-col-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ocean-light);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--sand2);
+    }
+
+    .wp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 12.5px;
+      border-bottom: 1px solid var(--sand2);
+      gap: 8px;
+    }
+
+    .wp-row:last-child {
+      border-bottom: none;
+    }
+
+    .wp-key {
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .wp-val {
+      font-weight: 500;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .wp-pack-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .wp-pack-item {
+      background: var(--sand);
+      border: 1px solid var(--sand2);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    body.dark .wp-pack-item {
+      background: #0f1c28;
+      border-color: #1e2e3e;
+    }
+
+    /* ── EMERGENCY CONTACTS ── */
+    .emergency-section {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    body.dark .emergency-section {
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .emg-header {
+      background: linear-gradient(135deg, #3a0a0a 0%, #1a0a0a 100%);
+      padding: 18px 24px;
+    }
+
+    .emg-header-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #e09080;
+      margin-bottom: 4px;
+    }
+
+    .emg-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: white;
+    }
+
+    .emg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--sand2);
+    }
+
+    .emg-item {
+      background: var(--white);
+      padding: 16px 18px;
+    }
+
+    .emg-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .emg-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .emg-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      color: var(--ocean-light);
+      font-weight: 500;
+    }
+
+    /* ── PRE-TRIP CHECKLIST ── */
+    .checklist-section {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    body.dark .checklist-section {
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .checklist-header {
+      background: linear-gradient(135deg, #2a1a0a 0%, #1a2a0a 100%);
+      padding: 20px 26px;
+    }
+
+    .checklist-header-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .checklist-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: white;
+    }
+
+    .checklist-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--sand2);
+    }
+
+    .checklist-col {
+      background: var(--white);
+      padding: 18px 22px;
+    }
+
+    .checklist-col-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ocean-light);
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--sand2);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--sand2);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      display: none;
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--sand2);
+      border-radius: 5px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      transition: all 0.15s;
+      background: var(--sand);
+    }
+
+    body.dark .check-box {
+      background: #1e2e3e;
+      border-color: #2a3a4a;
+    }
+
+    .check-item.checked .check-box {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+
+    .check-text {
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.4;
+      flex: 1;
+      transition: opacity 0.15s;
+    }
+
+    .check-item.checked .check-text {
+      opacity: 0.42;
+      text-decoration: line-through;
+    }
+
+    .checklist-progress {
+      padding: 12px 22px;
+      border-top: 1px solid var(--sand2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+    }
+
+    .cl-prog-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .cl-prog-bar {
+      flex: 1;
+      height: 5px;
+      background: var(--sand2);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .cl-prog-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    /* ── SHARE BUTTON ── */
+    .share-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 998;
+      background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: white;
+      border-radius: 100px;
+      padding: 10px 18px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .share-btn:hover {
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ocean);
+      color: white;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      padding: 9px 18px;
+      border-radius: 100px;
+      opacity: 0;
+      transition: all 0.3s;
+      pointer-events: none;
+      z-index: 1010;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── RESPONSIVE ADDITIONS ── */
+    @media (max-width: 600px) {
+      .day-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .wp-body {
+        grid-template-columns: 1fr;
+      }
+
+      .checklist-body {
+        grid-template-columns: 1fr;
+      }
+
+      .emg-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .share-btn {
+        display: none;
+      }
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .dm-toggle,
+      .export-btn,
+      .share-btn,
+      .modal-backdrop,
+      .day-nav,
+      #scroll-progress,
+      #toast,
+      .checklist-section,
+      .savings-bar {
+        display: none !important;
+      }
+
+      .cost-section,
+      .hint-btn {
+        display: none !important;
+      }
+
+      body {
+        background: white !important;
+        --sand: #f5ede0;
+        --white: #fff;
+        --text: #1c1c1c;
+        --muted: #6b6258;
+      }
+
+      .hero {
+        padding: 32px 28px 28px;
+      }
+
+      .days-container {
+        padding: 24px 16px 40px;
+        gap: 24px;
+        max-width: 100%;
+      }
+
+      .day-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+
+      .tips-section {
+        break-inside: avoid;
+      }
+
+      .maps-section {
+        break-inside: avoid;
+      }
+
+      .tl-item {
+        break-inside: avoid;
+      }
+
+      a.map-item {
+        color: #1c1c1c !important;
+        text-decoration: none;
+      }
+
+      .transport-bar {
+        background: #1a4a5c !important;
+      }
+
+      .hero {
+        background: #1a4a5c !important;
+      }
+
+      .summary-row {
+        break-inside: avoid;
+      }
+
+      .callout {
+        break-inside: avoid;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<button class="dm-toggle" onclick="document.body.classList.toggle('dark');this.textContent=document.body.classList.contains('dark')?'☀️ Light':'🌙 Dark'">🌙 Dark</button>
+  <div id="scroll-progress"></div>
 
-<button class="export-btn" onclick="window.print()">📄 Export as PDF</button>
+  <button class="dm-toggle" id="dm-btn" onclick="toggleDark()">🌙 Dark</button>
 
-<!-- HINT MODAL -->
-<div class="modal-backdrop" id="hint-modal" onclick="if(event.target===this)closeHint()">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h4>🎒 Budget vs ✨ Comfortable</h4>
-      <button class="modal-close" onclick="closeHint()">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="hint-col">
-        <div class="hint-col-head">🎒 Budget Mode</div>
-        <div class="hint-row"><span class="hcat">🛵 Scooter</span><span class="hval">₹350/day per scooter — basic rental, no AC obviously</span></div>
-        <div class="hint-row"><span class="hcat">🏨 Hotel</span><span class="hval">Non-AC room · ₹2,125/night per room · 2 sharing</span></div>
-        <div class="hint-row"><span class="hcat">🍽️ Food</span><span class="hval">Order one main + drink per meal · skip extras · no dessert</span></div>
-        <div class="hint-row"><span class="hcat">🍺 Drinks</span><span class="hval">Pre-buy from Golden Wines · limit to 2–3 beers/person/night · avoid IL MIO cocktails</span></div>
-        <div class="hint-row"><span class="hcat">🚤 Boat</span><span class="hval">₹300/person from Paradise → Om Beach</span></div>
-        <div class="hint-row"><span class="hcat">🚶 Autos</span><span class="hval">Only for bus stand Day 3 · walk everywhere else</span></div>
-      </div>
-      <div class="hint-col">
-        <div class="hint-col-head">✨ Comfortable Mode</div>
-        <div class="hint-row"><span class="hcat">🛵 Scooter</span><span class="hval">₹500/day · better model, cleaner condition, easier to get</span></div>
-        <div class="hint-row"><span class="hcat">🏨 Hotel</span><span class="hval">AC room · ₹2,875/night per room · essential in March heat</span></div>
-        <div class="hint-row"><span class="hcat">🍽️ Food</span><span class="hval">Order freely · starters, mains, dessert · no menu anxiety</span></div>
-        <div class="hint-row"><span class="hcat">🍺 Drinks</span><span class="hval">Drinks both evenings (Fri + Sat) · cocktails at IL MIO fine · Golden Wines + cafe</span></div>
-        <div class="hint-row"><span class="hcat">🚤 Boat</span><span class="hval">₹500/person · negotiate less, take what's available</span></div>
-        <div class="hint-row"><span class="hcat">🚗 Autos</span><span class="hval">Take autos whenever convenient · ₹150 budgeted for misc rides</span></div>
-        <div class="hint-row"><span class="hcat">🛍️ Extras</span><span class="hval">₹500 for souvenirs, impulse buys, coconut ice cream etc.</span></div>
-      </div>
-      <div style="font-size:11px;color:var(--muted);text-align:center;font-family:'DM Mono',monospace;">
-        Both modes assume you're sensible — not flashpacking, not backpacker-tight. Just different thresholds.
-      </div>
-    </div>
-  </div>
-</div>
+  <button class="share-btn" onclick="shareTrip()">🔗 Share</button>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-tag">📍 Gokarna, Karnataka</div>
-  <h1>Three Days in<br><em>Gokarna</em></h1>
-  <div class="hero-sub">Mar 27 – 29 &nbsp;·&nbsp; SHADAXARI NILAYA &nbsp;·&nbsp; 6 PM bus on Mar 29</div>
-  <div class="hero-pills">
-    <span class="pill">🛵 Scooter trip</span>
-    <span class="pill">🏖️ Beach trek Day 2</span>
-    <span class="pill">🗺️ Yana Caves Day 1</span>
-    <span class="pill">🏰 Mirjan Fort Day 3</span>
-    <span class="pill">🍺 Drinks &amp; wind-down Sat eve</span>
-  </div>
-</div>
+  <div id="toast"></div>
 
-<!-- TRANSPORT BAR -->
-<div class="transport-bar">
-  <strong>🛵 Rent a scooter first thing Friday morning</strong>
-  <span class="dot">—</span>
-  <span>₹350–500/day · Keep it all 3 days · Return Sunday before 4 PM</span>
-  <span class="dot">—</span>
-  <span>Rental shops 5 min walk from hotel on main road</span>
-</div>
+  <button class="export-btn" onclick="window.print()">📄 Export as PDF</button>
 
-<!-- MAIN -->
-<div class="days-container">
-
-  <!-- ───────── DAY 1 ───────── -->
-  <div class="day-card">
-    <div class="day-header">
-      <div>
-        <div class="day-label">Day 1 · Friday · March 27</div>
-        <div class="day-title">Arrive → Yana → Temple → Main Beach</div>
-        <div class="day-theme">Long day but perfectly paced · ~120 km total riding</div>
+  <!-- HINT MODAL -->
+  <div class="modal-backdrop" id="hint-modal" onclick="if(event.target===this)closeHint()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h4>🎒 Budget vs ✨ Comfortable</h4>
+        <button class="modal-close" onclick="closeHint()">✕</button>
       </div>
-      <div class="day-badge">Mar 27</div>
-    </div>
-
-    <!-- MORNING -->
-    <div class="block morning">
-      <div class="block-header">
-        <div class="block-icon">🌅</div>
-        <div class="block-label">Morning</div>
-      </div>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-time">8:00</div>
-          <div class="tl-content">
-            <div class="tl-title">Arrive in Gokarna · Check-in at SHADAXARI NILAYA</div>
-            <div class="tl-desc">Freshen up, change. Leave bags. Take 30 mins to settle in before stepping out. Don't waste time unpacking fully.</div>
-          </div>
+      <div class="modal-body">
+        <div class="hint-col">
+          <div class="hint-col-head">🎒 Budget Mode</div>
+          <div class="hint-row"><span class="hcat">🛵 Scooter</span><span class="hval">₹350/day per scooter — basic
+              rental, no AC obviously</span></div>
+          <div class="hint-row"><span class="hcat">🏨 Hotel</span><span class="hval">Non-AC room · ₹2,125/night per room
+              · 2 sharing</span></div>
+          <div class="hint-row"><span class="hcat">🍽️ Food</span><span class="hval">Order one main + drink per meal ·
+              skip extras · no dessert</span></div>
+          <div class="hint-row"><span class="hcat">🍺 Drinks</span><span class="hval">Pre-buy from Golden Wines · limit
+              to 2–3 beers/person/night · avoid IL MIO cocktails</span></div>
+          <div class="hint-row"><span class="hcat">🚤 Boat</span><span class="hval">₹300/person from Paradise → Om
+              Beach</span></div>
+          <div class="hint-row"><span class="hcat">🚶 Autos</span><span class="hval">Only for bus stand Day 3 · walk
+              everywhere else</span></div>
         </div>
-        <div class="tl-item">
-          <div class="tl-time">8:45</div>
-          <div class="tl-content">
-            <div class="tl-title">Rent Scooter · Main road outside hotel</div>
-            <div class="tl-desc">Takes 10–15 mins. Carry your DL + Aadhar. Cost ₹350–500/day. Ask to keep it for all 3 days. Saves you renting again.</div>
-            <div class="chips"><span class="chip chip-transport">🛵 Scooter rental</span><span class="chip chip-tip">📋 Need DL + Aadhar</span></div>
-          </div>
+        <div class="hint-col">
+          <div class="hint-col-head">✨ Comfortable Mode</div>
+          <div class="hint-row"><span class="hcat">🛵 Scooter</span><span class="hval">₹500/day · better model, cleaner
+              condition, easier to get</span></div>
+          <div class="hint-row"><span class="hcat">🏨 Hotel</span><span class="hval">AC room · ₹2,875/night per room ·
+              essential in March heat</span></div>
+          <div class="hint-row"><span class="hcat">🍽️ Food</span><span class="hval">Order freely · starters, mains,
+              dessert · no menu anxiety</span></div>
+          <div class="hint-row"><span class="hcat">🍺 Drinks</span><span class="hval">Drinks both evenings (Fri + Sat) ·
+              cocktails at IL MIO fine · Golden Wines + cafe</span></div>
+          <div class="hint-row"><span class="hcat">🚤 Boat</span><span class="hval">₹500/person · negotiate less, take
+              what's available</span></div>
+          <div class="hint-row"><span class="hcat">🚗 Autos</span><span class="hval">Take autos whenever convenient ·
+              ₹150 budgeted for misc rides</span></div>
+          <div class="hint-row"><span class="hcat">🛍️ Extras</span><span class="hval">₹500 for souvenirs, impulse buys,
+              coconut ice cream etc.</span></div>
         </div>
-        <div class="tl-item">
-          <div class="tl-time">9:15</div>
-          <div class="tl-content">
-            <div class="tl-title">Breakfast · Dattaprasad Tiffin Canteen</div>
-            <div class="tl-desc">3 min scooter from hotel. Best local South Indian in Gokarna — idli, vada, upma. Cheap, fast, filling. <strong>Don't skip this.</strong></div>
-            <div class="chips"><span class="chip chip-food">🍽️ Dattaprasad</span><span class="chip chip-tip">⏱️ 30–40 min</span></div>
-          </div>
+        <div style="font-size:11px;color:var(--muted);text-align:center;font-family:'DM Mono',monospace;">
+          Both modes assume you're sensible — not flashpacking, not backpacker-tight. Just different thresholds.
         </div>
-        <div class="tl-item">
-          <div class="tl-time">10:00</div>
-          <div class="tl-content">
-            <div class="tl-title">🏞️ Depart for Yana Caves</div>
-            <div class="tl-desc"><strong>~52 km · 1.5 hrs · Scooter via NH66 then forest road.</strong> Road is smooth till the turnoff, then gets slightly patchy last 10 km. Go slow on that stretch. Ride is very scenic — Western Ghats forest roads.</div>
-            <div class="chips"><span class="chip chip-transport">🛵 52 km one way</span><span class="chip chip-warn">⚠️ Last 10 km rough</span><span class="chip chip-tip">🕙 Arrive ~11:30 AM</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">11:30</div>
-          <div class="tl-content">
-            <div class="tl-title">Explore Yana Caves</div>
-            <div class="tl-desc">20–30 min forest walk from parking. See <strong>Bhairaveshwara Shikhara</strong> (85m black limestone monolith) and <strong>Mohini Shikhara</strong>. Small temple inside. Explore around the base of the rocks — the scale is wild.</div>
-            <div class="chips"><span class="chip chip-tip">🥾 Wear closed footwear</span><span class="chip chip-tip">💧 Carry water from Gokarna</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- AFTERNOON -->
-    <div class="block afternoon">
-      <div class="block-header">
-        <div class="block-icon">☀️</div>
-        <div class="block-label">Afternoon</div>
-      </div>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-time">1:00</div>
-          <div class="tl-content">
-            <div class="tl-title">Lunch at Yana</div>
-            <div class="tl-desc">Basic local stalls near the caves entry. Simple rice meals and snacks. Eat here — nothing great but functional. Don't wait till Gokarna, it's a long ride back.</div>
-            <div class="chips"><span class="chip chip-food">🍛 Local stalls</span><span class="chip chip-warn">💵 Carry cash — no UPI sometimes</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">1:45</div>
-          <div class="tl-content">
-            <div class="tl-title">Depart Yana → Return to Gokarna</div>
-            <div class="tl-desc">~1.5 hrs. Take it easy, you've had a long morning. Reach hotel by ~3:15 PM.</div>
-            <div class="chips"><span class="chip chip-transport">🛵 52 km back</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">3:15</div>
-          <div class="tl-content">
-            <div class="tl-title">Back at hotel · Rest</div>
-            <div class="tl-desc">Shower, recharge. 45–60 mins. <strong>You need this</strong> before the evening — and also sleep early tonight since tomorrow is a 6:30 AM wake-up for the trek.</div>
-            <div class="chips"><span class="chip chip-warn">😴 Sleep early tonight</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- EVENING -->
-    <div class="block evening">
-      <div class="block-header">
-        <div class="block-icon">🌆</div>
-        <div class="block-label">Evening</div>
-      </div>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-time">5:00</div>
-          <div class="tl-content">
-            <div class="tl-title">🛕 Mahabaleshwar Temple</div>
-            <div class="tl-desc"><strong>5 min walk from hotel.</strong> One of the oldest and most important Shiva temples in Karnataka. Go at 5 PM — evening aarti is around 5:30–6 PM. Good energy. No shorts inside — carry a change or wrap.</div>
-            <div class="chips"><span class="chip chip-tip">🚶 Walk from hotel</span><span class="chip chip-warn">👗 No shorts inside</span><span class="chip chip-tip">⏱️ 45 min</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">6:00</div>
-          <div class="tl-content">
-            <div class="tl-title">🏖️ Gokarna Main Beach · Evening stroll</div>
-            <div class="tl-desc"><strong>Right next to the temple — 2 min walk.</strong> This is the local beach, not the tourist beach. Very different vibe — more spiritual, quiet. Walk along it for 20–30 mins. Good sunset views.</div>
-            <div class="chips"><span class="chip chip-transport">🚶 2 min walk from temple</span><span class="chip chip-tip">📸 Golden hour here</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">7:00</div>
-          <div class="tl-content">
-            <div class="tl-title">🍽️ Dinner · The Coco Leaf</div>
-            <div class="tl-desc">Best ambience dinner of the trip. String lights, open air, good menu — grilled fish, pasta, Indian mains. <strong>~5 min scooter from Main Beach.</strong> Order early as service can be slow. Back to hotel by 9 PM.</div>
-            <div class="chips"><span class="chip chip-food">🌴 The Coco Leaf</span><span class="chip chip-tip">🛵 5 min ride</span><span class="chip chip-warn">🕘 Be back by 9:30 PM max</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="summary-row">
-      <div class="summary-cell"><div class="s-label">Riding total</div><div class="s-val">~110 km</div></div>
-      <div class="summary-cell"><div class="s-label">Food stops</div><div class="s-val">Dattaprasad · Yana stalls · Coco Leaf</div></div>
-      <div class="summary-cell"><div class="s-label">Lights out</div><div class="s-val">9:30–10 PM</div></div>
-    </div>
-  </div>
-
-  <!-- ───────── DAY 2 ───────── -->
-  <div class="day-card">
-    <div class="day-header">
-      <div>
-        <div class="day-label">Day 2 · Saturday · March 28</div>
-        <div class="day-title">Beach Trek + Kudle Sunset + Drinks Night</div>
-        <div class="day-theme">The best day of the trip · Walk ~6 km · Drinks &amp; wind down</div>
-      </div>
-      <div class="day-badge">Mar 28</div>
-    </div>
-
-    <div class="callout callout-trek">
-      <div class="callout-icon">🥾</div>
-      <div><strong>Trek Route:</strong> Om Beach → Half Moon Beach (~45 min) → Paradise Beach (~45 min). One way ~1.5–2 hrs. Moderate difficulty — mix of sand, rock, and forest path. Start at 7:30 AM sharp to beat the heat. Carry: 2L water per person, snacks, cash (₹500), phone charged. Take the boat back from Paradise.</div>
-    </div>
-
-    <!-- MORNING -->
-    <div class="block morning">
-      <div class="block-header">
-        <div class="block-icon">🌅</div>
-        <div class="block-label">Morning</div>
-      </div>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-time">6:30</div>
-          <div class="tl-content">
-            <div class="tl-title">Wake up · Get ready · Pack for trek</div>
-            <div class="tl-desc">Pack light: water (2L), snacks, sunscreen, slippers with grip. Wear light clothes. Leave valuables at hotel. Just take your phone and cash.</div>
-            <div class="chips"><span class="chip chip-warn">⛔ Leave electronics at hotel</span><span class="chip chip-tip">💧 2L water per person</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">7:00</div>
-          <div class="tl-content">
-            <div class="tl-title">🍳 Breakfast · Namaste Cafe · Om Beach</div>
-            <div class="tl-desc">Ride scooter to Om Beach parking (~3 km, 8 min). Park here — it stays here all day. Namaste Cafe is right at the beach. Order a full English or eggs with toast + juice. Fuel up well, you're about to walk a lot.</div>
-            <div class="chips"><span class="chip chip-food">🍽️ Namaste Cafe</span><span class="chip chip-transport">🛵 8 min from hotel</span><span class="chip chip-tip">🅿️ Park scooter at Om Beach</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">7:45</div>
-          <div class="tl-content">
-            <div class="tl-title">🏖️ Trek begins · Om Beach → Half Moon Beach</div>
-            <div class="tl-desc">Start from the <strong>right side of Om Beach</strong> (south end). Trail goes up through forest and rocky cliff. Views are insane at the top. <strong>~45 min to Half Moon.</strong></div>
-            <div class="chips"><span class="chip chip-tip">📍 Start from south end of Om</span><span class="chip chip-tip">⏱️ ~45 min</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">8:30</div>
-          <div class="tl-content">
-            <div class="tl-title">Half Moon Beach · Short rest</div>
-            <div class="tl-desc">Crescent-shaped, surrounded by cliffs. Very quiet. Splash around, rest 15–20 mins. Basic shack here for coconut water if needed. Then continue to Paradise.</div>
-            <div class="chips"><span class="chip chip-tip">🥥 Buy coconut water here</span><span class="chip chip-tip">⏱️ Rest 15–20 min</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">9:00</div>
-          <div class="tl-content">
-            <div class="tl-title">Half Moon → Paradise Beach</div>
-            <div class="tl-desc">Tougher stretch — rocks and uneven path. ~45 min. <strong>Go slow, it's slippery in parts.</strong></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- AFTERNOON -->
-    <div class="block afternoon">
-      <div class="block-header">
-        <div class="block-icon">☀️</div>
-        <div class="block-label">Afternoon</div>
-      </div>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-time">9:45</div>
-          <div class="tl-content">
-            <div class="tl-title">🏖️ Paradise Beach · Arrive &amp; Chill</div>
-            <div class="tl-desc">The most isolated beach on the trek. Very raw, very beautiful. Minimal tourists. Swim, lie down, just exist. Very limited food here — just one or two basic shacks. <strong>Carry your snacks.</strong></div>
-            <div class="chips"><span class="chip chip-warn">⚠️ Very limited food/water here</span><span class="chip chip-tip">📵 Network is weak</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">11:30</div>
-          <div class="tl-content">
-            <div class="tl-title">🚤 Boat back to Om Beach</div>
-            <div class="tl-desc">Negotiate with the local boatmen on Paradise Beach. <strong>₹300–500 per person.</strong> ~15–20 min boat ride back to Om Beach. 100% worth it — saves trekking back in the heat. Ask for it in advance so they're ready.</div>
-            <div class="chips"><span class="chip chip-transport">⛵ ₹300–500/person</span><span class="chip chip-tip">⏱️ 15–20 min ride</span><span class="chip chip-warn">💵 Carry cash</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">12:15</div>
-          <div class="tl-content">
-            <div class="tl-title">🍽️ Lunch · Namaste Cafe · Om Beach</div>
-            <div class="tl-desc">Back at Om Beach where you parked. Namaste does great grilled fish, hummus wraps, pasta. Sit with a view. Take it slow — you've earned this. Pick up scooter after lunch.</div>
-            <div class="chips"><span class="chip chip-food">🍽️ Namaste Cafe</span><span class="chip chip-tip">⏱️ 1 hr</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">1:30</div>
-          <div class="tl-content">
-            <div class="tl-title">Hotel · Rest &amp; Freshen up</div>
-            <div class="tl-desc">You've walked ~6 km in heat. Go back, shower, rest for 1.5 hrs. Important — tonight is your drinks night and you want energy for it.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- EVENING -->
-    <div class="block evening">
-      <div class="block-header">
-        <div class="block-icon">🌇</div>
-        <div class="block-label">Evening &amp; Night</div>
-      </div>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-time">4:30</div>
-          <div class="tl-content">
-            <div class="tl-title">🛵 Ride to Kudle Beach</div>
-            <div class="tl-desc"><strong>~2 km from hotel, 5 min ride.</strong> Kudle is the best sunset beach in Gokarna — long sandy stretch, good crowd, beach shacks. Arrive by 4:30 to get a good spot before sunset.</div>
-            <div class="chips"><span class="chip chip-transport">🛵 5 min from hotel</span><span class="chip chip-tip">🌅 Sunset ~6:30 PM in March</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">4:30</div>
-          <div class="tl-content">
-            <div class="tl-title">🏖️ Kudle Beach · Swim + Sunset</div>
-            <div class="tl-desc">Swim, relax, grab a beer at one of the shacks. Watch the sunset — one of the best in coastal Karnataka. The sky here goes full orange-pink. <strong>Sunset Cafe is right on Kudle.</strong></div>
-            <div class="chips"><span class="chip chip-food">🌅 Sunset Cafe — drinks start here</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">7:00</div>
-          <div class="tl-content">
-            <div class="tl-title">🍽️ Dinner · Sunset Cafe or Mantra Cafe</div>
-            <div class="tl-desc"><strong>Option A — Sunset Cafe (Kudle):</strong> Stay right here. Great peri peri fries, chicken tawa fry, grilled seafood. Start dinner here with drinks — relaxed vibe.<br><br><strong>Option B — Mantra Cafe (5 min walk up the hill):</strong> More dramatic view, hammocks, candlelight. Great if you want a more atmospheric dinner spot.</div>
-            <div class="chips"><span class="chip chip-food">🍽️ Sunset Cafe or Mantra</span><span class="chip chip-drink">🍺 Drinks start here</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">9:30</div>
-          <div class="tl-content">
-            <div class="tl-title">🎵 IL MIO Beach Front · Late Night Drinks</div>
-            <div class="tl-desc"><strong>5 min scooter ride.</strong> This is your party stop. DJ music, dance floor on the sand, good cocktails. Stays lively till midnight. This is the wind-down night — go loose.</div>
-            <div class="chips"><span class="chip chip-drink">🎶 IL MIO</span><span class="chip chip-transport">🛵 5 min ride</span><span class="chip chip-tip">🌙 Open till late</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="callout callout-night" style="margin-top:0;">
-      <div class="callout-icon">🍺</div>
-      <div><strong>Drinks plan for Saturday night:</strong> Start with beers at Kudle beach shack → dinner + drinks at Sunset Cafe or Mantra → late night at IL MIO. If you want to pre-stock spirits cheaply, hit <strong>Golden Wines</strong> (near police station in town) before heading to Kudle — saves money vs bar prices.</div>
-    </div>
-
-    <div class="summary-row">
-      <div class="summary-cell"><div class="s-label">Trek distance</div><div class="s-val">~6 km walk</div></div>
-      <div class="summary-cell"><div class="s-label">Food stops</div><div class="s-val">Namaste · Sunset Cafe · IL MIO</div></div>
-      <div class="summary-cell"><div class="s-label">Vibe</div><div class="s-val">Trek → Chill → Party</div></div>
-    </div>
-  </div>
-
-  <!-- ───────── DAY 3 ───────── -->
-  <div class="day-card">
-    <div class="day-header">
-      <div>
-        <div class="day-label">Day 3 · Sunday · March 29</div>
-        <div class="day-title">Checkout → Mirjan Fort → Lunch → Bus Home</div>
-        <div class="day-theme">Easy, relaxed last day · 6 PM bus · Leave hotel by 4:00 PM</div>
-      </div>
-      <div class="day-badge">Mar 29</div>
-    </div>
-
-    <div class="callout callout-warn">
-      <div class="callout-icon">🚌</div>
-      <div><strong>Bus buffer rule:</strong> Your bus is 6 PM. Bus stand is ~10 min from hotel. Leave hotel at <strong>4:00 PM sharp</strong> with luggage. Don't cut it close — Sundays can have extra crowd at the stand.</div>
-    </div>
-
-    <!-- MORNING -->
-    <div class="block morning">
-      <div class="block-header">
-        <div class="block-icon">🌅</div>
-        <div class="block-label">Morning</div>
-      </div>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-time">7:30</div>
-          <div class="tl-content">
-            <div class="tl-title">Wake up · Pack bags · Checkout</div>
-            <div class="tl-desc">Check out of room. <strong>Ask reception to keep your luggage</strong> — they'll hold it till you return at 4 PM. You don't need to vacate early, just hand off the bags.</div>
-            <div class="chips"><span class="chip chip-tip">🧳 Leave bags at hotel reception</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">8:15</div>
-          <div class="tl-content">
-            <div class="tl-title">🍳 Breakfast · Dattaprasad Tiffin Canteen</div>
-            <div class="tl-desc">Last chance at Gokarna's best local breakfast. Idli-sambar, dosa, upma. Quick, cheap, authentic. <strong>Closes by noon</strong> so morning is your only shot today.</div>
-            <div class="chips"><span class="chip chip-food">🍽️ Dattaprasad</span><span class="chip chip-warn">⚠️ Closes by noon</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">9:15</div>
-          <div class="tl-content">
-            <div class="tl-title">🏰 Ride to Mirjan Fort</div>
-            <div class="tl-desc"><strong>~25–30 km north on NH66 · ~40 min ride.</strong> Road is smooth and scenic. Fort is well-signposted. Arrive ~10 AM.</div>
-            <div class="chips"><span class="chip chip-transport">🛵 25 km north on NH66</span><span class="chip chip-tip">⏱️ Arrive ~10:00 AM</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">10:00</div>
-          <div class="tl-content">
-            <div class="tl-title">🌿 Mirjan Fort · Explore</div>
-            <div class="tl-desc">16th century fort built by the Queen of Ikkeri dynasty. Covered in thick green moss — incredibly photogenic. Multiple water wells inside, old towers, hidden corners. <strong>Very underrated — no crowd on a Sunday morning.</strong> Spend 1–1.5 hrs here comfortably.</div>
-            <div class="chips"><span class="chip chip-tip">📸 Best light before noon</span><span class="chip chip-tip">⏱️ 1–1.5 hrs</span><span class="chip chip-tip">✅ Free entry</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- AFTERNOON -->
-    <div class="block afternoon">
-      <div class="block-header">
-        <div class="block-icon">☀️</div>
-        <div class="block-label">Afternoon · The Farewell Loop</div>
-      </div>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-time">11:30</div>
-          <div class="tl-content">
-            <div class="tl-title">Head back to Gokarna</div>
-            <div class="tl-desc">~40 min back. Reach Gokarna by ~12:15 PM. Return scooter here if rental ends today — otherwise keep for one last beach stop.</div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">12:30</div>
-          <div class="tl-content">
-            <div class="tl-title">🍽️ Lunch · Mantra Cafe or Namaste Cafe</div>
-            <div class="tl-desc"><strong>Mantra:</strong> nice slow farewell lunch with views — order their rice bowl or the Indian thali. <strong>Namaste:</strong> if you want Om Beach for the last time. Either works — you have 1.5 hrs to eat and return.</div>
-            <div class="chips"><span class="chip chip-food">🍽️ Mantra or Namaste</span><span class="chip chip-warn">⏰ Eat by 1:30 PM max</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">2:00</div>
-          <div class="tl-content">
-            <div class="tl-title">Optional: Belekan Beach · Quick visit</div>
-            <div class="tl-desc">~8 km south of Gokarna · 15 min ride. Almost no tourists. Clean, quiet, beautiful. If you have energy — worth 30–40 mins here as your last beach stop. Otherwise skip and rest near the hotel.</div>
-            <div class="chips"><span class="chip chip-tip">💎 Hidden gem — barely any tourists</span><span class="chip chip-transport">🛵 15 min south</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">3:15</div>
-          <div class="tl-content">
-            <div class="tl-title">Return Scooter · Pick up Luggage</div>
-            <div class="tl-desc">Return scooter to rental shop. Pick up bags from hotel reception. Double check you haven't left anything — chargers, slippers, etc.</div>
-            <div class="chips"><span class="chip chip-tip">🛵 Return scooter by 3:30 PM</span><span class="chip chip-warn">🧳 Check room once more</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">4:00</div>
-          <div class="tl-content">
-            <div class="tl-title">🚌 Leave for Bus Stand</div>
-            <div class="tl-desc"><strong>~10 min auto/walk from hotel to bus stand.</strong> Reach by 4:15. You now have 1h45m buffer. Grab a snack, chai. Bus at 6 PM to Bangalore.</div>
-            <div class="chips"><span class="chip chip-transport">🛺 Auto to bus stand</span><span class="chip chip-tip">⏰ Leave hotel by 4:00 PM</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="summary-row">
-      <div class="summary-cell"><div class="s-label">Riding total</div><div class="s-val">~55 km</div></div>
-      <div class="summary-cell"><div class="s-label">Food stops</div><div class="s-val">Dattaprasad · Mantra / Namaste</div></div>
-      <div class="summary-cell"><div class="s-label">Bus</div><div class="s-val">6:00 PM → Bangalore</div></div>
-    </div>
-  </div>
-
-  <!-- TIPS -->
-  <div class="tips-section">
-    <h3>🔑 Essential Tips</h3>
-    <div class="tips-grid">
-      <div class="tip-item">
-        <strong>💵 Cash is king</strong>
-        No UPI at Paradise Beach, Yana stalls, and some shacks. Carry ₹1500–2000 in cash always. ATM near bus stand in Gokarna town.
-      </div>
-      <div class="tip-item">
-        <strong>📵 Network at Paradise Beach</strong>
-        All networks go weak between Half Moon and Paradise. Download offline maps (Google Maps → Gokarna area) before the trek.
-      </div>
-      <div class="tip-item">
-        <strong>🌡️ March heat is real</strong>
-        Temps ~32–35°C. Start the trek before 8 AM. Carry a small sunscreen. Wear a cap/hat. Drink water consistently — dehydration hits fast.
-      </div>
-      <div class="tip-item">
-        <strong>🍺 Buy drinks smart</strong>
-        Cafés charge ₹250–300 per beer. Golden Wines near police station sells at MRP (~₹100–120). Pre-stock for evenings at hotel/beach.
-      </div>
-      <div class="tip-item">
-        <strong>🛵 Scooter tips</strong>
-        Fill full tank Day 1 — one fill-up lasts all 3 days. Petrol pump is on main road. Park at Om Beach lot for the trek — safe and free.
-      </div>
-      <div class="tip-item">
-        <strong>🏖️ Best sunset spots in order</strong>
-        1. Kudle Beach (easiest access) · 2. Om Beach viewpoint (best view, 5 min walk up) · 3. Paradise Beach (if staying late on trek day)
       </div>
     </div>
   </div>
 
-  <!-- GOOGLE MAPS LIST -->
-  <div class="maps-section">
-    <h3>📍 Save All These on Google Maps</h3>
-    <div class="maps-grid">
-      <div class="map-cat">🏨 Stay</div>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJNYrKRAGDvjsR38Gn0bZiEyQ" target="_blank"><span class="mi-icon">🏨</span> SHADAXARI NILAYA</a>
-      <div class="map-item" style="background:transparent;border:none;"></div>
-
-      <div class="map-cat">🏖️ Beaches</div>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJBa1vEhiCvjsRc1gjtHpPTyk" target="_blank"><span class="mi-icon">🏖️</span> Om Beach</a>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJyW44X9GDvjsR2Pw2HgjloZw" target="_blank"><span class="mi-icon">🏖️</span> Kudle Beach</a>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJhXUErhWCvjsRXU0aGRXIP5I" target="_blank"><span class="mi-icon">🏖️</span> Half Moon Beach</a>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJS4hq6mCDvjsRmhfM22FxJUY" target="_blank"><span class="mi-icon">🏖️</span> Paradise Beach</a>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJI715odWDvjsR6Ewv1sXs_7Q" target="_blank"><span class="mi-icon">🏖️</span> Gokarna Main Beach</a>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJu2J-dOqDvjsROVhN3wA_bCA" target="_blank"><span class="mi-icon">💎</span> Belekan Beach</a>
-
-      <div class="map-cat">🗺️ Attractions</div>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJWx9dATmfvjsR8Yewg-XQX0k" target="_blank"><span class="mi-icon">🏞️</span> Yana Caves</a>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJyyxnh-UnvDsRyONlhTgFy6I" target="_blank"><span class="mi-icon">🏰</span> Mirjan Fort</a>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJI1ZTzSyCvjsR1uVkl2WIapQ" target="_blank"><span class="mi-icon">🛕</span> Mahabaleshwar Temple</a>
-      <div class="map-item" style="background:transparent;border:none;"></div>
-
-      <div class="map-cat">🍽️ Restaurants &amp; Cafés</div>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJH84HPdODvjsRUDwY-Uv44lI" target="_blank"><span class="mi-icon">🍛</span> Dattaprasad Tiffin Canteen</a>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJ6ZPJByKCvjsRkiRBETuhz7k" target="_blank"><span class="mi-icon">🌊</span> Namaste Cafe</a>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJq70H7CaCvjsR63p7KbTBibU" target="_blank"><span class="mi-icon">🌅</span> Sunset Cafe</a>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJMXS2Yo6DvjsRtnxznuj6yD4" target="_blank"><span class="mi-icon">🌴</span> The Coco Leaf</a>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJW-74ESuCvjsRLRDjpViGas0" target="_blank"><span class="mi-icon">🪷</span> Mantra Cafe</a>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJ07-shvmDvjsRn910WVyeSN4" target="_blank"><span class="mi-icon">🎵</span> IL MIO Beach Front</a>
-
-      <div class="map-cat">🍺 Drinks</div>
-      <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJWWR2pEqCvjsRRvJVg22DKwE" target="_blank"><span class="mi-icon">🍷</span> Golden Wines</a>
-      <div class="map-item" style="background:transparent;border:none;"></div>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">
+      <div class="hero-tag">📍 Gokarna, Karnataka</div>
+      <div class="hero-weather-badge">🌡️ 28–34°C · Dry &amp; sunny · March</div>
+    </div>
+    <h1>Three Days in<br><em>Gokarna</em></h1>
+    <div class="hero-sub">Mar 27 – 29 &nbsp;·&nbsp; SHADAXARI NILAYA &nbsp;·&nbsp; 6 PM bus on Mar 29</div>
+    <div class="hero-pills">
+      <span class="pill">🛵 Scooter trip</span>
+      <span class="pill">🏖️ Beach trek Day 2</span>
+      <span class="pill">🗺️ Yana Caves Day 1</span>
+      <span class="pill">🏰 Mirjan Fort Day 3</span>
+      <span class="pill">🍺 Drinks &amp; wind-down Sat eve</span>
     </div>
   </div>
 
-  <!-- COST BREAKDOWN -->
-  <div class="cost-section">
+  <!-- TRANSPORT BAR -->
+  <div class="transport-bar">
+    <strong>🛵 Rent a scooter first thing Friday morning</strong>
+    <span class="dot">—</span>
+    <span>₹350–500/day · Keep it all 3 days · Return Sunday before 4 PM</span>
+    <span class="dot">—</span>
+    <span>Rental shops 5 min walk from hotel on main road</span>
+  </div>
 
-    <!-- HEADER -->
-    <div class="cost-header">
-      <div class="cost-title-block">
-        <div class="cost-tag">Dynamic Cost Calculator</div>
-        <h3>💰 Expected Cost per Person</h3>
-        <div class="cost-subtitle">All figures in ₹ · Pre-booked items are optional &amp; editable</div>
-      </div>
-      <div class="cost-controls">
-        <div class="cost-toggle-wrap">
-          <button class="cost-toggle active" id="btn-budget" onclick="setMode('budget',this)">🎒 Budget</button>
-          <button class="cost-toggle" id="btn-comfort" onclick="setMode('comfort',this)">✨ Comfortable</button>
-          <button class="hint-btn" onclick="document.getElementById('hint-modal').classList.add('open')">💡 What's different?</button>
-        </div>
-      </div>
-    </div>
 
-    <!-- PEOPLE PICKER -->
-    <div class="people-picker-wrap">
-      <div class="people-label-row">
-        <span class="people-label">👥 How many people?</span>
-        <span class="people-count-display" id="people-display">2 people</span>
-      </div>
-      <div class="people-pills" id="people-pills"></div>
-      <div class="scooter-banner" id="scooter-banner"></div>
-    </div>
+  <!-- DAY NAV -->
+  <nav class="day-nav">
+    <button class="day-nav-btn active" onclick="scrollToSection('day-1',this)">Day 1</button>
+    <button class="day-nav-btn" onclick="scrollToSection('day-2',this)">Day 2</button>
+    <button class="day-nav-btn" onclick="scrollToSection('day-3',this)">Day 3</button>
+    <button class="day-nav-btn" onclick="scrollToSection('maps-section',this)">📍 Maps</button>
+    <button class="day-nav-btn" onclick="scrollToSection('cost-section',this)">💰 Cost</button>
+    <button class="day-nav-btn" onclick="scrollToSection('tips-section',this)">💡 Tips</button>
+    <button class="day-nav-btn" onclick="scrollToSection('checklist-section',this)">✅ Checklist</button>
+  </nav>
 
-    <!-- PRE-BOOKED SECTION -->
-    <div class="prebooked-wrap">
-      <div class="prebooked-label-row">
+  <!-- MAIN -->
+  <div class="days-container">
+
+    <!-- ───────── DAY 1 ───────── -->
+    <div class="day-card" id="day-1">
+      <div class="day-header">
         <div>
-          <div class="prebooked-title">📋 Pre-booked Costs</div>
-          <div class="prebooked-sub">Toggle on/off · Edit to your actual paid price · These are already confirmed spends</div>
+          <div class="day-label">Day 1 · Friday · March 27</div>
+          <div class="day-title">Arrive → Yana → Temple → Main Beach</div>
+          <div class="day-theme">Long day but perfectly paced · ~120 km total riding</div>
+        </div>
+        <div class="day-badge">Mar 27</div>
+      </div>
+
+      <div class="day-stats">
+        <div class="day-stat">
+          <div class="ds-label">Riding</div>
+          <div class="ds-val">~110 km</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Meals</div>
+          <div class="ds-val">3 stops</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Highlight</div>
+          <div class="ds-val">Yana Caves</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Lights out</div>
+          <div class="ds-val">9:30 PM</div>
         </div>
       </div>
 
-      <div class="prebooked-grid">
-
-        <!-- Bus Up -->
-        <div class="prebooked-item" id="pb-busup">
-          <div class="pb-left">
-            <label class="pb-switch">
-              <input type="checkbox" id="chk-busup" checked onchange="render()">
-              <span class="pb-slider"></span>
-            </label>
-            <div class="pb-info">
-              <div class="pb-name">🚌 Bus BLR → Gokarna</div>
-              <div class="pb-hint">Per person · one-way</div>
+      <!-- MORNING -->
+      <div class="block morning">
+        <div class="block-header">
+          <div class="block-icon">🌅</div>
+          <div class="block-label">Morning</div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">8:00</div>
+            <div class="tl-content">
+              <div class="tl-title">Arrive in Gokarna · Check-in at SHADAXARI NILAYA</div>
+              <div class="tl-desc">Freshen up, change. Leave bags. Take 30 mins to settle in before stepping out. Don't
+                waste time unpacking fully.</div>
             </div>
           </div>
-          <div class="pb-right">
-            <span class="pb-rupee">₹</span>
-            <input class="pb-input" id="val-busup" type="number" value="500" min="0" oninput="render()">
-          </div>
-        </div>
-
-        <!-- Bus Down -->
-        <div class="prebooked-item" id="pb-busdown">
-          <div class="pb-left">
-            <label class="pb-switch">
-              <input type="checkbox" id="chk-busdown" checked onchange="render()">
-              <span class="pb-slider"></span>
-            </label>
-            <div class="pb-info">
-              <div class="pb-name">🚌 Bus Gokarna → BLR</div>
-              <div class="pb-hint">Per person · return</div>
+          <div class="tl-item">
+            <div class="tl-time">8:45</div>
+            <div class="tl-content">
+              <div class="tl-title">Rent Scooter · Main road outside hotel</div>
+              <div class="tl-desc">Takes 10–15 mins. Carry your DL + Aadhar. Cost ₹350–500/day. Ask to keep it for all 3
+                days. Saves you renting again.</div>
+              <div class="chips"><span class="chip chip-transport">🛵 Scooter rental</span><span
+                  class="chip chip-tip">📋 Need DL + Aadhar</span></div>
             </div>
           </div>
-          <div class="pb-right">
-            <span class="pb-rupee">₹</span>
-            <input class="pb-input" id="val-busdown" type="number" value="500" min="0" oninput="render()">
-          </div>
-        </div>
-
-        <!-- Hotel -->
-        <div class="prebooked-item pb-full" id="pb-hotel">
-          <div class="pb-left">
-            <label class="pb-switch">
-              <input type="checkbox" id="chk-hotel" checked onchange="render()">
-              <span class="pb-slider"></span>
-            </label>
-            <div class="pb-info">
-              <div class="pb-name">🏨 Hotel · SHADAXARI NILAYA</div>
-              <div class="pb-hint" id="hotel-hint">2 nights · price per room per night · split by 2 per room</div>
+          <div class="tl-item">
+            <div class="tl-time">9:15</div>
+            <div class="tl-content">
+              <div class="tl-title">Breakfast · Dattaprasad Tiffin Canteen</div>
+              <div class="tl-desc">3 min scooter from hotel. Best local South Indian in Gokarna — idli, vada, upma.
+                Cheap, fast, filling. <strong>Don't skip this.</strong></div>
+              <div class="chips"><span class="chip chip-food">🍽️ Dattaprasad</span><span class="chip chip-tip">⏱️ 30–40
+                  min</span></div>
             </div>
           </div>
-          <div class="pb-right">
-            <span class="pb-rupee">₹</span>
-            <input class="pb-input" id="val-hotel" type="number" value="2125" min="0" oninput="render()">
-            <span class="pb-unit">/room/night</span>
+          <div class="tl-item">
+            <div class="tl-time">10:00</div>
+            <div class="tl-content">
+              <div class="tl-title">🏞️ Depart for Yana Caves</div>
+              <div class="tl-desc"><strong>~52 km · 1.5 hrs · Scooter via NH66 then forest road.</strong> Road is smooth
+                till the turnoff, then gets slightly patchy last 10 km. Go slow on that stretch. Ride is very scenic —
+                Western Ghats forest roads.</div>
+              <div class="chips"><span class="chip chip-transport">🛵 52 km one way</span><span
+                  class="chip chip-warn">⚠️ Last 10 km rough</span><span class="chip chip-tip">🕙 Arrive ~11:30
+                  AM</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">11:30</div>
+            <div class="tl-content">
+              <div class="tl-title">Explore Yana Caves</div>
+              <div class="tl-desc">20–30 min forest walk from parking. See <strong>Bhairaveshwara Shikhara</strong> (85m
+                black limestone monolith) and <strong>Mohini Shikhara</strong>. Small temple inside. Explore around the
+                base of the rocks — the scale is wild.</div>
+              <div class="chips"><span class="chip chip-tip">🥾 Wear closed footwear</span><span
+                  class="chip chip-tip">💧 Carry water from Gokarna</span></div>
+              <a class="tl-maplink" href="https://www.google.com/maps/place/?q=place_id:ChIJWx9dATmfvjsR8Yewg-XQX0k"
+                target="_blank">📍 Yana Caves ↗</a>
+            </div>
           </div>
         </div>
+      </div>
 
+      <!-- AFTERNOON -->
+      <div class="block afternoon">
+        <div class="block-header">
+          <div class="block-icon">☀️</div>
+          <div class="block-label">Afternoon</div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">1:00</div>
+            <div class="tl-content">
+              <div class="tl-title">Lunch at Yana</div>
+              <div class="tl-desc">Basic local stalls near the caves entry. Simple rice meals and snacks. Eat here —
+                nothing great but functional. Don't wait till Gokarna, it's a long ride back.</div>
+              <div class="chips"><span class="chip chip-food">🍛 Local stalls</span><span class="chip chip-warn">💵
+                  Carry cash — no UPI sometimes</span><span class="chip chip-cash">💵 Cash only</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">1:45</div>
+            <div class="tl-content">
+              <div class="tl-title">Depart Yana → Return to Gokarna</div>
+              <div class="tl-desc">~1.5 hrs. Take it easy, you've had a long morning. Reach hotel by ~3:15 PM.</div>
+              <div class="chips"><span class="chip chip-transport">🛵 52 km back</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">3:15</div>
+            <div class="tl-content">
+              <div class="tl-title">Back at hotel · Rest</div>
+              <div class="tl-desc">Shower, recharge. 45–60 mins. <strong>You need this</strong> before the evening — and
+                also sleep early tonight since tomorrow is a 6:30 AM wake-up for the trek.</div>
+              <div class="chips"><span class="chip chip-warn">😴 Sleep early tonight</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EVENING -->
+      <div class="block evening">
+        <div class="block-header">
+          <div class="block-icon">🌆</div>
+          <div class="block-label">Evening</div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">5:00</div>
+            <div class="tl-content">
+              <div class="tl-title">🛕 Mahabaleshwar Temple</div>
+              <div class="tl-desc"><strong>5 min walk from hotel.</strong> One of the oldest and most important Shiva
+                temples in Karnataka. Go at 5 PM — evening aarti is around 5:30–6 PM. Good energy. No shorts inside —
+                carry a change or wrap.</div>
+              <div class="chips"><span class="chip chip-tip">🚶 Walk from hotel</span><span class="chip chip-warn">👗 No
+                  shorts inside</span><span class="chip chip-tip">⏱️ 45 min</span></div>
+              <a class="tl-maplink" href="https://www.google.com/maps/place/?q=place_id:ChIJI1ZTzSyCvjsR1uVkl2WIapQ"
+                target="_blank">📍 Mahabaleshwar Temple ↗</a>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">6:00</div>
+            <div class="tl-content">
+              <div class="tl-title">🏖️ Gokarna Main Beach · Evening stroll</div>
+              <div class="tl-desc"><strong>Right next to the temple — 2 min walk.</strong> This is the local beach, not
+                the tourist beach. Very different vibe — more spiritual, quiet. Walk along it for 20–30 mins. Good
+                sunset views.</div>
+              <div class="chips"><span class="chip chip-transport">🚶 2 min walk from temple</span><span
+                  class="chip chip-tip">📸 Golden hour here</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">7:00</div>
+            <div class="tl-content">
+              <div class="tl-title">🍽️ Dinner · The Coco Leaf</div>
+              <div class="tl-desc">Best ambience dinner of the trip. String lights, open air, good menu — grilled fish,
+                pasta, Indian mains. <strong>~5 min scooter from Main Beach.</strong> Order early as service can be
+                slow. Back to hotel by 9 PM.</div>
+              <div class="chips"><span class="chip chip-food">🌴 The Coco Leaf</span><span class="chip chip-tip">🛵 5
+                  min ride</span><span class="chip chip-warn">🕘 Be back by 9:30 PM max</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-cell">
+          <div class="s-label">Riding total</div>
+          <div class="s-val">~110 km</div>
+        </div>
+        <div class="summary-cell">
+          <div class="s-label">Food stops</div>
+          <div class="s-val">Dattaprasad · Yana stalls · Coco Leaf</div>
+        </div>
+        <div class="summary-cell">
+          <div class="s-label">Lights out</div>
+          <div class="s-val">9:30–10 PM</div>
+        </div>
       </div>
     </div>
 
-    <!-- COST BODY (estimated costs) -->
-    <div class="cost-view" id="cost-body"></div>
+    <!-- ───────── DAY 2 ───────── -->
+    <div class="day-card" id="day-2">
+      <div class="day-header">
+        <div>
+          <div class="day-label">Day 2 · Saturday · March 28</div>
+          <div class="day-title">Beach Trek + Kudle Sunset + Drinks Night</div>
+          <div class="day-theme">The best day of the trip · Walk ~6 km · Drinks &amp; wind down</div>
+        </div>
+        <div class="day-badge">Mar 28</div>
+      </div>
 
-  </div><!-- end cost-section -->
+      <div class="day-stats">
+        <div class="day-stat">
+          <div class="ds-label">Trek</div>
+          <div class="ds-val">~6 km</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Boat back</div>
+          <div class="ds-val">₹300–500</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Highlight</div>
+          <div class="ds-val">Paradise Beach</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Vibe</div>
+          <div class="ds-val">Trek→Party</div>
+        </div>
+      </div>
 
-</div><!-- end days-container -->
+      <div class="callout callout-trek">
+        <div class="callout-icon">🥾</div>
+        <div><strong>Trek Route:</strong> Om Beach → Half Moon Beach (~45 min) → Paradise Beach (~45 min). One way
+          ~1.5–2 hrs. Moderate difficulty — mix of sand, rock, and forest path. Start at 7:30 AM sharp to beat the heat.
+          Carry: 2L water per person, snacks, cash (₹500), phone charged. Take the boat back from Paradise.</div>
+      </div>
 
-<script>
-  function closeHint() {
-    document.getElementById('hint-modal').classList.remove('open');
-  }
+      <!-- MORNING -->
+      <div class="block morning">
+        <div class="block-header">
+          <div class="block-icon">🌅</div>
+          <div class="block-label">Morning</div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">6:30</div>
+            <div class="tl-content">
+              <div class="tl-title">Wake up · Get ready · Pack for trek</div>
+              <div class="tl-desc">Pack light: water (2L), snacks, sunscreen, slippers with grip. Wear light clothes.
+                Leave valuables at hotel. Just take your phone and cash.</div>
+              <div class="chips"><span class="chip chip-warn">⛔ Leave electronics at hotel</span><span
+                  class="chip chip-tip">💧 2L water per person</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">7:00</div>
+            <div class="tl-content">
+              <div class="tl-title">🍳 Breakfast · Namaste Cafe · Om Beach</div>
+              <div class="tl-desc">Ride scooter to Om Beach parking (~3 km, 8 min). Park here — it stays here all day.
+                Namaste Cafe is right at the beach. Order a full English or eggs with toast + juice. Fuel up well,
+                you're about to walk a lot.</div>
+              <div class="chips"><span class="chip chip-food">🍽️ Namaste Cafe</span><span
+                  class="chip chip-transport">🛵 8 min from hotel</span><span class="chip chip-tip">🅿️ Park scooter at
+                  Om Beach</span></div>
+              <a class="tl-maplink" href="https://www.google.com/maps/place/?q=place_id:ChIJBa1vEhiCvjsRc1gjtHpPTyk"
+                target="_blank">📍 Om Beach ↗</a>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">7:45</div>
+            <div class="tl-content">
+              <div class="tl-title">🏖️ Trek begins · Om Beach → Half Moon Beach</div>
+              <div class="tl-desc">Start from the <strong>right side of Om Beach</strong> (south end). Trail goes up
+                through forest and rocky cliff. Views are insane at the top. <strong>~45 min to Half Moon.</strong>
+              </div>
+              <div class="chips"><span class="chip chip-tip">📍 Start from south end of Om</span><span
+                  class="chip chip-tip">⏱️ ~45 min</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">8:30</div>
+            <div class="tl-content">
+              <div class="tl-title">Half Moon Beach · Short rest</div>
+              <div class="tl-desc">Crescent-shaped, surrounded by cliffs. Very quiet. Splash around, rest 15–20 mins.
+                Basic shack here for coconut water if needed. Then continue to Paradise.</div>
+              <div class="chips"><span class="chip chip-tip">🥥 Buy coconut water here</span><span
+                  class="chip chip-tip">⏱️ Rest 15–20 min</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">9:00</div>
+            <div class="tl-content">
+              <div class="tl-title">Half Moon → Paradise Beach</div>
+              <div class="tl-desc">Tougher stretch — rocks and uneven path. ~45 min. <strong>Go slow, it's slippery in
+                  parts.</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-  let currentPeople = 2;
-  let currentMode = 'budget';
+      <!-- AFTERNOON -->
+      <div class="block afternoon">
+        <div class="block-header">
+          <div class="block-icon">☀️</div>
+          <div class="block-label">Afternoon</div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">9:45</div>
+            <div class="tl-content">
+              <div class="tl-title">🏖️ Paradise Beach · Arrive &amp; Chill</div>
+              <div class="tl-desc">The most isolated beach on the trek. Very raw, very beautiful. Minimal tourists.
+                Swim, lie down, just exist. Very limited food here — just one or two basic shacks. <strong>Carry your
+                  snacks.</strong></div>
+              <div class="chips"><span class="chip chip-warn">⚠️ Very limited food/water here</span><span
+                  class="chip chip-tip">📵 Network is weak</span></div>
+              <a class="tl-maplink" href="https://www.google.com/maps/place/?q=place_id:ChIJS4hq6mCDvjsRmhfM22FxJUY"
+                target="_blank">📍 Paradise Beach ↗</a>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">11:30</div>
+            <div class="tl-content">
+              <div class="tl-title">🚤 Boat back to Om Beach</div>
+              <div class="tl-desc">Negotiate with the local boatmen on Paradise Beach. <strong>₹300–500 per
+                  person.</strong> ~15–20 min boat ride back to Om Beach. 100% worth it — saves trekking back in the
+                heat. Ask for it in advance so they're ready.</div>
+              <div class="chips"><span class="chip chip-transport">⛵ ₹300–500/person</span><span
+                  class="chip chip-tip">⏱️ 15–20 min ride</span><span class="chip chip-warn">💵 Carry cash</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">12:15</div>
+            <div class="tl-content">
+              <div class="tl-title">🍽️ Lunch · Namaste Cafe · Om Beach</div>
+              <div class="tl-desc">Back at Om Beach where you parked. Namaste does great grilled fish, hummus wraps,
+                pasta. Sit with a view. Take it slow — you've earned this. Pick up scooter after lunch.</div>
+              <div class="chips"><span class="chip chip-food">🍽️ Namaste Cafe</span><span class="chip chip-tip">⏱️ 1
+                  hr</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">1:30</div>
+            <div class="tl-content">
+              <div class="tl-title">Hotel · Rest &amp; Freshen up</div>
+              <div class="tl-desc">You've walked ~6 km in heat. Go back, shower, rest for 1.5 hrs. Important — tonight
+                is your drinks night and you want energy for it.</div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-  const RATES = {
-    budget: {
-      scooterPerDay: 350,
-      petrolTotal: 230,
-      boatPerPerson: 300,
-      autoMisc: 50,
-      food: { d1: 650, d2: 950, d3: 450 },
-      drinkShared: 800,
-      drinkPerPerson: 1160,
-      coconut: 150,
-      buffer: 300,
-      attractions: 40,
-    },
-    comfort: {
-      scooterPerDay: 500,
-      petrolTotal: 320,
-      boatPerPerson: 500,
-      autoMisc: 150,
-      food: { d1: 900, d2: 1400, d3: 650 },
-      drinkShared: 1000,
-      drinkPerPerson: 1890,
-      coconut: 200,
-      buffer: 500,
-      extras: 500,
-      attractions: 40,
+      <!-- EVENING -->
+      <div class="block evening">
+        <div class="block-header">
+          <div class="block-icon">🌇</div>
+          <div class="block-label">Evening &amp; Night</div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">4:30</div>
+            <div class="tl-content">
+              <div class="tl-title">🛵 Ride to Kudle Beach</div>
+              <div class="tl-desc"><strong>~2 km from hotel, 5 min ride.</strong> Kudle is the best sunset beach in
+                Gokarna — long sandy stretch, good crowd, beach shacks. Arrive by 4:30 to get a good spot before sunset.
+              </div>
+              <div class="chips"><span class="chip chip-transport">🛵 5 min from hotel</span><span
+                  class="chip chip-tip">🌅 Sunset ~6:30 PM in March</span></div>
+              <a class="tl-maplink" href="https://www.google.com/maps/place/?q=place_id:ChIJyW44X9GDvjsR2Pw2HgjloZw"
+                target="_blank">📍 Kudle Beach ↗</a>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">4:30</div>
+            <div class="tl-content">
+              <div class="tl-title">🏖️ Kudle Beach · Swim + Sunset</div>
+              <div class="tl-desc">Swim, relax, grab a beer at one of the shacks. Watch the sunset — one of the best in
+                coastal Karnataka. The sky here goes full orange-pink. <strong>Sunset Cafe is right on Kudle.</strong>
+              </div>
+              <div class="chips"><span class="chip chip-food">🌅 Sunset Cafe — drinks start here</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">7:00</div>
+            <div class="tl-content">
+              <div class="tl-title">🍽️ Dinner · Sunset Cafe or Mantra Cafe</div>
+              <div class="tl-desc"><strong>Option A — Sunset Cafe (Kudle):</strong> Stay right here. Great peri peri
+                fries, chicken tawa fry, grilled seafood. Start dinner here with drinks — relaxed
+                vibe.<br><br><strong>Option B — Mantra Cafe (5 min walk up the hill):</strong> More dramatic view,
+                hammocks, candlelight. Great if you want a more atmospheric dinner spot.</div>
+              <div class="chips"><span class="chip chip-food">🍽️ Sunset Cafe or Mantra</span><span
+                  class="chip chip-drink">🍺 Drinks start here</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">9:30</div>
+            <div class="tl-content">
+              <div class="tl-title">🎵 IL MIO Beach Front · Late Night Drinks</div>
+              <div class="tl-desc"><strong>5 min scooter ride.</strong> This is your party stop. DJ music, dance floor
+                on the sand, good cocktails. Stays lively till midnight. This is the wind-down night — go loose.</div>
+              <div class="chips"><span class="chip chip-drink">🎶 IL MIO</span><span class="chip chip-transport">🛵 5
+                  min ride</span><span class="chip chip-tip">🌙 Open till late</span></div>
+              <a class="tl-maplink" href="https://www.google.com/maps/place/?q=place_id:ChIJ07-shvmDvjsRn910WVyeSN4"
+                target="_blank">📍 IL MIO Beach Front ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-night" style="margin-top:0;">
+        <div class="callout-icon">🍺</div>
+        <div><strong>Drinks plan for Saturday night:</strong> Start with beers at Kudle beach shack → dinner + drinks at
+          Sunset Cafe or Mantra → late night at IL MIO. If you want to pre-stock spirits cheaply, hit <strong>Golden
+            Wines</strong> (near police station in town) before heading to Kudle — saves money vs bar prices.</div>
+      </div>
+
+      <div class="summary-row">
+        <div class="summary-cell">
+          <div class="s-label">Trek distance</div>
+          <div class="s-val">~6 km walk</div>
+        </div>
+        <div class="summary-cell">
+          <div class="s-label">Food stops</div>
+          <div class="s-val">Namaste · Sunset Cafe · IL MIO</div>
+        </div>
+        <div class="summary-cell">
+          <div class="s-label">Vibe</div>
+          <div class="s-val">Trek → Chill → Party</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───────── DAY 3 ───────── -->
+    <div class="day-card" id="day-3">
+      <div class="day-header">
+        <div>
+          <div class="day-label">Day 3 · Sunday · March 29</div>
+          <div class="day-title">Checkout → Mirjan Fort → Lunch → Bus Home</div>
+          <div class="day-theme">Easy, relaxed last day · 6 PM bus · Leave hotel by 4:00 PM</div>
+        </div>
+        <div class="day-badge">Mar 29</div>
+      </div>
+
+      <div class="day-stats">
+        <div class="day-stat">
+          <div class="ds-label">Riding</div>
+          <div class="ds-val">~55 km</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Check-out</div>
+          <div class="ds-val">7:30 AM</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Highlight</div>
+          <div class="ds-val">Mirjan Fort</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Bus</div>
+          <div class="ds-val">6:00 PM</div>
+        </div>
+      </div>
+
+      <div class="callout callout-warn">
+        <div class="callout-icon">🚌</div>
+        <div><strong>Bus buffer rule:</strong> Your bus is 6 PM. Bus stand is ~10 min from hotel. Leave hotel at
+          <strong>4:00 PM sharp</strong> with luggage. Don't cut it close — Sundays can have extra crowd at the stand.
+        </div>
+      </div>
+
+      <!-- MORNING -->
+      <div class="block morning">
+        <div class="block-header">
+          <div class="block-icon">🌅</div>
+          <div class="block-label">Morning</div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">7:30</div>
+            <div class="tl-content">
+              <div class="tl-title">Wake up · Pack bags · Checkout</div>
+              <div class="tl-desc">Check out of room. <strong>Ask reception to keep your luggage</strong> — they'll hold
+                it till you return at 4 PM. You don't need to vacate early, just hand off the bags.</div>
+              <div class="chips"><span class="chip chip-tip">🧳 Leave bags at hotel reception</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">8:15</div>
+            <div class="tl-content">
+              <div class="tl-title">🍳 Breakfast · Dattaprasad Tiffin Canteen</div>
+              <div class="tl-desc">Last chance at Gokarna's best local breakfast. Idli-sambar, dosa, upma. Quick, cheap,
+                authentic. <strong>Closes by noon</strong> so morning is your only shot today.</div>
+              <div class="chips"><span class="chip chip-food">🍽️ Dattaprasad</span><span class="chip chip-warn">⚠️
+                  Closes by noon</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">9:15</div>
+            <div class="tl-content">
+              <div class="tl-title">🏰 Ride to Mirjan Fort</div>
+              <div class="tl-desc"><strong>~25–30 km north on NH66 · ~40 min ride.</strong> Road is smooth and scenic.
+                Fort is well-signposted. Arrive ~10 AM.</div>
+              <div class="chips"><span class="chip chip-transport">🛵 25 km north on NH66</span><span
+                  class="chip chip-tip">⏱️ Arrive ~10:00 AM</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">10:00</div>
+            <div class="tl-content">
+              <div class="tl-title">🌿 Mirjan Fort · Explore</div>
+              <div class="tl-desc">16th century fort built by the Queen of Ikkeri dynasty. Covered in thick green moss —
+                incredibly photogenic. Multiple water wells inside, old towers, hidden corners. <strong>Very underrated
+                  — no crowd on a Sunday morning.</strong> Spend 1–1.5 hrs here comfortably.</div>
+              <div class="chips"><span class="chip chip-tip">📸 Best light before noon</span><span
+                  class="chip chip-tip">⏱️ 1–1.5 hrs</span><span class="chip chip-tip">✅ Free entry</span></div>
+              <a class="tl-maplink" href="https://www.google.com/maps/place/?q=place_id:ChIJyyxnh-UnvDsRyONlhTgFy6I"
+                target="_blank">📍 Mirjan Fort ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AFTERNOON -->
+      <div class="block afternoon">
+        <div class="block-header">
+          <div class="block-icon">☀️</div>
+          <div class="block-label">Afternoon · The Farewell Loop</div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">11:30</div>
+            <div class="tl-content">
+              <div class="tl-title">Head back to Gokarna</div>
+              <div class="tl-desc">~40 min back. Reach Gokarna by ~12:15 PM. Return scooter here if rental ends today —
+                otherwise keep for one last beach stop.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">12:30</div>
+            <div class="tl-content">
+              <div class="tl-title">🍽️ Lunch · Mantra Cafe or Namaste Cafe</div>
+              <div class="tl-desc"><strong>Mantra:</strong> nice slow farewell lunch with views — order their rice bowl
+                or the Indian thali. <strong>Namaste:</strong> if you want Om Beach for the last time. Either works —
+                you have 1.5 hrs to eat and return.</div>
+              <div class="chips"><span class="chip chip-food">🍽️ Mantra or Namaste</span><span class="chip chip-warn">⏰
+                  Eat by 1:30 PM max</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">2:00</div>
+            <div class="tl-content">
+              <div class="tl-title">Optional: Belekan Beach · Quick visit</div>
+              <div class="tl-desc">~8 km south of Gokarna · 15 min ride. Almost no tourists. Clean, quiet, beautiful. If
+                you have energy — worth 30–40 mins here as your last beach stop. Otherwise skip and rest near the hotel.
+              </div>
+              <div class="chips"><span class="chip chip-tip">💎 Hidden gem — barely any tourists</span><span
+                  class="chip chip-transport">🛵 15 min south</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">3:15</div>
+            <div class="tl-content">
+              <div class="tl-title">Return Scooter · Pick up Luggage</div>
+              <div class="tl-desc">Return scooter to rental shop. Pick up bags from hotel reception. Double check you
+                haven't left anything — chargers, slippers, etc.</div>
+              <div class="chips"><span class="chip chip-tip">🛵 Return scooter by 3:30 PM</span><span
+                  class="chip chip-warn">🧳 Check room once more</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">4:00</div>
+            <div class="tl-content">
+              <div class="tl-title">🚌 Leave for Bus Stand</div>
+              <div class="tl-desc"><strong>~10 min auto/walk from hotel to bus stand.</strong> Reach by 4:15. You now
+                have 1h45m buffer. Grab a snack, chai. Bus at 6 PM to Bangalore.</div>
+              <div class="chips"><span class="chip chip-transport">🛺 Auto to bus stand</span><span
+                  class="chip chip-tip">⏰ Leave hotel by 4:00 PM</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-row">
+        <div class="summary-cell">
+          <div class="s-label">Riding total</div>
+          <div class="s-val">~55 km</div>
+        </div>
+        <div class="summary-cell">
+          <div class="s-label">Food stops</div>
+          <div class="s-val">Dattaprasad · Mantra / Namaste</div>
+        </div>
+        <div class="summary-cell">
+          <div class="s-label">Bus</div>
+          <div class="s-val">6:00 PM → Bangalore</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIPS -->
+    <div class="tips-section" id="tips-section">
+      <div class="tips-header">
+        <h3>🔑 Essential Tips</h3>
+        <div class="tips-count">6 insider tips</div>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-item">
+          <strong>💵 Cash is king <span class="tip-tag">MONEY</span></strong>
+          No UPI at Paradise Beach, Yana stalls, and some shacks. Carry ₹1500–2000 in cash always. ATM near bus stand in
+          Gokarna town.
+        </div>
+        <div class="tip-item">
+          <strong>📵 Network at Paradise Beach <span class="tip-tag">PRACTICAL</span></strong>
+          All networks go weak between Half Moon and Paradise. Download offline maps (Google Maps → Gokarna area) before
+          the trek.
+        </div>
+        <div class="tip-item">
+          <strong>🌡️ March heat is real <span class="tip-tag">SAFETY</span></strong>
+          Temps ~32–35°C. Start the trek before 8 AM. Carry a small sunscreen. Wear a cap/hat. Drink water consistently
+          — dehydration hits fast.
+        </div>
+        <div class="tip-item">
+          <strong>🍺 Buy drinks smart <span class="tip-tag">MONEY</span></strong>
+          Cafés charge ₹250–300 per beer. Golden Wines near police station sells at MRP (~₹100–120). Pre-stock for
+          evenings at hotel/beach.
+        </div>
+        <div class="tip-item">
+          <strong>🛵 Scooter tips <span class="tip-tag">TRANSPORT</span></strong>
+          Fill full tank Day 1 — one fill-up lasts all 3 days. Petrol pump is on main road. Park at Om Beach lot for the
+          trek — safe and free.
+        </div>
+        <div class="tip-item">
+          <strong>🏖️ Best sunset spots <span class="tip-tag">TIMING</span></strong>
+          1. Kudle Beach (easiest access) · 2. Om Beach viewpoint (best view, 5 min walk up) · 3. Paradise Beach (if
+          staying late on trek day)
+        </div>
+      </div>
+    </div>
+
+    <!-- GOOGLE MAPS LIST -->
+    <div class="maps-section" id="maps-section">
+      <h3>📍 Save All These on Google Maps</h3>
+      <div class="maps-grid">
+        <div class="map-cat">🏨 Stay</div>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJNYrKRAGDvjsR38Gn0bZiEyQ"
+          target="_blank"><span class="mi-icon">🏨</span><span class="mi-name">SHADAXARI NILAYA</span><span
+            class="mi-arrow">↗</span></a>
+        <div class="map-item" style="background:transparent;border:none;"></div>
+
+        <div class="map-cat">🏖️ Beaches</div>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJBa1vEhiCvjsRc1gjtHpPTyk"
+          target="_blank"><span class="mi-icon">🏖️</span><span class="mi-name">Om Beach</span><span
+            class="mi-arrow">↗</span></a>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJyW44X9GDvjsR2Pw2HgjloZw"
+          target="_blank"><span class="mi-icon">🏖️</span><span class="mi-name">Kudle Beach</span><span
+            class="mi-arrow">↗</span></a>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJhXUErhWCvjsRXU0aGRXIP5I"
+          target="_blank"><span class="mi-icon">🏖️</span><span class="mi-name">Half Moon Beach</span><span
+            class="mi-arrow">↗</span></a>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJS4hq6mCDvjsRmhfM22FxJUY"
+          target="_blank"><span class="mi-icon">🏖️</span><span class="mi-name">Paradise Beach</span><span
+            class="mi-arrow">↗</span></a>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJI715odWDvjsR6Ewv1sXs_7Q"
+          target="_blank"><span class="mi-icon">🏖️</span><span class="mi-name">Gokarna Main Beach</span><span
+            class="mi-arrow">↗</span></a>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJu2J-dOqDvjsROVhN3wA_bCA"
+          target="_blank"><span class="mi-icon">💎</span><span class="mi-name">Belekan Beach</span><span
+            class="mi-arrow">↗</span></a>
+
+        <div class="map-cat">🗺️ Attractions</div>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJWx9dATmfvjsR8Yewg-XQX0k"
+          target="_blank"><span class="mi-icon">🏞️</span><span class="mi-name">Yana Caves</span><span
+            class="mi-arrow">↗</span></a>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJyyxnh-UnvDsRyONlhTgFy6I"
+          target="_blank"><span class="mi-icon">🏰</span><span class="mi-name">Mirjan Fort</span><span
+            class="mi-arrow">↗</span></a>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJI1ZTzSyCvjsR1uVkl2WIapQ"
+          target="_blank"><span class="mi-icon">🛕</span><span class="mi-name">Mahabaleshwar Temple</span><span
+            class="mi-arrow">↗</span></a>
+        <div class="map-item" style="background:transparent;border:none;"></div>
+
+        <div class="map-cat">🍽️ Restaurants &amp; Cafés</div>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJH84HPdODvjsRUDwY-Uv44lI"
+          target="_blank"><span class="mi-icon">🍛</span><span class="mi-name">Dattaprasad Tiffin Canteen</span><span
+            class="mi-arrow">↗</span></a>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJ6ZPJByKCvjsRkiRBETuhz7k"
+          target="_blank"><span class="mi-icon">🌊</span><span class="mi-name">Namaste Cafe</span><span
+            class="mi-arrow">↗</span></a>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJq70H7CaCvjsR63p7KbTBibU"
+          target="_blank"><span class="mi-icon">🌅</span><span class="mi-name">Sunset Cafe</span><span
+            class="mi-arrow">↗</span></a>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJMXS2Yo6DvjsRtnxznuj6yD4"
+          target="_blank"><span class="mi-icon">🌴</span><span class="mi-name">The Coco Leaf</span><span
+            class="mi-arrow">↗</span></a>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJW-74ESuCvjsRLRDjpViGas0"
+          target="_blank"><span class="mi-icon">🪷</span><span class="mi-name">Mantra Cafe</span><span
+            class="mi-arrow">↗</span></a>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJ07-shvmDvjsRn910WVyeSN4"
+          target="_blank"><span class="mi-icon">🎵</span><span class="mi-name">IL MIO Beach Front</span><span
+            class="mi-arrow">↗</span></a>
+
+        <div class="map-cat">🍺 Drinks</div>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:ChIJWWR2pEqCvjsRRvJVg22DKwE"
+          target="_blank"><span class="mi-icon">🍷</span><span class="mi-name">Golden Wines</span><span
+            class="mi-arrow">↗</span></a>
+        <div class="map-item" style="background:transparent;border:none;"></div>
+      </div>
+    </div>
+
+    <!-- COST BREAKDOWN -->
+    <div class="cost-section" id="cost-section">
+
+      <!-- HEADER -->
+      <div class="cost-header">
+        <div class="cost-title-block">
+          <div class="cost-tag">Dynamic Cost Calculator</div>
+          <h3>💰 Expected Cost per Person</h3>
+          <div class="cost-subtitle">All figures in ₹ · Pre-booked items are optional &amp; editable</div>
+        </div>
+        <div class="cost-controls">
+          <div class="cost-toggle-wrap">
+            <button class="cost-toggle active" id="btn-budget" onclick="setMode('budget',this)">🎒 Budget</button>
+            <button class="cost-toggle" id="btn-comfort" onclick="setMode('comfort',this)">✨ Comfortable</button>
+            <button class="hint-btn" onclick="document.getElementById('hint-modal').classList.add('open')">💡 What's
+              different?</button>
+          </div>
+          <div class="currency-toggle-wrap">
+            <button class="curr-btn active" onclick="setCurrency('INR',this)">₹ INR</button>
+            <button class="curr-btn" onclick="setCurrency('USD',this)">$ USD</button>
+            <button class="curr-btn" onclick="setCurrency('EUR',this)">€ EUR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PEOPLE PICKER -->
+      <div class="people-picker-wrap">
+        <div class="people-label-row">
+          <span class="people-label">👥 How many people?</span>
+          <span class="people-count-display" id="people-display">2 people</span>
+        </div>
+        <div class="people-pills" id="people-pills"></div>
+        <div class="scooter-banner" id="scooter-banner"></div>
+      </div>
+
+      <!-- PRE-BOOKED SECTION -->
+      <div class="prebooked-wrap">
+        <div class="prebooked-label-row">
+          <div>
+            <div class="prebooked-title">📋 Pre-booked Costs</div>
+            <div class="prebooked-sub">Toggle on/off · Edit to your actual paid price · These are already confirmed
+              spends</div>
+          </div>
+        </div>
+
+        <div class="prebooked-grid">
+
+          <!-- Bus Up -->
+          <div class="prebooked-item" id="pb-busup">
+            <div class="pb-left">
+              <label class="pb-switch">
+                <input type="checkbox" id="chk-busup" checked onchange="render()">
+                <span class="pb-slider"></span>
+              </label>
+              <div class="pb-info">
+                <div class="pb-name">🚌 Bus BLR → Gokarna</div>
+                <div class="pb-hint">Per person · one-way</div>
+              </div>
+            </div>
+            <div class="pb-right">
+              <span class="pb-rupee">₹</span>
+              <input class="pb-input" id="val-busup" type="number" value="500" min="0" oninput="render()">
+            </div>
+          </div>
+
+          <!-- Bus Down -->
+          <div class="prebooked-item" id="pb-busdown">
+            <div class="pb-left">
+              <label class="pb-switch">
+                <input type="checkbox" id="chk-busdown" checked onchange="render()">
+                <span class="pb-slider"></span>
+              </label>
+              <div class="pb-info">
+                <div class="pb-name">🚌 Bus Gokarna → BLR</div>
+                <div class="pb-hint">Per person · return</div>
+              </div>
+            </div>
+            <div class="pb-right">
+              <span class="pb-rupee">₹</span>
+              <input class="pb-input" id="val-busdown" type="number" value="500" min="0" oninput="render()">
+            </div>
+          </div>
+
+          <!-- Hotel -->
+          <div class="prebooked-item pb-full" id="pb-hotel">
+            <div class="pb-left">
+              <label class="pb-switch">
+                <input type="checkbox" id="chk-hotel" checked onchange="render()">
+                <span class="pb-slider"></span>
+              </label>
+              <div class="pb-info">
+                <div class="pb-name">🏨 Hotel · SHADAXARI NILAYA</div>
+                <div class="pb-hint" id="hotel-hint">2 nights · price per room per night · split by 2 per room</div>
+              </div>
+            </div>
+            <div class="pb-right">
+              <span class="pb-rupee">₹</span>
+              <input class="pb-input" id="val-hotel" type="number" value="2125" min="0" oninput="render()">
+              <span class="pb-unit">/room/night</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- COST BODY (estimated costs) -->
+      <div class="cost-view" id="cost-body"></div>
+
+      <!-- SAVINGS BAR -->
+      <div class="savings-bar" id="savings-bar">
+        <div class="savings-label">Budget savings</div>
+        <div class="savings-track">
+          <div class="savings-fill" id="savings-fill" style="width:62%"></div>
+        </div>
+        <div class="savings-text" id="savings-text">Save ₹0 vs Comfortable</div>
+      </div>
+
+    </div><!-- end cost-section -->
+
+
+    <!-- WEATHER & PACKING -->
+    <div class="weather-packing">
+      <div class="wp-header">
+        <div class="wp-header-tag">Pre-trip intelligence</div>
+        <h3>🌤️ Weather &amp; What to Pack</h3>
+      </div>
+      <div class="wp-body">
+        <div class="wp-col">
+          <div class="wp-col-title">🌡️ March Weather in Gokarna</div>
+          <div class="wp-row"><span class="wp-key">Season</span><span class="wp-val">Pre-monsoon / dry summer</span>
+          </div>
+          <div class="wp-row"><span class="wp-key">Temperature</span><span class="wp-val">28°C – 35°C</span></div>
+          <div class="wp-row"><span class="wp-key">Humidity</span><span class="wp-val">Moderate (60–70%)</span></div>
+          <div class="wp-row"><span class="wp-key">Rain risk</span><span class="wp-val">Very low</span></div>
+          <div class="wp-row"><span class="wp-key">Sea conditions</span><span class="wp-val">Calm — safe to swim</span>
+          </div>
+          <div class="wp-row"><span class="wp-key">Sunrise</span><span class="wp-val">~6:28 AM</span></div>
+          <div class="wp-row"><span class="wp-key">Sunset</span><span class="wp-val">~6:38 PM</span></div>
+          <div class="wp-row"><span class="wp-key">Best beach time</span><span class="wp-val">6–9 AM · 4:30–7 PM</span>
+          </div>
+        </div>
+        <div class="wp-col">
+          <div class="wp-col-title">🎒 Pack This</div>
+          <div class="wp-pack-grid">
+            <div class="wp-pack-item">🧴 Sunscreen SPF 50+</div>
+            <div class="wp-pack-item">💧 Reusable water bottle</div>
+            <div class="wp-pack-item">👟 Trek sandals / grip shoes</div>
+            <div class="wp-pack-item">🩴 Beach slippers</div>
+            <div class="wp-pack-item">🧢 Cap or hat</div>
+            <div class="wp-pack-item">🩱 Swimwear × 2</div>
+            <div class="wp-pack-item">👗 Modest wear for temple</div>
+            <div class="wp-pack-item">🔦 Phone torch (caves)</div>
+            <div class="wp-pack-item">💊 ORS sachets × 4</div>
+            <div class="wp-pack-item">💴 Cash ₹3,000+</div>
+            <div class="wp-pack-item">🆔 DL + Aadhar (scooter)</div>
+            <div class="wp-pack-item">🔌 Power bank</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMERGENCY CONTACTS -->
+    <div class="emergency-section">
+      <div class="emg-header">
+        <div class="emg-header-tag">Save before you go</div>
+        <h3>🆘 Emergency Contacts</h3>
+      </div>
+      <div class="emg-grid">
+        <div class="emg-item">
+          <div class="emg-label">Police</div>
+          <div class="emg-name">Gokarna Police Station</div>
+          <div class="emg-number">08386-256233</div>
+        </div>
+        <div class="emg-item">
+          <div class="emg-label">Ambulance</div>
+          <div class="emg-name">Karnataka Emergency</div>
+          <div class="emg-number">108</div>
+        </div>
+        <div class="emg-item">
+          <div class="emg-label">Coastguard</div>
+          <div class="emg-name">Sea emergency</div>
+          <div class="emg-number">1554</div>
+        </div>
+        <div class="emg-item">
+          <div class="emg-label">Nearest Hospital</div>
+          <div class="emg-name">Karwar District Hospital</div>
+          <div class="emg-number">08382-226624</div>
+        </div>
+        <div class="emg-item">
+          <div class="emg-label">Tourist Helpline</div>
+          <div class="emg-name">Karnataka Tourism</div>
+          <div class="emg-number">1800-425-5445</div>
+        </div>
+        <div class="emg-item">
+          <div class="emg-label">Your Hotel</div>
+          <div class="emg-name">SHADAXARI NILAYA</div>
+          <div class="emg-number">Save on arrival</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRE-TRIP CHECKLIST -->
+    <div class="checklist-section" id="checklist-section">
+      <div class="checklist-header">
+        <div class="checklist-header-tag">Pre-departure protocol</div>
+        <h3>✅ Before You Leave</h3>
+      </div>
+      <div class="checklist-body">
+        <div class="checklist-col">
+          <div class="checklist-col-title">📋 Bookings &amp; Admin</div>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Bus BLR → Gokarna booked — PNR saved</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Return bus Gokarna → BLR booked (6 PM Mar 29)</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">SHADAXARI NILAYA confirmed — booking ID saved</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Verified Namaste Cafe, Coco Leaf, IL MIO are open</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Shared itinerary link with all trip members</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">PDF exported and saved offline</div>
+          </label>
+        </div>
+        <div class="checklist-col">
+          <div class="checklist-col-title">🎒 Day-of Essentials</div>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Cash ₹3,000+ withdrawn — ATM near bus stand in Gokarna</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Google Maps offline area downloaded (Gokarna + Yana)</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">DL + Aadhar packed (needed for scooter rental)</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Power bank fully charged</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Temple wear packed (no shorts at Mahabaleshwar)</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Emergency contacts saved on all phones</div>
+          </label>
+        </div>
+      </div>
+      <div class="checklist-progress">
+        <div class="cl-prog-text" id="cl-progress-text">0 / 12 done</div>
+        <div class="cl-prog-bar">
+          <div class="cl-prog-fill" id="cl-prog-fill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end days-container -->
+
+  <script>
+    // ── MODAL
+    function closeHint() { document.getElementById('hint-modal').classList.remove('open'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHint(); });
+
+    // ── DARK MODE (with localStorage persist)
+    function toggleDark() {
+      const isDark = document.body.classList.toggle('dark');
+      document.getElementById('dm-btn').innerHTML = isDark ? '☀️ Light' : '🌙 Dark';
+      localStorage.setItem('gokarnaTrip_dark', isDark ? '1' : '0');
     }
-  };
+    if (localStorage.getItem('gokarnaTrip_dark') === '1') {
+      document.body.classList.add('dark');
+      document.getElementById('dm-btn').innerHTML = '☀️ Light';
+    }
 
-  function scooty(n) { return Math.ceil(n / 2); }
+    // ── SCROLL PROGRESS
+    window.addEventListener('scroll', () => {
+      const pct = document.body.scrollHeight > window.innerHeight
+        ? (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100 : 0;
+      document.getElementById('scroll-progress').style.width = pct + '%';
+    }, { passive: true });
 
-  function scooterBannerText(n) {
-    const s = scooty(n);
-    const emojis = ['🛵','🛵🛵','🛵🛵🛵','🛵🛵🛵🛵','🛵🛵🛵🛵🛵','🛵🛵🛵🛵🛵🛵'];
-    const emoji = emojis[Math.min(s - 1, 5)];
-    const logic = n === 1
-      ? 'You ride solo.'
-      : n % 2 === 0
-        ? `${n/s} per scooter — perfectly split.`
-        : `${s-1} scooter${s>2?'s':''} carry 2, one person rides solo.`;
-    return `<span class="sb-emoji">${emoji}</span><div><strong>${s} Scooter${s>1?'s':''} needed</strong><div class="sb-logic">${n} people → ${logic}</div></div>`;
-  }
+    // ── DAY NAV
+    function scrollToSection(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelectorAll('.day-nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
 
-  function fmt(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+    // ── SHARE + TOAST
+    function shareTrip() {
+      navigator.clipboard.writeText(window.location.href).then(() => showToast('✅ Link copied!')).catch(() => showToast('📋 Copy URL from address bar'));
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
 
-  function getPrebooked(n) {
-    const busUpOn   = document.getElementById('chk-busup').checked;
-    const busDownOn = document.getElementById('chk-busdown').checked;
-    const hotelOn   = document.getElementById('chk-hotel').checked;
-    const busUpVal   = parseFloat(document.getElementById('val-busup').value) || 0;
-    const busDownVal = parseFloat(document.getElementById('val-busdown').value) || 0;
-    const hotelVal   = parseFloat(document.getElementById('val-hotel').value) || 0;
+    // ── CHECKLIST
+    function toggleCheck(label) {
+      const cb = label.querySelector('input[type="checkbox"]');
+      cb.checked = !cb.checked;
+      label.classList.toggle('checked', cb.checked);
+      updateChecklistProgress();
+    }
+    function updateChecklistProgress() {
+      const items = document.querySelectorAll('.check-item');
+      const done = document.querySelectorAll('.check-item.checked').length;
+      const pct = items.length ? (done / items.length) * 100 : 0;
+      document.getElementById('cl-progress-text').textContent = done + ' / ' + items.length + ' done';
+      document.getElementById('cl-prog-fill').style.width = pct + '%';
+    }
 
-    const rooms = Math.ceil(n / 2);
-    const hotelPP = hotelOn ? (rooms * hotelVal * 2) / n : 0;
-    const busUpPP   = busUpOn   ? busUpVal   : 0;
-    const busDownPP = busDownOn ? busDownVal : 0;
+    // ── CALCULATOR STATE
+    let currentPeople = 2;
+    let currentMode = 'budget';
+    let currentCurrency = 'INR';
 
-    return {
-      busUpOn, busDownOn, hotelOn,
-      busUpVal, busDownVal, hotelVal,
-      busUpPP, busDownPP, hotelPP,
-      rooms,
-      total: busUpPP + busDownPP + hotelPP
+    const FX = { INR: 1, USD: 0.012, EUR: 0.011 };
+    const SYMBOLS = { INR: '₹', USD: '$', EUR: '€' };
+
+    function setCurrency(code, btn) {
+      currentCurrency = code;
+      document.querySelectorAll('.curr-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+    function fmt(n) {
+      const v = n * FX[currentCurrency];
+      const s = SYMBOLS[currentCurrency];
+      return currentCurrency === 'INR' ? s + Math.round(v).toLocaleString('en-IN') : s + v.toFixed(0);
+    }
+
+    const RATES = {
+      budget: {
+        scooterPerDay: 350, petrolTotal: 230, boatPerPerson: 300, autoMisc: 50,
+        food: { d1: 650, d2: 950, d3: 450 },
+        drinkShared: 800, drinkPerPerson: 1160,
+        coconut: 150, buffer: 300, attractions: 40,
+      },
+      comfort: {
+        scooterPerDay: 500, petrolTotal: 320, boatPerPerson: 500, autoMisc: 150,
+        food: { d1: 900, d2: 1400, d3: 650 },
+        drinkShared: 1000, drinkPerPerson: 1890,
+        coconut: 200, buffer: 500, extras: 500, attractions: 40,
+      }
     };
-  }
 
-  function calc(n, mode) {
-    const r = RATES[mode];
-    const s = scooty(n);
-    const scooterPP  = (s * r.scooterPerDay * 3) / n;
-    const petrolPP   = r.petrolTotal / n;
-    const boatPP     = r.boatPerPerson;
-    const autoPP     = r.autoMisc;
-    const travelTotal = scooterPP + petrolPP + boatPP + autoPP;
-    const foodPP     = r.food.d1 + r.food.d2 + r.food.d3;
-    const drinkPP    = (r.drinkShared / n) + r.drinkPerPerson;
-    const attrPP     = r.attractions / n;
-    const miscPP     = r.coconut + r.buffer + (r.extras || 0);
-    return {
-      scooterPP, petrolPP, boatPP, autoPP, travelTotal,
-      foodPP,
-      drinkSharedPP: r.drinkShared / n, drinkIndPP: r.drinkPerPerson, drinkPP,
-      attrPP,
-      miscPP, coconut: r.coconut, buffer: r.buffer, extras: r.extras || 0,
-      scooters: s,
-      scooterDayRate: r.scooterPerDay,
-      mode,
-      estimatedTotal: travelTotal + foodPP + drinkPP + attrPP + miscPP
-    };
-  }
+    function scooty(n) { return Math.ceil(n / 2); }
 
-  function render() {
-    const n = currentPeople;
-    const mode = currentMode;
-    const c = calc(n, mode);
-    const pb = getPrebooked(n);
-    const isComfort = mode === 'comfort';
-    const grandTotal = c.estimatedTotal + pb.total;
+    function scooterBannerText(n) {
+      const s = scooty(n);
+      const emojis = ['🛵', '🛵🛵', '🛵🛵🛵', '🛵🛵🛵🛵', '🛵🛵🛵🛵🛵', '🛵🛵🛵🛵🛵🛵'];
+      const emoji = emojis[Math.min(s - 1, 5)];
+      const logic = n === 1 ? 'You ride solo.'
+        : n % 2 === 0 ? `${n / s} per scooter — perfectly split.`
+          : `${s - 1} scooter${s > 2 ? 's' : ''} carry 2, one person rides solo.`;
+      return `<span class="sb-emoji">${emoji}</span><div><strong>${s} Scooter${s > 1 ? 's' : ''} needed</strong><div class="sb-logic">${n} people → ${logic}</div></div>`;
+    }
 
-    document.getElementById('people-display').textContent = n + (n === 1 ? ' person' : ' people');
-    document.getElementById('scooter-banner').innerHTML = scooterBannerText(n);
-    document.querySelectorAll('.pp').forEach(el => el.classList.toggle('active', +el.dataset.n === n));
+    function getPrebooked(n) {
+      const busUpOn = document.getElementById('chk-busup').checked;
+      const busDownOn = document.getElementById('chk-busdown').checked;
+      const hotelOn = document.getElementById('chk-hotel').checked;
+      const busUpVal = parseFloat(document.getElementById('val-busup').value) || 0;
+      const busDownVal = parseFloat(document.getElementById('val-busdown').value) || 0;
+      const hotelVal = parseFloat(document.getElementById('val-hotel').value) || 0;
+      const rooms = Math.ceil(n / 2);
+      const hotelPP = hotelOn ? (rooms * hotelVal * 2) / n : 0;
+      const busUpPP = busUpOn ? busUpVal : 0;
+      const busDownPP = busDownOn ? busDownVal : 0;
+      return { busUpOn, busDownOn, hotelOn, busUpVal, busDownVal, hotelVal, busUpPP, busDownPP, hotelPP, rooms, total: busUpPP + busDownPP + hotelPP };
+    }
 
-    // grey out pre-booked items when unchecked
-    ['busup','busdown','hotel'].forEach(k => {
-      const chk = document.getElementById('chk-' + k);
-      const item = document.getElementById('pb-' + k);
-      if (item) item.classList.toggle('pb-disabled', !chk.checked);
-    });
+    function calc(n, mode) {
+      const r = RATES[mode];
+      const s = scooty(n);
+      const scooterPP = (s * r.scooterPerDay * 3) / n;
+      const petrolPP = r.petrolTotal / n;
+      const boatPP = r.boatPerPerson;
+      const autoPP = r.autoMisc;
+      const travelTotal = scooterPP + petrolPP + boatPP + autoPP;
+      const foodPP = r.food.d1 + r.food.d2 + r.food.d3;
+      const drinkPP = (r.drinkShared / n) + r.drinkPerPerson;
+      const attrPP = r.attractions / n;
+      const miscPP = r.coconut + r.buffer + (r.extras || 0);
+      return {
+        scooterPP, petrolPP, boatPP, autoPP, travelTotal, foodPP,
+        drinkSharedPP: r.drinkShared / n, drinkIndPP: r.drinkPerPerson, drinkPP,
+        attrPP, miscPP, coconut: r.coconut, buffer: r.buffer, extras: r.extras || 0,
+        scooters: s, scooterDayRate: r.scooterPerDay, mode,
+        estimatedTotal: travelTotal + foodPP + drinkPP + attrPP + miscPP
+      };
+    }
 
-    // hotel hint
-    document.getElementById('hotel-hint').textContent =
-      `${pb.rooms} room${pb.rooms>1?'s':''} × 2 nights ÷ ${n} people = ${fmt(pb.hotelPP)}/person`;
+    function updateSavingsBar(n) {
+      const bTotal = calc(n, 'budget').estimatedTotal + getPrebooked_simple(n, 'budget');
+      const cTotal = calc(n, 'comfort').estimatedTotal + getPrebooked_simple(n, 'comfort');
+      const saving = cTotal - bTotal;
+      const pct = cTotal > 0 ? Math.min((saving / cTotal) * 100, 100) : 0;
+      document.getElementById('savings-fill').style.width = pct + '%';
+      document.getElementById('savings-text').textContent =
+        saving > 0 ? 'Save ' + fmt(saving) + ' vs Comfortable' : 'Comfortable selected';
+    }
 
-    document.getElementById('cost-body').innerHTML = `
+    function getPrebooked_simple(n, mode) {
+      const rooms = Math.ceil(n / 2);
+      const hotelOn = document.getElementById('chk-hotel').checked;
+      const hotelVal = parseFloat(document.getElementById('val-hotel').value) || 0;
+      const busUpOn = document.getElementById('chk-busup').checked;
+      const busUpVal = parseFloat(document.getElementById('val-busup').value) || 0;
+      const busDownOn = document.getElementById('chk-busdown').checked;
+      const busDownVal = parseFloat(document.getElementById('val-busdown').value) || 0;
+      return (busUpOn ? busUpVal : 0) + (busDownOn ? busDownVal : 0) + (hotelOn ? (rooms * hotelVal * 2) / n : 0);
+    }
+
+    function render() {
+      const n = currentPeople, mode = currentMode;
+      const c = calc(n, mode);
+      const pb = getPrebooked(n);
+      const isComfort = mode === 'comfort';
+      const grandTotal = c.estimatedTotal + pb.total;
+
+      document.getElementById('people-display').textContent = n + (n === 1 ? ' person' : ' people');
+      document.getElementById('scooter-banner').innerHTML = scooterBannerText(n);
+      document.querySelectorAll('.pp').forEach(el => el.classList.toggle('active', +el.dataset.n === n));
+
+      ['busup', 'busdown', 'hotel'].forEach(k => {
+        const chk = document.getElementById('chk-' + k);
+        const item = document.getElementById('pb-' + k);
+        if (item) item.classList.toggle('pb-disabled', !chk.checked);
+      });
+
+      document.getElementById('hotel-hint').textContent =
+        `${pb.rooms} room${pb.rooms > 1 ? 's' : ''} × 2 nights ÷ ${n} people = ${fmt(pb.hotelPP)}/person`;
+
+      updateSavingsBar(n);
+
+      document.getElementById('cost-body').innerHTML = `
       <div class="estimated-label">
         <span>📊 Estimated On-Trip Costs</span>
-        <span class="est-sub">These are calculated based on your group size &amp; mode</span>
+        <span class="est-sub">Calculated for ${n} ${n === 1 ? 'person' : 'people'} · ${isComfort ? '✨ Comfortable' : '🎒 Budget'} mode</span>
       </div>
       <div class="cost-grid">
-
         <div class="cost-category">
           <div class="cost-cat-header">🛵 Local Transport</div>
-          <div class="cost-row">
-            <span>${c.scooters} scooter${c.scooters>1?'s':''} × ₹${c.scooterDayRate}/day × 3 days ÷ ${n}</span>
-            <span class="cost-amt">${fmt(c.scooterPP)}</span>
-          </div>
-          <div class="cost-row">
-            <span>Petrol ~180 km ÷ ${n} people</span>
-            <span class="cost-amt">${fmt(c.petrolPP)}</span>
-          </div>
-          <div class="cost-row">
-            <span>Boat: Paradise → Om Beach</span>
-            <span class="cost-amt">${fmt(c.boatPP)}</span>
-          </div>
-          <div class="cost-row">
-            <span>Auto to bus stand${isComfort ? ' + occasional autos' : ''}</span>
-            <span class="cost-amt">${fmt(c.autoPP)}</span>
-          </div>
+          <div class="cost-row"><span>${c.scooters} scooter${c.scooters > 1 ? 's' : ''} × ₹${c.scooterDayRate}/day × 3 days ÷ ${n}</span><span class="cost-amt">${fmt(c.scooterPP)}</span></div>
+          <div class="cost-row"><span>Petrol ~180 km ÷ ${n} people</span><span class="cost-amt">${fmt(c.petrolPP)}</span></div>
+          <div class="cost-row"><span>Boat: Paradise → Om Beach</span><span class="cost-amt">${fmt(c.boatPP)}</span></div>
+          <div class="cost-row"><span>Auto to bus stand${isComfort ? ' + occasional autos' : ''}</span><span class="cost-amt">${fmt(c.autoPP)}</span></div>
           <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.travelTotal)}</span></div>
         </div>
-
         <div class="cost-category">
           <div class="cost-cat-header">🍽️ Food · 3 Days</div>
-          <div class="cost-row">
-            <span>Day 1 — Dattaprasad + Yana stall + Coco Leaf</span>
-            <span class="cost-amt">${fmt(RATES[mode].food.d1)}</span>
-          </div>
-          <div class="cost-row">
-            <span>Day 2 — Namaste × 2 + trek snacks + Sunset Cafe</span>
-            <span class="cost-amt">${fmt(RATES[mode].food.d2)}</span>
-          </div>
-          <div class="cost-row">
-            <span>Day 3 — Dattaprasad + Mantra or Namaste</span>
-            <span class="cost-amt">${fmt(RATES[mode].food.d3)}</span>
-          </div>
+          <div class="cost-row"><span>Day 1 — Dattaprasad + Yana stall + Coco Leaf</span><span class="cost-amt">${fmt(RATES[mode].food.d1)}</span></div>
+          <div class="cost-row"><span>Day 2 — Namaste × 2 + trek snacks + Sunset Cafe</span><span class="cost-amt">${fmt(RATES[mode].food.d2)}</span></div>
+          <div class="cost-row"><span>Day 3 — Dattaprasad + Mantra or Namaste</span><span class="cost-amt">${fmt(RATES[mode].food.d3)}</span></div>
           <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.foodPP)}</span></div>
         </div>
-
         <div class="cost-category">
           <div class="cost-cat-header">🍺 Drinks</div>
-          <div class="cost-row">
-            <span>Golden Wines bottle (₹${RATES[mode].drinkShared} ÷ ${n})</span>
-            <span class="cost-amt">${fmt(c.drinkSharedPP)}</span>
-          </div>
-          <div class="cost-row">
-            <span>Beach shack beers + IL MIO</span>
-            <span class="cost-amt">${fmt(c.drinkIndPP)}</span>
-          </div>
+          <div class="cost-row"><span>Golden Wines bottle (₹${RATES[mode].drinkShared} ÷ ${n})</span><span class="cost-amt">${fmt(c.drinkSharedPP)}</span></div>
+          <div class="cost-row"><span>Beach shack beers + IL MIO</span><span class="cost-amt">${fmt(c.drinkIndPP)}</span></div>
           <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.drinkPP)}</span></div>
         </div>
-
         <div class="cost-category">
           <div class="cost-cat-header">🗺️ Attractions &amp; Misc</div>
-          <div class="cost-row">
-            <span>Yana parking ₹40 ÷ ${n}</span>
-            <span class="cost-amt">${fmt(c.attrPP)}</span>
-          </div>
+          <div class="cost-row"><span>Yana parking ₹40 ÷ ${n}</span><span class="cost-amt">${fmt(c.attrPP)}</span></div>
           <div class="cost-row"><span>Mirjan Fort + Temple — Free</span><span class="cost-amt">₹0</span></div>
           <div class="cost-row"><span>Coconut water + trek snacks</span><span class="cost-amt">${fmt(c.coconut)}</span></div>
           ${isComfort ? `<div class="cost-row"><span>Souvenirs / spontaneous</span><span class="cost-amt">${fmt(c.extras)}</span></div>` : ''}
           <div class="cost-row"><span>Emergency buffer</span><span class="cost-amt">${fmt(c.buffer)}</span></div>
           <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmt(c.attrPP + c.miscPP)}</span></div>
         </div>
-
       </div>
-
-      <!-- GRAND TOTAL -->
       <div class="cost-grand-total">
         <div class="cgt-breakdown">
           ${pb.busUpOn || pb.busDownOn || pb.hotelOn ? `
           <div class="cgt-breakdown-rows">
-            ${pb.busUpOn   ? `<div class="cgt-brow"><span>🚌 Bus BLR → Gokarna</span><span>${fmt(pb.busUpPP)}</span></div>` : ''}
+            ${pb.busUpOn ? `<div class="cgt-brow"><span>🚌 Bus BLR → Gokarna</span><span>${fmt(pb.busUpPP)}</span></div>` : ''}
             ${pb.busDownOn ? `<div class="cgt-brow"><span>🚌 Bus Gokarna → BLR</span><span>${fmt(pb.busDownPP)}</span></div>` : ''}
-            ${pb.hotelOn   ? `<div class="cgt-brow"><span>🏨 Hotel (${pb.rooms} room${pb.rooms>1?'s':''})</span><span>${fmt(pb.hotelPP)}</span></div>` : ''}
+            ${pb.hotelOn ? `<div class="cgt-brow"><span>🏨 Hotel (${pb.rooms} room${pb.rooms > 1 ? 's' : ''})</span><span>${fmt(pb.hotelPP)}</span></div>` : ''}
             <div class="cgt-brow cgt-brow-sub"><span>Estimated on-trip</span><span>${fmt(c.estimatedTotal)}</span></div>
-          </div>` : ''}
+          </div>`: ''}
         </div>
         <div class="cgt-left">
-          <div class="cgt-label">${isComfort ? '✨ Comfortable' : '🎒 Budget'} · ${n} ${n===1?'Person':'People'} · Per Person</div>
+          <div class="cgt-label">${isComfort ? '✨ Comfortable' : '🎒 Budget'} · ${n} ${n === 1 ? 'Person' : 'People'} · Per Person</div>
           <div class="cgt-amount">${fmt(grandTotal)}</div>
+          ${currentCurrency !== 'INR' ? `<div style="font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;">(₹${Math.round(grandTotal).toLocaleString('en-IN')} INR)</div>` : ''}
         </div>
         <div class="cgt-right">
           <div class="cgt-carry-label">Carry in hand</div>
@@ -1786,46 +3531,39 @@
         </div>
       </div>
     `;
-  }
-
-  function setMode(mode, btn) {
-    currentMode = mode;
-    document.querySelectorAll('.cost-toggle').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    // update default hotel rate based on mode
-    const hotelInput = document.getElementById('val-hotel');
-    if (!hotelInput.dataset.edited) {
-      hotelInput.value = mode === 'comfort' ? 2875 : 2125;
     }
-    render();
-  }
 
-  function setPeople(n) {
-    currentPeople = n;
-    render();
-  }
+    function setMode(mode, btn) {
+      currentMode = mode;
+      document.querySelectorAll('.cost-toggle').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const hotelInput = document.getElementById('val-hotel');
+      if (!hotelInput.dataset.edited) {
+        hotelInput.value = mode === 'comfort' ? 2875 : 2125;
+      }
+      render();
+    }
 
-  // Mark hotel as manually edited if user changes it
-  document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('val-hotel').addEventListener('input', function() {
-      this.dataset.edited = 'true';
+    function setPeople(n) { currentPeople = n; render(); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('val-hotel').addEventListener('input', function () { this.dataset.edited = 'true'; });
+      buildPills();
+      render();
+      updateChecklistProgress();
     });
-  });
 
-  function buildPills() {
-    const wrap = document.getElementById('people-pills');
-    for (let i = 1; i <= 12; i++) {
-      const b = document.createElement('button');
-      b.className = 'pp' + (i === 2 ? ' active' : '');
-      b.dataset.n = i;
-      b.textContent = i;
-      b.onclick = () => setPeople(i);
-      wrap.appendChild(b);
+    function buildPills() {
+      const wrap = document.getElementById('people-pills');
+      for (let i = 1; i <= 12; i++) {
+        const b = document.createElement('button');
+        b.className = 'pp' + (i === 2 ? ' active' : '');
+        b.dataset.n = i; b.textContent = i;
+        b.onclick = () => setPeople(i);
+        wrap.appendChild(b);
+      }
     }
-  }
-
-  buildPills();
-  render();
-</script>
+  </script>
 </body>
+
 </html>
