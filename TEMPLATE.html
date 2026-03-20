@@ -1,0 +1,4002 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[DESTINATION] Trip — [DATE RANGE]</title>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+     AI TRIP PLANNER — MASTER TEMPLATE v3.0
+     ═══════════════════════════════════════════════════════════════
+     HOW TO USE THIS TEMPLATE:
+     1. Upload this file to Claude Sonnet / Gemini Pro / GPT-4o
+     2. Use one of the three prompt tiers from the README.md
+     3. The AI will replace [PLACEHOLDER] content while preserving
+        ALL CSS classes, JS logic, dark mode, PDF export & calculator.
+
+     WHAT TO REPLACE (AI Instructions):
+     ▸ All text in [SQUARE BRACKETS] — these are your fill-in zones
+     ▸ The RATES{} object in the <script> section — localise costs
+     ▸ The prebooked items in the Pre-Booked section — add/remove
+     ▸ Day cards — add/remove day blocks to match trip length
+     ▸ Map links — replace with real Google Maps Place IDs
+     ▸ Tips — replace with hyper-local, non-obvious advice
+     ▸ The Weather & Packing section — adapt to season/destination
+
+     WHAT TO NEVER TOUCH:
+     ✗ CSS variable names (--sand, --ocean, --gold, etc.)
+     ✗ JS function names (render, calc, setMode, buildPills, etc.)
+     ✗ Class names on structural elements
+     ✗ The print @media block
+     ═══════════════════════════════════════════════════════════════ -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ══════════════════════════════════════════
+   DESIGN TOKENS — light mode defaults
+   ══════════════════════════════════════════ */
+    :root {
+      --sand: #f5ede0;
+      --sand2: #eddfc8;
+      --ocean: #1a4a5c;
+      --ocean-light: #2d7a96;
+      --coral: #e05c3a;
+      --gold: #c9933a;
+      --green: #3a6b4a;
+      --text: #1c1c1c;
+      --muted: #6b6258;
+      --white: #fefaf5;
+      --radius-card: 20px;
+      --radius-chip: 100px;
+      --shadow-card: 0 2px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    /* ══════════════════════════════════════════
+   DARK MODE TOKENS
+   ══════════════════════════════════════════ */
+    body.dark {
+      --sand: #111820;
+      --sand2: #1e2730;
+      --ocean: #0f2a38;
+      --ocean-light: #2d7a96;
+      --coral: #e05c3a;
+      --gold: #d4a44a;
+      --green: #3a6b4a;
+      --text: #e8e0d4;
+      --muted: #8a9aaa;
+      --white: #17222e;
+      --shadow-card: 0 2px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ══════════════════════════════════════════
+   RESET & BASE
+   ══════════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--sand);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* ══════════════════════════════════════════
+   PROGRESS BAR (scroll indicator)
+   ══════════════════════════════════════════ */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--coral));
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* ══════════════════════════════════════════
+   HERO
+   ══════════════════════════════════════════ */
+    .hero {
+      background: var(--ocean);
+      color: var(--white);
+      padding: 70px 40px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.dark .hero {
+      background: #091318;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -40px;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: rgba(201, 147, 58, 0.12);
+      pointer-events: none;
+    }
+
+    /* Animated grain on hero */
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-weather-badge {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-chip);
+      padding: 4px 12px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 8vw, 68px);
+      line-height: 1.04;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 14px;
+      letter-spacing: 0.4px;
+      line-height: 1.7;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 26px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-chip);
+      padding: 5px 14px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.75);
+      font-family: 'DM Mono', monospace;
+      transition: background 0.15s;
+    }
+
+    .pill:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* ══════════════════════════════════════════
+   TRANSPORT BAR
+   ══════════════════════════════════════════ */
+    .transport-bar {
+      background: var(--ocean-light);
+      color: white;
+      padding: 14px 40px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    body.dark .transport-bar {
+      background: #1a4a5c;
+    }
+
+    .transport-bar strong {
+      font-weight: 500;
+    }
+
+    .transport-bar .dot {
+      opacity: 0.35;
+    }
+
+    /* ══════════════════════════════════════════
+   DAY NAV (sticky tab bar)
+   ══════════════════════════════════════════ */
+    .day-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--sand);
+      border-bottom: 1px solid var(--sand2);
+      padding: 0 20px;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      transition: background 0.2s;
+    }
+
+    .day-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-nav-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 12px 18px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .day-nav-btn:hover {
+      color: var(--ocean-light);
+    }
+
+    .day-nav-btn.active {
+      color: var(--ocean-light);
+      border-bottom-color: var(--ocean-light);
+    }
+
+    /* ══════════════════════════════════════════
+   MAIN LAYOUT
+   ══════════════════════════════════════════ */
+    .days-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    /* ══════════════════════════════════════════
+   DAY CARD
+   ══════════════════════════════════════════ */
+    .day-card {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: 60px;
+      transition: box-shadow 0.2s;
+    }
+
+    .day-card:hover {
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark .day-card {
+      box-shadow: var(--shadow-card);
+    }
+
+    .day-header {
+      padding: 26px 30px 22px;
+      border-bottom: 1px solid var(--sand2);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .day-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .day-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ocean);
+      line-height: 1.2;
+    }
+
+    body.dark .day-title {
+      color: var(--ocean-light);
+    }
+
+    .day-theme {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    .day-badge {
+      background: var(--ocean);
+      color: white;
+      border-radius: 12px;
+      padding: 7px 16px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    body.dark .day-badge {
+      background: #1a4a5c;
+    }
+
+    /* ══════════════════════════════════════════
+   DAY SUMMARY STRIP (km / meals / highlight)
+   ══════════════════════════════════════════ */
+    .day-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--sand2);
+      border-bottom: 1px solid var(--sand2);
+    }
+
+    .day-stat {
+      background: var(--white);
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    .ds-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .ds-val {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ocean);
+    }
+
+    body.dark .ds-val {
+      color: var(--ocean-light);
+    }
+
+    /* ══════════════════════════════════════════
+   BLOCKS (morning / afternoon / evening)
+   ══════════════════════════════════════════ */
+    .block {
+      border-bottom: 1px solid var(--sand2);
+    }
+
+    .block:last-child {
+      border-bottom: none;
+    }
+
+    .block-header {
+      padding: 20px 30px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .block-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .morning .block-icon {
+      background: #fff4e0;
+    }
+
+    .afternoon .block-icon {
+      background: #e0f0ff;
+    }
+
+    .evening .block-icon {
+      background: #f0e8ff;
+    }
+
+    .night .block-icon {
+      background: #1a1a2e;
+    }
+
+    body.dark .morning .block-icon {
+      background: #1a1500;
+    }
+
+    body.dark .afternoon .block-icon {
+      background: #0a1520;
+    }
+
+    body.dark .evening .block-icon {
+      background: #150a20;
+    }
+
+    body.dark .night .block-icon {
+      background: #0a0a18;
+    }
+
+    .block-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ══════════════════════════════════════════
+   TIMELINE
+   ══════════════════════════════════════════ */
+    .timeline {
+      padding: 16px 30px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 68px 14px 1fr;
+      gap: 0 12px;
+      position: relative;
+    }
+
+    .tl-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 79px;
+      top: 24px;
+      bottom: -4px;
+      width: 1px;
+      background: var(--sand2);
+    }
+
+    .tl-time {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 5px;
+      line-height: 1.4;
+      text-align: right;
+    }
+
+    .tl-dot-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 7px;
+    }
+
+    .tl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ocean-light);
+      flex-shrink: 0;
+      border: 2px solid var(--white);
+      outline: 1.5px solid var(--ocean-light);
+      position: relative;
+      z-index: 1;
+    }
+
+    .tl-dot.dot-gold {
+      background: var(--gold);
+      outline-color: var(--gold);
+    }
+
+    .tl-dot.dot-coral {
+      background: var(--coral);
+      outline-color: var(--coral);
+    }
+
+    .tl-dot.dot-green {
+      background: var(--green);
+      outline-color: var(--green);
+    }
+
+    .tl-content {
+      padding: 2px 0 22px 0;
+    }
+
+    .tl-title {
+      font-weight: 500;
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tl-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .tl-desc strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Map link inline */
+    .tl-maplink {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      color: var(--ocean-light);
+      text-decoration: none;
+      border: 1px solid var(--sand2);
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin-top: 5px;
+      transition: background 0.15s;
+    }
+
+    .tl-maplink:hover {
+      background: var(--sand);
+    }
+
+    /* ══════════════════════════════════════════
+   CHIPS
+   ══════════════════════════════════════════ */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 7px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: var(--radius-chip);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .chip-food {
+      background: #fff0e6;
+      color: #c9603a;
+      border: 1px solid #f5d5c5;
+    }
+
+    .chip-transport {
+      background: #e6f0ff;
+      color: #2d5a96;
+      border: 1px solid #c5d5f5;
+    }
+
+    .chip-tip {
+      background: #e8f5ec;
+      color: #2d6b4a;
+      border: 1px solid #b5dfc5;
+    }
+
+    .chip-warn {
+      background: #fff8e0;
+      color: #9b7a00;
+      border: 1px solid #f0dfa0;
+    }
+
+    .chip-drink {
+      background: #f0e6ff;
+      color: #6040a0;
+      border: 1px solid #d5c5f5;
+    }
+
+    .chip-cash {
+      background: #fce8e0;
+      color: #a03020;
+      border: 1px solid #f0c0b0;
+    }
+
+    .chip-book {
+      background: #e0f8ff;
+      color: #006080;
+      border: 1px solid #b0e0f0;
+    }
+
+    body.dark .chip-food {
+      background: #2a1a10;
+      color: #e08060;
+      border-color: #3a2a20;
+    }
+
+    body.dark .chip-transport {
+      background: #0a1a2a;
+      color: #6ab0e0;
+      border-color: #1a2a3a;
+    }
+
+    body.dark .chip-tip {
+      background: #0a1a10;
+      color: #6ab080;
+      border-color: #1a2a1a;
+    }
+
+    body.dark .chip-warn {
+      background: #1a1a00;
+      color: #c0a020;
+      border-color: #2a2a00;
+    }
+
+    body.dark .chip-drink {
+      background: #1a0a2a;
+      color: #a080e0;
+      border-color: #2a1a3a;
+    }
+
+    body.dark .chip-cash {
+      background: #200a08;
+      color: #e07060;
+      border-color: #380f0f;
+    }
+
+    body.dark .chip-book {
+      background: #002a36;
+      color: #40b0d0;
+      border-color: #003d4d;
+    }
+
+    /* ══════════════════════════════════════════
+   CALLOUT BOXES
+   ══════════════════════════════════════════ */
+    .callout {
+      margin: 0 30px 22px;
+      padding: 14px 18px;
+      border-radius: 13px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .callout-icon {
+      font-size: 17px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .callout-body {}
+
+    .callout-body strong {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+
+    .callout-info {
+      background: #e6f4ff;
+      border: 1px solid #b0d8f5;
+      color: #1a3a5a;
+    }
+
+    .callout-trek {
+      background: #e8f4ec;
+      border: 1px solid #b5d9c0;
+      color: #1c4a2c;
+    }
+
+    .callout-warn {
+      background: #fff8e6;
+      border: 1px solid #f0dfa0;
+      color: #5a4000;
+    }
+
+    .callout-night {
+      background: #f0e8ff;
+      border: 1px solid #d5c5f5;
+      color: #3a1c6a;
+    }
+
+    .callout-food {
+      background: #fff3eb;
+      border: 1px solid #f5c8a8;
+      color: #5a2800;
+    }
+
+    .callout-cash {
+      background: #fce8e6;
+      border: 1px solid #f0b8b0;
+      color: #5a1a10;
+    }
+
+    body.dark .callout-info {
+      background: #061420;
+      border-color: #1a3a50;
+      color: #80c0e0;
+    }
+
+    body.dark .callout-trek {
+      background: #0a1a10;
+      border-color: #1a3a20;
+      color: #a0d0b0;
+    }
+
+    body.dark .callout-warn {
+      background: #1a1500;
+      border-color: #3a2a00;
+      color: #c0a040;
+    }
+
+    body.dark .callout-night {
+      background: #150a20;
+      border-color: #2a1a35;
+      color: #c0a0e0;
+    }
+
+    body.dark .callout-food {
+      background: #1a0a00;
+      border-color: #3a1800;
+      color: #e0a080;
+    }
+
+    body.dark .callout-cash {
+      background: #1a0808;
+      border-color: #380f0f;
+      color: #e08070;
+    }
+
+    /* ══════════════════════════════════════════
+   DAY SUMMARY ROW
+   ══════════════════════════════════════════ */
+    .summary-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--sand2);
+      border-top: 1px solid var(--sand2);
+    }
+
+    .summary-cell {
+      background: var(--white);
+      padding: 14px 18px;
+      text-align: center;
+    }
+
+    .s-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .s-val {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ocean);
+    }
+
+    body.dark .s-val {
+      color: var(--ocean-light);
+    }
+
+    /* ══════════════════════════════════════════
+   WEATHER + PACKING SECTION (NEW)
+   ══════════════════════════════════════════ */
+    .weather-packing {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .wp-header {
+      background: linear-gradient(135deg, #0f2a1a 0%, #1a3a4a 100%);
+      padding: 22px 28px 18px;
+    }
+
+    .wp-header-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .wp-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: white;
+      font-weight: 700;
+    }
+
+    .wp-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--sand2);
+    }
+
+    .wp-col {
+      background: var(--white);
+      padding: 22px 24px;
+    }
+
+    .wp-col-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ocean-light);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--sand2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 12.5px;
+      border-bottom: 1px solid var(--sand2);
+      gap: 8px;
+    }
+
+    .wp-row:last-child {
+      border-bottom: none;
+    }
+
+    .wp-key {
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .wp-val {
+      font-weight: 500;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .wp-pack-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .wp-pack-item {
+      background: var(--sand);
+      border: 1px solid var(--sand2);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ══════════════════════════════════════════
+   TIPS SECTION
+   ══════════════════════════════════════════ */
+    .tips-section {
+      background: var(--ocean);
+      color: white;
+      border-radius: var(--radius-card);
+      padding: 28px;
+    }
+
+    body.dark .tips-section {
+      background: #091318;
+      border: 1px solid #1e2e3e;
+    }
+
+    .tips-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+
+    .tips-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .tips-count {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .tip-item {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 13px;
+      padding: 16px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .tip-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .tip-item strong {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: white;
+      font-weight: 500;
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+
+    .tip-item .tip-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(201, 147, 58, 0.15);
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
+
+    /* ══════════════════════════════════════════
+   EMERGENCY CONTACTS (NEW)
+   ══════════════════════════════════════════ */
+    .emergency-section {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .emg-header {
+      background: linear-gradient(135deg, #3a0a0a 0%, #1a0a0a 100%);
+      padding: 18px 24px;
+    }
+
+    .emg-header-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #e09080;
+      margin-bottom: 4px;
+    }
+
+    .emg-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: white;
+    }
+
+    .emg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--sand2);
+    }
+
+    .emg-item {
+      background: var(--white);
+      padding: 16px 18px;
+    }
+
+    .emg-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .emg-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .emg-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      color: var(--ocean-light);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* ══════════════════════════════════════════
+   MAPS SECTION
+   ══════════════════════════════════════════ */
+    .maps-section {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    body.dark .maps-section {
+      box-shadow: var(--shadow-card);
+    }
+
+    .maps-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--ocean);
+      margin-bottom: 20px;
+    }
+
+    body.dark .maps-section h3 {
+      color: var(--ocean-light);
+    }
+
+    .maps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .map-cat {
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      padding-left: 4px;
+    }
+
+    .map-cat:first-child {
+      margin-top: 0;
+    }
+
+    a.map-item,
+    .map-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      padding: 9px 13px;
+      background: var(--sand);
+      border-radius: 9px;
+      color: var(--text);
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    a.map-item:hover {
+      background: var(--sand2);
+      transform: translateY(-1px);
+    }
+
+    body.dark .map-item {
+      background: #0f1c28;
+    }
+
+    body.dark a.map-item:hover {
+      background: #1a2c3e;
+    }
+
+    .mi-icon {
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .mi-name {
+      flex: 1;
+    }
+
+    .mi-arrow {
+      font-size: 10px;
+      color: var(--muted);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    a.map-item:hover .mi-arrow {
+      opacity: 1;
+    }
+
+    /* ══════════════════════════════════════════
+   COST SECTION
+   ══════════════════════════════════════════ */
+    .cost-section {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Cost Header */
+    .cost-header {
+      background: linear-gradient(135deg, #1a3a2a 0%, #0f2a38 100%);
+      padding: 30px 30px 26px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cost-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 7px;
+    }
+
+    .cost-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: white;
+      font-weight: 700;
+    }
+
+    .cost-subtitle {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-top: 5px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .cost-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .cost-toggle-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .cost-toggle {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius-chip);
+      padding: 8px 18px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cost-toggle.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #1a1200;
+      font-weight: 500;
+    }
+
+    /* Currency toggle (NEW) */
+    .currency-toggle-wrap {
+      display: flex;
+      gap: 5px;
+    }
+
+    .curr-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.5);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .curr-btn.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: white;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Hint button */
+    .hint-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius-chip);
+      padding: 6px 14px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hint-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* People Picker */
+    .people-picker-wrap {
+      background: var(--sand);
+      padding: 20px 30px;
+      border-bottom: 1px solid var(--sand2);
+    }
+
+    body.dark .people-picker-wrap {
+      background: #0f1c28;
+      border-color: #1e2e3e;
+    }
+
+    .people-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .people-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .people-count-display {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--ocean-light);
+      font-weight: 500;
+    }
+
+    .people-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .pp {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--sand2);
+      background: var(--white);
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.dark .pp {
+      background: #17222e;
+      border-color: #2a3a4a;
+    }
+
+    .pp:hover {
+      border-color: var(--ocean-light);
+      color: var(--ocean-light);
+      transform: scale(1.05);
+    }
+
+    .pp.active {
+      background: var(--ocean-light);
+      border-color: var(--ocean-light);
+      color: white;
+      transform: scale(1.1);
+    }
+
+    /* Transport Banner (scooter / cab indicator) */
+    .transport-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border: 1.5px solid var(--ocean-light);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    body.dark .transport-banner {
+      background: #0a1a28;
+    }
+
+    .transport-banner strong {
+      color: var(--ocean-light);
+      font-weight: 500;
+    }
+
+    .tb-emoji {
+      font-size: 20px;
+      letter-spacing: -2px;
+      flex-shrink: 0;
+    }
+
+    .tb-logic {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* Pre-booked Section */
+    .prebooked-wrap {
+      padding: 22px 30px;
+      border-bottom: 1px solid var(--sand2);
+      background: var(--white);
+    }
+
+    body.dark .prebooked-wrap {
+      border-color: #1e2e3e;
+    }
+
+    .prebooked-label-row {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .prebooked-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .prebooked-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .prebooked-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .prebooked-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--sand);
+      border: 1.5px solid var(--sand2);
+      border-radius: 13px;
+      padding: 13px 15px;
+      transition: opacity 0.2s;
+    }
+
+    body.dark .prebooked-item {
+      background: #0f1c28;
+      border-color: #1e2e3e;
+    }
+
+    .prebooked-item.pb-full {
+      grid-column: 1 / -1;
+    }
+
+    .prebooked-item.pb-disabled {
+      opacity: 0.38;
+    }
+
+    .pb-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pb-info {
+      min-width: 0;
+    }
+
+    .pb-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .pb-hint {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      margin-top: 2px;
+    }
+
+    .pb-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--white);
+      border: 1px solid var(--sand2);
+      border-radius: 9px;
+      padding: 6px 11px;
+      flex-shrink: 0;
+    }
+
+    body.dark .pb-right {
+      background: #17222e;
+      border-color: #2a3a4a;
+    }
+
+    .pb-rupee {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .pb-input {
+      border: none;
+      background: transparent;
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      width: 80px;
+      text-align: right;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .pb-input::-webkit-outer-spin-button,
+    .pb-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .pb-unit {
+      font-size: 10px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      white-space: nowrap;
+    }
+
+    /* Toggle Switch */
+    .pb-switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+
+    .pb-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .pb-slider {
+      position: absolute;
+      inset: 0;
+      background: var(--sand2);
+      border-radius: 21px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    body.dark .pb-slider {
+      background: #2a3a4a;
+    }
+
+    .pb-slider::before {
+      content: '';
+      position: absolute;
+      height: 15px;
+      width: 15px;
+      left: 3px;
+      top: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .pb-switch input:checked+.pb-slider {
+      background: var(--ocean-light);
+    }
+
+    .pb-switch input:checked+.pb-slider::before {
+      transform: translateX(17px);
+    }
+
+    /* Estimated label */
+    .estimated-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--sand2);
+      flex-wrap: wrap;
+    }
+
+    body.dark .estimated-label {
+      border-color: #1e2e3e;
+    }
+
+    .est-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* Cost Grid */
+    .cost-view {
+      padding: 26px 30px;
+    }
+
+    .cost-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .cost-category {
+      background: var(--sand);
+      border-radius: 14px;
+      padding: 17px;
+    }
+
+    body.dark .cost-category {
+      background: #0f1c28;
+    }
+
+    .cost-cat-header {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ocean-light);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--sand2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body.dark .cost-cat-header {
+      border-color: #1e2e3e;
+    }
+
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 0;
+      line-height: 1.55;
+    }
+
+    .cost-row span:first-child {
+      flex: 1;
+    }
+
+    .cost-amt {
+      font-family: 'DM Mono', monospace;
+      font-size: 11.5px;
+      color: var(--text);
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cost-row.sub-total {
+      border-top: 1px solid var(--sand2);
+      margin-top: 6px;
+      padding-top: 8px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    body.dark .cost-row.sub-total {
+      border-color: #1e2e3e;
+    }
+
+    .cost-row.sub-total .cost-amt {
+      color: var(--ocean-light);
+    }
+
+    /* Grand Total */
+    .cost-grand-total {
+      margin-top: 20px;
+      background: linear-gradient(135deg, var(--ocean) 0%, #1a4a3a 100%);
+      border-radius: 17px;
+      padding: 26px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cgt-left {
+      flex: 1;
+    }
+
+    .cgt-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 7px;
+    }
+
+    .cgt-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .cgt-amount-converted {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 5px;
+    }
+
+    .cgt-right {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 13px;
+      padding: 16px 22px;
+      text-align: right;
+      min-width: 190px;
+    }
+
+    .cgt-carry-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 5px;
+    }
+
+    .cgt-carry {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .cgt-carry-note {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.35);
+      font-family: 'DM Mono', monospace;
+      margin-top: 3px;
+    }
+
+    .cgt-group-total {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.5);
+      font-family: 'DM Mono', monospace;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cgt-group-total strong {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Breakdown rows */
+    .cgt-breakdown {
+      width: 100%;
+      margin-bottom: 4px;
+    }
+
+    .cgt-breakdown-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 10px 15px;
+      margin-bottom: 14px;
+    }
+
+    .cgt-brow {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.55);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .cgt-brow-sub {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 4px;
+      padding-top: 6px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* ══════════════════════════════════════════
+   BUDGET SAVINGS BAR (NEW)
+   ══════════════════════════════════════════ */
+    .savings-bar {
+      background: var(--sand);
+      border-top: 1px solid var(--sand2);
+      padding: 16px 30px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    body.dark .savings-bar {
+      background: #0a1520;
+      border-color: #1e2e3e;
+    }
+
+    .savings-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .savings-track {
+      flex: 1;
+      height: 6px;
+      background: var(--sand2);
+      border-radius: 3px;
+      overflow: hidden;
+      min-width: 80px;
+    }
+
+    body.dark .savings-track {
+      background: #1e2e3e;
+    }
+
+    .savings-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      border-radius: 3px;
+      transition: width 0.4s ease;
+    }
+
+    .savings-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ══════════════════════════════════════════
+   CHECKLIST / PRE-TRIP SECTION (NEW)
+   ══════════════════════════════════════════ */
+    .checklist-section {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .checklist-header {
+      background: linear-gradient(135deg, #2a1a0a 0%, #1a2a0a 100%);
+      padding: 20px 26px;
+    }
+
+    .checklist-header-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .checklist-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: white;
+    }
+
+    .checklist-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--sand2);
+    }
+
+    .checklist-col {
+      background: var(--white);
+      padding: 18px 22px;
+    }
+
+    .checklist-col-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ocean-light);
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--sand2);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--sand2);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      display: none;
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--sand2);
+      border-radius: 5px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      transition: all 0.15s;
+      background: var(--sand);
+    }
+
+    body.dark .check-box {
+      background: #1e2e3e;
+      border-color: #2a3a4a;
+    }
+
+    .check-item.checked .check-box {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+
+    .check-text {
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.4;
+      flex: 1;
+      transition: opacity 0.15s;
+    }
+
+    .check-item.checked .check-text {
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+
+    .checklist-progress {
+      padding: 12px 22px;
+      border-top: 1px solid var(--sand2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+    }
+
+    .cl-prog-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .cl-prog-bar {
+      flex: 1;
+      height: 5px;
+      background: var(--sand2);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .cl-prog-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    /* ══════════════════════════════════════════
+   MODAL
+   ══════════════════════════════════════════ */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 22px;
+      max-width: 540px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      background: linear-gradient(135deg, #1a3a2a 0%, #0f2a38 100%);
+      padding: 24px 26px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    .modal-head h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      color: white;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: white;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .modal-body {
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hint-col {
+      background: var(--sand);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    body.dark .hint-col {
+      background: #0f1c28;
+    }
+
+    .hint-col-head {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ocean);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body.dark .hint-col-head {
+      color: var(--ocean-light);
+    }
+
+    .hint-row {
+      display: flex;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 5px 0;
+      border-bottom: 1px solid var(--sand2);
+      line-height: 1.55;
+    }
+
+    body.dark .hint-row {
+      border-color: #1e2e3e;
+    }
+
+    .hint-row:last-child {
+      border-bottom: none;
+    }
+
+    .hint-row .hcat {
+      width: 90px;
+      flex-shrink: 0;
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      padding-top: 1px;
+    }
+
+    .hint-row .hval {
+      flex: 1;
+      color: var(--text);
+    }
+
+    .modal-footer-note {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      font-family: 'DM Mono', monospace;
+      padding-top: 4px;
+    }
+
+    /* ══════════════════════════════════════════
+   FIXED CONTROLS
+   ══════════════════════════════════════════ */
+    .dm-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: white;
+      border-radius: var(--radius-chip);
+      padding: 8px 16px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dm-toggle:hover {
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .export-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 998;
+      background: var(--coral);
+      color: white;
+      border: none;
+      border-radius: var(--radius-chip);
+      padding: 13px 24px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(224, 92, 58, 0.45);
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .export-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 26px rgba(224, 92, 58, 0.55);
+    }
+
+    .export-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Share button (NEW) */
+    .share-btn {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      z-index: 998;
+      background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: white;
+      border-radius: var(--radius-chip);
+      padding: 13px 20px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .share-btn:hover {
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    /* ══════════════════════════════════════════
+   TOAST NOTIFICATION (NEW)
+   ══════════════════════════════════════════ */
+    #toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ocean);
+      color: white;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      padding: 10px 20px;
+      border-radius: var(--radius-chip);
+      opacity: 0;
+      transition: all 0.3s;
+      pointer-events: none;
+      z-index: 1010;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ══════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════ */
+    @media (max-width: 640px) {
+      .hero {
+        padding: 44px 20px 38px;
+      }
+
+      .transport-bar {
+        padding: 12px 20px;
+      }
+
+      .timeline {
+        padding: 14px 18px 20px;
+      }
+
+      .block-header {
+        padding: 18px 18px 0;
+      }
+
+      .day-header {
+        padding: 20px 18px 16px;
+      }
+
+      .callout {
+        margin: 0 18px 18px;
+      }
+
+      .summary-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .maps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cost-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cost-header {
+        flex-direction: column;
+      }
+
+      .cost-controls {
+        align-items: flex-start;
+      }
+
+      .prebooked-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .prebooked-item.pb-full {
+        grid-column: 1;
+      }
+
+      .prebooked-wrap {
+        padding: 16px 18px;
+      }
+
+      .cost-view {
+        padding: 18px;
+      }
+
+      .cgt-amount {
+        font-size: 36px;
+      }
+
+      .cost-grand-total {
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      .cgt-right {
+        text-align: left;
+        min-width: unset;
+        width: 100%;
+      }
+
+      .maps-section,
+      .tips-section {
+        padding: 20px 16px;
+      }
+
+      .wp-body {
+        grid-template-columns: 1fr;
+      }
+
+      .checklist-body {
+        grid-template-columns: 1fr;
+      }
+
+      .emg-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .day-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .share-btn {
+        display: none;
+      }
+    }
+
+    /* ══════════════════════════════════════════
+   PRINT STYLES
+   ══════════════════════════════════════════ */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Hide interactive elements */
+      .dm-toggle,
+      .export-btn,
+      .share-btn,
+      .modal-backdrop,
+      .day-nav,
+      #scroll-progress,
+      #toast,
+      .cost-section,
+      .checklist-section,
+      .hint-btn,
+      .curr-btn,
+      .savings-bar {
+        display: none !important;
+      }
+
+      body {
+        background: white !important;
+        --sand: #f5ede0;
+        --sand2: #eddfc8;
+        --white: #fff;
+        --text: #1c1c1c;
+        --muted: #6b6258;
+        --ocean: #1a4a5c;
+      }
+
+      .hero {
+        padding: 36px 30px 30px;
+      }
+
+      .days-container {
+        padding: 24px 16px 40px;
+        gap: 24px;
+        max-width: 100%;
+      }
+
+      .day-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #ddd;
+      }
+
+      .tips-section,
+      .maps-section,
+      .weather-packing,
+      .emergency-section {
+        break-inside: avoid;
+      }
+
+      .tl-item,
+      .summary-row,
+      .callout {
+        break-inside: avoid;
+      }
+
+      a.map-item {
+        color: #1c1c1c !important;
+        text-decoration: none;
+      }
+
+      .transport-bar,
+      .hero {
+        background: #1a4a5c !important;
+      }
+
+      .cost-grand-total {
+        background: #1a4a5c !important;
+      }
+
+      .tips-section {
+        background: #1a4a5c !important;
+      }
+
+      .day-badge {
+        background: #1a4a5c !important;
+      }
+
+      a {
+        page-break-inside: avoid;
+      }
+
+      .hero-grain {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Dark Mode Toggle -->
+  <button class="dm-toggle" id="dm-btn" onclick="toggleDark()">🌙 Dark</button>
+
+  <!-- Export Button -->
+  <button class="export-btn" onclick="window.print()">📄 Export PDF</button>
+
+  <!-- Share Button -->
+  <button class="share-btn" onclick="shareTrip()" title="Copy link to clipboard">🔗 Share</button>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <!-- ══════════════════════════════════
+     HINT / BUDGET MODE MODAL
+     ══════════════════════════════════ -->
+  <div class="modal-backdrop" id="hint-modal" onclick="if(event.target===this)closeModal('hint-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h4>🎒 Budget vs ✨ Comfortable</h4>
+        <button class="modal-close" onclick="closeModal('hint-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="hint-col">
+          <div class="hint-col-head">🎒 Budget Mode</div>
+          <!-- [AI: Add 4–6 budget mode rows for this destination] -->
+          <div class="hint-row">
+            <span class="hcat">🏨 Stay</span>
+            <span class="hval">[BUDGET HOTEL DESCRIPTION] · ₹[X]/night per room · 2 sharing</span>
+          </div>
+          <div class="hint-row">
+            <span class="hcat">🚗 Transport</span>
+            <span class="hval">[BUDGET TRANSPORT DESCRIPTION]</span>
+          </div>
+          <div class="hint-row">
+            <span class="hcat">🍽️ Food</span>
+            <span class="hval">[BUDGET FOOD DESCRIPTION] · no extras</span>
+          </div>
+          <div class="hint-row">
+            <span class="hcat">🎟️ Entry</span>
+            <span class="hval">[BUDGET ENTRY / TICKETS DESCRIPTION]</span>
+          </div>
+        </div>
+        <div class="hint-col">
+          <div class="hint-col-head">✨ Comfortable Mode</div>
+          <!-- [AI: Mirror the budget rows with comfortable equivalents] -->
+          <div class="hint-row">
+            <span class="hcat">🏨 Stay</span>
+            <span class="hval">[COMFORTABLE HOTEL DESCRIPTION] · ₹[Y]/night · better amenities</span>
+          </div>
+          <div class="hint-row">
+            <span class="hcat">🚗 Transport</span>
+            <span class="hval">[COMFORTABLE TRANSPORT DESCRIPTION]</span>
+          </div>
+          <div class="hint-row">
+            <span class="hcat">🍽️ Food</span>
+            <span class="hval">[COMFORTABLE FOOD DESCRIPTION] · order freely</span>
+          </div>
+          <div class="hint-row">
+            <span class="hcat">🛍️ Extras</span>
+            <span class="hval">₹[Z] buffer for spontaneous spends</span>
+          </div>
+        </div>
+        <div class="modal-footer-note">
+          Both modes assume you're sensible — not splurging, not penny-pinching.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+     HERO
+     ══════════════════════════════════ -->
+  <div class="hero">
+    <div class="hero-grain"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-tag">📍 [CITY, STATE / COUNTRY]</div>
+        <!-- [AI: Fill in real weather if seasonal — e.g. "☀️ 28–34°C · Dry season"] -->
+        <div class="hero-weather-badge">⛅ [WEATHER SUMMARY]</div>
+      </div>
+
+      <!-- [AI: Use Playfair Display aesthetic — e.g. "Three Days in <em>Gokarna</em>"] -->
+      <h1>[TRIP LENGTH] in<br><em>[DESTINATION NAME]</em></h1>
+
+      <div class="hero-sub">
+        <!-- [AI: Date range · Hotel name/area · Key travel note (return train, bus, etc.)] -->
+        [DATE RANGE] &nbsp;·&nbsp; [HOTEL NAME / AREA] &nbsp;·&nbsp; [KEY TRANSPORT NOTE]
+      </div>
+
+      <div class="hero-pills">
+        <!-- [AI: 4–7 pills summarising the trip's highlights. Keep each under 30 chars.] -->
+        <span class="pill">🏖️ [HIGHLIGHT 1]</span>
+        <span class="pill">🍛 [HIGHLIGHT 2]</span>
+        <span class="pill">🌅 [HIGHLIGHT 3]</span>
+        <span class="pill">🎭 [HIGHLIGHT 4]</span>
+        <span class="pill">💤 [HIGHLIGHT 5]</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+     TRANSPORT BAR
+     ══════════════════════════════════ -->
+  <div class="transport-bar">
+    <!-- [AI: Primary transport mode with practical logistics. 2–3 segments separated by dots.] -->
+    <strong>[TRANSPORT EMOJI] [PRIMARY TRANSPORT MODE + WHEN TO ARRANGE]</strong>
+    <span class="dot">—</span>
+    <span>[COST RANGE / BOOKING NOTE]</span>
+    <span class="dot">—</span>
+    <span>[SECONDARY TRANSPORT / PRO TIP]</span>
+  </div>
+
+  <!-- ══════════════════════════════════
+     DAY NAVIGATION (sticky)
+     ══════════════════════════════════ -->
+  <nav class="day-nav" id="day-nav">
+    <!-- [AI: Generate one button per day + tabs for Maps, Cost, Tips. JS auto-renders.] -->
+    <button class="day-nav-btn active" onclick="scrollToSection('day-1', this)">Day 1</button>
+    <button class="day-nav-btn" onclick="scrollToSection('day-2', this)">Day 2</button>
+    <button class="day-nav-btn" onclick="scrollToSection('day-3', this)">Day 3</button>
+    <button class="day-nav-btn" onclick="scrollToSection('maps-section', this)">📍 Maps</button>
+    <button class="day-nav-btn" onclick="scrollToSection('cost-section', this)">💰 Cost</button>
+    <button class="day-nav-btn" onclick="scrollToSection('tips-section', this)">💡 Tips</button>
+    <button class="day-nav-btn" onclick="scrollToSection('checklist-section', this)">✅ Checklist</button>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════
+     MAIN CONTENT
+     ══════════════════════════════════════════════════════ -->
+  <div class="days-container">
+
+    <!-- ─────────────────────────────────
+       DAY 1  ← [AI: Duplicate this block for each day]
+       ───────────────────────────────── -->
+    <div class="day-card" id="day-1">
+      <div class="day-header">
+        <div>
+          <!-- [AI: Day number, weekday, date] -->
+          <div class="day-label">Day 1 · [WEEKDAY] · [DATE]</div>
+          <!-- [AI: Concise title of the day's arc — what the day is "about"] -->
+          <div class="day-title">[DAY TITLE / ARC]</div>
+          <!-- [AI: Vibe line — pacing + mood + key constraint] -->
+          <div class="day-theme">[DAY VIBE — e.g. "Easy settle-in day · ~20 km riding · Sleep early"]</div>
+        </div>
+        <div class="day-badge">[DATE SHORT]</div>
+      </div>
+
+      <!-- [AI: Fill with real stats: km traveled, meals planned, highlight activity, cost estimate] -->
+      <div class="day-stats">
+        <div class="day-stat">
+          <div class="ds-label">Distance</div>
+          <div class="ds-val">[XX km]</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Meals</div>
+          <div class="ds-val">[X meals]</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Highlight</div>
+          <div class="ds-val">[KEY ACTIVITY]</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Est. Spend</div>
+          <div class="ds-val">₹[XXXX]</div>
+        </div>
+      </div>
+
+      <!-- ── MORNING BLOCK ── -->
+      <div class="block morning">
+        <div class="block-header">
+          <div class="block-icon">🌅</div>
+          <div class="block-label">Morning</div>
+        </div>
+        <div class="timeline">
+
+          <!-- [AI: Add 2–4 timeline items per block. Use real times, real places.] -->
+          <div class="tl-item">
+            <div class="tl-time">[TIME]<br>[AM/PM]</div>
+            <div class="tl-dot-col">
+              <div class="tl-dot"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-title">
+                [ACTIVITY / PLACE NAME]
+                <!-- [AI: Use dot-gold for major attractions, dot-coral for food, dot-green for nature] -->
+              </div>
+              <div class="tl-desc">
+                [DESCRIPTION — specific, local detail. Include distances, what to order/do, how long to spend.]
+                <br>
+                <strong>[BOLD KEY DETAIL — e.g. restaurant, specific dish, booking note]</strong>
+              </div>
+              <div class="chips">
+                <!-- [AI: Use appropriate chip types. chip-cash = cash only. chip-book = must pre-book.] -->
+                <span class="chip chip-tip">💡 [TIP]</span>
+                <span class="chip chip-transport">🛵 [TRANSPORT]</span>
+              </div>
+              <!-- [AI: Replace place_id with real Google Maps Place ID] -->
+              <a class="tl-maplink" href="https://www.google.com/maps/place/?q=place_id:[PLACE_ID]" target="_blank">
+                📍 Open in Maps ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">[TIME]<br>[AM/PM]</div>
+            <div class="tl-dot-col">
+              <div class="tl-dot dot-coral"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-title">[BREAKFAST / MORNING MEAL]</div>
+              <div class="tl-desc">
+                [RESTAURANT / FOOD STALL DETAILS — what to order, price range, any quirks]
+              </div>
+              <div class="chips">
+                <span class="chip chip-food">🍽️ [CUISINE TYPE]</span>
+                <span class="chip chip-cash">💵 Cash only</span>
+              </div>
+              <a class="tl-maplink" href="https://www.google.com/maps/search/?api=1&query=[RESTAURANT+NAME+CITY]"
+                target="_blank">
+                📍 Open in Maps ↗
+              </a>
+            </div>
+          </div>
+
+        </div><!-- /timeline -->
+      </div><!-- /morning block -->
+
+      <!-- ── CALLOUT (optional, use when critical info is needed) ── -->
+      <!-- [AI: Use one of: callout-info callout-trek callout-warn callout-night callout-food callout-cash] -->
+      <div class="callout callout-warn">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-body">
+          <strong>[CALLOUT TITLE]</strong>
+          [CALLOUT DETAIL — a critical logistical note, booking requirement, or safety warning specific to this day]
+        </div>
+      </div>
+
+      <!-- ── AFTERNOON BLOCK ── -->
+      <div class="block afternoon">
+        <div class="block-header">
+          <div class="block-icon">☀️</div>
+          <div class="block-label">Afternoon</div>
+        </div>
+        <div class="timeline">
+
+          <div class="tl-item">
+            <div class="tl-time">[TIME]<br>PM</div>
+            <div class="tl-dot-col">
+              <div class="tl-dot dot-gold"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-title">[MAIN AFTERNOON ACTIVITY]</div>
+              <div class="tl-desc">
+                [DETAILED DESCRIPTION — what to do there, what not to miss, time to spend, entry cost]
+              </div>
+              <div class="chips">
+                <span class="chip chip-tip">💡 [LOCAL TIP]</span>
+              </div>
+              <a class="tl-maplink" href="https://www.google.com/maps/place/?q=place_id:[PLACE_ID]" target="_blank">
+                📍 Open in Maps ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">[TIME]<br>PM</div>
+            <div class="tl-dot-col">
+              <div class="tl-dot dot-coral"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-title">[LUNCH]</div>
+              <div class="tl-desc">
+                [LUNCH RECOMMENDATION — name, what to order, rough cost, location relative to previous stop]
+              </div>
+              <div class="chips">
+                <span class="chip chip-food">🍽️ [CUISINE]</span>
+                <span class="chip chip-transport">🚶 [WALK/RIDE DISTANCE]</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">[TIME]<br>PM</div>
+            <div class="tl-dot-col">
+              <div class="tl-dot"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-title">[AFTERNOON SECONDARY ACTIVITY]</div>
+              <div class="tl-desc">[DESCRIPTION]</div>
+              <div class="chips">
+                <span class="chip chip-warn">⚠️ [WARNING OR NOTE]</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /timeline -->
+      </div><!-- /afternoon block -->
+
+      <!-- ── EVENING BLOCK ── -->
+      <div class="block evening">
+        <div class="block-header">
+          <div class="block-icon">🌆</div>
+          <div class="block-label">Evening</div>
+        </div>
+        <div class="timeline">
+
+          <div class="tl-item">
+            <div class="tl-time">[TIME]<br>PM</div>
+            <div class="tl-dot-col">
+              <div class="tl-dot dot-green"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-title">[SUNSET SPOT / EVENING ACTIVITY]</div>
+              <div class="tl-desc">[DESCRIPTION — best vantage point, what to expect, how long to stay]</div>
+              <a class="tl-maplink" href="https://www.google.com/maps/place/?q=place_id:[PLACE_ID]" target="_blank">
+                📍 Open in Maps ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">[TIME]<br>PM</div>
+            <div class="tl-dot-col">
+              <div class="tl-dot dot-coral"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-title">[DINNER SPOT]</div>
+              <div class="tl-desc">
+                [DINNER RECOMMENDATION — specific dish, atmosphere, budget range, vibe (loud vs calm)]
+              </div>
+              <div class="chips">
+                <span class="chip chip-food">🍽️ [CUISINE]</span>
+                <span class="chip chip-drink">🍺 [DRINKS NOTE if applicable]</span>
+              </div>
+              <a class="tl-maplink" href="https://www.google.com/maps/search/?api=1&query=[RESTAURANT+CITY]"
+                target="_blank">
+                📍 Open in Maps ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">[TIME]<br>PM</div>
+            <div class="tl-dot-col">
+              <div class="tl-dot"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-title">[NIGHT ACTIVITY or CHECK-IN / REST]</div>
+              <div class="tl-desc">[DESCRIPTION — or bedtime note for early-morning next day]</div>
+            </div>
+          </div>
+
+        </div><!-- /timeline -->
+      </div><!-- /evening block -->
+
+      <!-- Day Summary Strip -->
+      <div class="summary-row">
+        <div class="summary-cell">
+          <div class="s-label">Transport</div>
+          <div class="s-val">[MODE]</div>
+        </div>
+        <div class="summary-cell">
+          <div class="s-label">Best meal</div>
+          <div class="s-val">[PLACE NAME]</div>
+        </div>
+        <div class="summary-cell">
+          <div class="s-label">Back by</div>
+          <div class="s-val">[TIME]</div>
+        </div>
+      </div>
+    </div><!-- /day-card day-1 -->
+
+
+    <!-- ─────────────────────────────────
+       DAY 2  ← [AI: Fill fully — same structure as Day 1]
+       ───────────────────────────────── -->
+    <div class="day-card" id="day-2">
+      <div class="day-header">
+        <div>
+          <div class="day-label">Day 2 · [WEEKDAY] · [DATE]</div>
+          <div class="day-title">[DAY 2 TITLE]</div>
+          <div class="day-theme">[DAY 2 VIBE]</div>
+        </div>
+        <div class="day-badge">[DATE SHORT]</div>
+      </div>
+      <div class="day-stats">
+        <div class="day-stat">
+          <div class="ds-label">Distance</div>
+          <div class="ds-val">[XX km]</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Meals</div>
+          <div class="ds-val">[X meals]</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Highlight</div>
+          <div class="ds-val">[KEY ACTIVITY]</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Est. Spend</div>
+          <div class="ds-val">₹[XXXX]</div>
+        </div>
+      </div>
+
+      <!-- [AI: Fill Day 2 morning / afternoon / evening blocks same as Day 1 structure] -->
+      <div class="block morning">
+        <div class="block-header">
+          <div class="block-icon">🌅</div>
+          <div class="block-label">Morning</div>
+        </div>
+        <div class="timeline">
+          <!-- [AI: Add timeline items] -->
+          <div class="tl-item">
+            <div class="tl-time">[TIME]</div>
+            <div class="tl-dot-col">
+              <div class="tl-dot"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-title">[ACTIVITY]</div>
+              <div class="tl-desc">[DESCRIPTION]</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block afternoon">
+        <div class="block-header">
+          <div class="block-icon">☀️</div>
+          <div class="block-label">Afternoon</div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">[TIME]</div>
+            <div class="tl-dot-col">
+              <div class="tl-dot"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-title">[ACTIVITY]</div>
+              <div class="tl-desc">[DESCRIPTION]</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block evening">
+        <div class="block-header">
+          <div class="block-icon">🌆</div>
+          <div class="block-label">Evening</div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">[TIME]</div>
+            <div class="tl-dot-col">
+              <div class="tl-dot"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-title">[ACTIVITY / DINNER]</div>
+              <div class="tl-desc">[DESCRIPTION]</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-row">
+        <div class="summary-cell">
+          <div class="s-label">Transport</div>
+          <div class="s-val">[MODE]</div>
+        </div>
+        <div class="summary-cell">
+          <div class="s-label">Best meal</div>
+          <div class="s-val">[PLACE]</div>
+        </div>
+        <div class="summary-cell">
+          <div class="s-label">Back by</div>
+          <div class="s-val">[TIME]</div>
+        </div>
+      </div>
+    </div><!-- /day-card day-2 -->
+
+
+    <!-- ─────────────────────────────────
+       DAY 3  ← [AI: Final day — usually check-out / departure focused]
+       ───────────────────────────────── -->
+    <div class="day-card" id="day-3">
+      <div class="day-header">
+        <div>
+          <div class="day-label">Day 3 · [WEEKDAY] · [DATE]</div>
+          <div class="day-title">[DAY 3 TITLE — e.g. "Final Morning → Checkout → Journey Home"]</div>
+          <div class="day-theme">[DAY 3 VIBE — pacing, check-out time, transport home]</div>
+        </div>
+        <div class="day-badge">[DATE SHORT]</div>
+      </div>
+      <div class="day-stats">
+        <div class="day-stat">
+          <div class="ds-label">Check-out</div>
+          <div class="ds-val">[TIME]</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Meals</div>
+          <div class="ds-val">[X meals]</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Highlight</div>
+          <div class="ds-val">[KEY ACTIVITY]</div>
+        </div>
+        <div class="day-stat">
+          <div class="ds-label">Depart by</div>
+          <div class="ds-val">[TIME]</div>
+        </div>
+      </div>
+
+      <div class="block morning">
+        <div class="block-header">
+          <div class="block-icon">🌅</div>
+          <div class="block-label">Morning</div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">[TIME]</div>
+            <div class="tl-dot-col">
+              <div class="tl-dot"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-title">[LAST MORNING ACTIVITY / LAST MEAL]</div>
+              <div class="tl-desc">[DESCRIPTION]</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">[TIME]</div>
+            <div class="tl-dot-col">
+              <div class="tl-dot dot-coral"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-title">Checkout · Pack · Head to [STATION / TERMINAL]</div>
+              <div class="tl-desc">
+                [CHECKOUT / DEPARTURE LOGISTICS — how long to the station, traffic notes, luggage tips]
+              </div>
+              <div class="chips">
+                <span class="chip chip-warn">⏱️ Leave buffer time</span>
+                <span class="chip chip-transport">🚗 [TRANSPORT TO DEPARTURE POINT]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <span class="callout-icon">🚂</span>
+        <div class="callout-body">
+          <strong>[DEPARTURE LOGISTICS TITLE]</strong>
+          [DEPARTURE NOTE — train/bus/flight time, platform, what to carry, ticket collection reminder]
+        </div>
+      </div>
+
+      <div class="summary-row">
+        <div class="summary-cell">
+          <div class="s-label">Check-out</div>
+          <div class="s-val">[TIME]</div>
+        </div>
+        <div class="summary-cell">
+          <div class="s-label">Total km</div>
+          <div class="s-val">[XX km]</div>
+        </div>
+        <div class="summary-cell">
+          <div class="s-label">Depart</div>
+          <div class="s-val">[TIME]</div>
+        </div>
+      </div>
+    </div><!-- /day-card day-3 -->
+
+    <!-- ════════════════════════════════════════
+       ADD MORE DAY CARDS AS NEEDED
+       [AI: Duplicate any .day-card block above
+       and fill in for Day 4, 5, etc.]
+       ════════════════════════════════════════ -->
+
+
+    <!-- ══════════════════════════════════
+       WEATHER & PACKING SECTION (NEW)
+       ══════════════════════════════════ -->
+    <div class="weather-packing" id="weather-section">
+      <div class="wp-header">
+        <div class="wp-header-tag">Pre-Trip Intelligence</div>
+        <h3>🌤️ Weather & What to Pack</h3>
+      </div>
+      <div class="wp-body">
+        <!-- [AI: Fill with destination-specific seasonal weather data] -->
+        <div class="wp-col">
+          <div class="wp-col-title">🌡️ Weather Forecast</div>
+          <div class="wp-row"><span class="wp-key">Season</span><span class="wp-val">[SEASON / MONTH CLIMATE]</span>
+          </div>
+          <div class="wp-row"><span class="wp-key">Temperature</span><span class="wp-val">[MIN]°C – [MAX]°C</span></div>
+          <div class="wp-row"><span class="wp-key">Humidity</span><span class="wp-val">[LOW / MODERATE / HIGH]</span>
+          </div>
+          <div class="wp-row"><span class="wp-key">Rain risk</span><span class="wp-val">[NONE / LIGHT / MONSOON]</span>
+          </div>
+          <div class="wp-row"><span class="wp-key">Best time</span><span class="wp-val">[IDEAL MONTHS FOR THIS
+              DESTINATION]</span></div>
+          <div class="wp-row"><span class="wp-key">Sunrise</span><span class="wp-val">~[TIME] AM</span></div>
+          <div class="wp-row"><span class="wp-key">Sunset</span><span class="wp-val">~[TIME] PM</span></div>
+        </div>
+        <!-- [AI: Fill packing list based on activities and climate] -->
+        <div class="wp-col">
+          <div class="wp-col-title">🎒 Pack This</div>
+          <div class="wp-pack-grid">
+            <div class="wp-pack-item">🧴 Sunscreen SPF 50+</div>
+            <div class="wp-pack-item">💧 Water bottle</div>
+            <div class="wp-pack-item">🔦 Torch / Headlamp</div>
+            <div class="wp-pack-item">💊 Basic meds</div>
+            <div class="wp-pack-item">👟 Comfortable shoes</div>
+            <div class="wp-pack-item">🧢 Cap / Hat</div>
+            <!-- [AI: Replace / add items specific to this trip's activities] -->
+            <div class="wp-pack-item">[ACTIVITY-SPECIFIC ITEM]</div>
+            <div class="wp-pack-item">[ACTIVITY-SPECIFIC ITEM]</div>
+            <div class="wp-pack-item">[ACTIVITY-SPECIFIC ITEM]</div>
+            <div class="wp-pack-item">💴 Cash ₹[AMOUNT]</div>
+            <div class="wp-pack-item">🆔 ID proof (x2)</div>
+            <div class="wp-pack-item">🔌 Power bank</div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /weather-packing -->
+
+
+    <!-- ══════════════════════════════════
+       LOCAL TIPS
+       ══════════════════════════════════ -->
+    <div class="tips-section" id="tips-section">
+      <div class="tips-header">
+        <h3>💡 Local Intelligence</h3>
+        <!-- [AI: Update count to match number of tips below] -->
+        <div class="tips-count">[N] INSIDER TIPS</div>
+      </div>
+      <div class="tips-grid">
+        <!-- [AI: Write 6–10 tip-items. Each should be hyper-local, non-obvious, and actionable.
+           Categories: Cash zones, Scam alerts, Booking windows, Hidden gems, Safety, Timing, Food, Transport] -->
+
+        <div class="tip-item">
+          <strong>💵 Cash-Only Zones <span class="tip-tag">MONEY</span></strong>
+          [SPECIFIC CASH-ONLY PLACES at this destination — which dhabas, markets, entry gates need cash. How much to
+          carry.]
+        </div>
+        <div class="tip-item">
+          <strong>⚠️ [SCAM / TOURIST TRAP NAME] <span class="tip-tag">SAFETY</span></strong>
+          [SPECIFIC WARNING — which area, which type of operator, how to avoid, what the tell is]
+        </div>
+        <div class="tip-item">
+          <strong>📅 Book This in Advance <span class="tip-tag">BOOKING</span></strong>
+          [WHICH ATTRACTION / HOTEL / ACTIVITY needs advance booking. How far ahead. Link if possible.]
+        </div>
+        <div class="tip-item">
+          <strong>🕐 Best Timings <span class="tip-tag">TIMING</span></strong>
+          [WHEN to visit each major attraction — sunrise vs mid-morning vs evening. Crowd patterns. Avoid weekends?]
+        </div>
+        <div class="tip-item">
+          <strong>🛵 [TRANSPORT TIP] <span class="tip-tag">TRANSPORT</span></strong>
+          [HYPER-LOCAL TRANSPORT INSIGHT — negotiation tips, app vs auto, roads to avoid, parking, fuel stations]
+        </div>
+        <div class="tip-item">
+          <strong>🍽️ [FOOD SCENE SECRET] <span class="tip-tag">FOOD</span></strong>
+          [LOCAL FOOD WISDOM — the dish that's not on tourist menus, the neighbourhood nobody goes to, the market
+          timing]
+        </div>
+        <div class="tip-item">
+          <strong>📶 Connectivity <span class="tip-tag">PRACTICAL</span></strong>
+          [NETWORK CONDITIONS at destination — which carrier works, dead zones, where to buy SIM, offline map advice]
+        </div>
+        <div class="tip-item">
+          <strong>🌊 [ENVIRONMENT / SEASONAL HAZARD] <span class="tip-tag">SAFETY</span></strong>
+          [GEOGRAPHICAL WARNING specific to destination — currents, altitude sickness, heat zones, leeches in monsoon,
+          etc.]
+        </div>
+      </div>
+    </div><!-- /tips-section -->
+
+
+    <!-- ══════════════════════════════════
+       GOOGLE MAPS QUICK-SAVE
+       ══════════════════════════════════ -->
+    <div class="maps-section" id="maps-section">
+      <h3>📍 Save All These on Google Maps</h3>
+      <div class="maps-grid">
+
+        <!-- [AI: Add map categories and links. Use real place_id where possible, else use query URL.
+           Categories: Stay · Attractions · Food & Cafés · Drinks & Nightlife · Transport Hubs] -->
+
+        <div class="map-cat">🏨 Stay (Suggested)</div>
+        <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=[BUDGET+HOTEL+NAME+CITY]"
+          target="_blank">
+          <span class="mi-icon">🏨</span><span class="mi-name">[BUDGET HOTEL NAME]</span><span class="mi-arrow">↗</span>
+        </a>
+        <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=[COMFORT+HOTEL+NAME+CITY]"
+          target="_blank">
+          <span class="mi-icon">✨</span><span class="mi-name">[COMFORTABLE HOTEL NAME]</span><span
+            class="mi-arrow">↗</span>
+        </a>
+
+        <div class="map-cat">🏛️ Attractions</div>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:[PLACE_ID_1]" target="_blank">
+          <span class="mi-icon">[EMOJI]</span><span class="mi-name">[ATTRACTION 1]</span><span class="mi-arrow">↗</span>
+        </a>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:[PLACE_ID_2]" target="_blank">
+          <span class="mi-icon">[EMOJI]</span><span class="mi-name">[ATTRACTION 2]</span><span class="mi-arrow">↗</span>
+        </a>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:[PLACE_ID_3]" target="_blank">
+          <span class="mi-icon">[EMOJI]</span><span class="mi-name">[ATTRACTION 3]</span><span class="mi-arrow">↗</span>
+        </a>
+        <a class="map-item" href="https://www.google.com/maps/place/?q=place_id:[PLACE_ID_4]" target="_blank">
+          <span class="mi-icon">[EMOJI]</span><span class="mi-name">[ATTRACTION 4]</span><span class="mi-arrow">↗</span>
+        </a>
+
+        <div class="map-cat">🍽️ Restaurants & Cafés</div>
+        <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=[RESTAURANT+1+CITY]" target="_blank">
+          <span class="mi-icon">🍛</span><span class="mi-name">[RESTAURANT 1]</span><span class="mi-arrow">↗</span>
+        </a>
+        <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=[RESTAURANT+2+CITY]" target="_blank">
+          <span class="mi-icon">☕</span><span class="mi-name">[CAFÉ / RESTAURANT 2]</span><span
+            class="mi-arrow">↗</span>
+        </a>
+        <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=[RESTAURANT+3+CITY]" target="_blank">
+          <span class="mi-icon">🍲</span><span class="mi-name">[RESTAURANT 3]</span><span class="mi-arrow">↗</span>
+        </a>
+        <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=[RESTAURANT+4+CITY]" target="_blank">
+          <span class="mi-icon">🍢</span><span class="mi-name">[STREET FOOD / MARKET]</span><span
+            class="mi-arrow">↗</span>
+        </a>
+
+        <div class="map-cat">🍺 Drinks & Nightlife</div>
+        <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=[BAR+1+CITY]" target="_blank">
+          <span class="mi-icon">🍺</span><span class="mi-name">[BAR / BREWPUB 1]</span><span class="mi-arrow">↗</span>
+        </a>
+        <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=[BAR+2+CITY]" target="_blank">
+          <span class="mi-icon">🎶</span><span class="mi-name">[HANGOUT SPOT 2]</span><span class="mi-arrow">↗</span>
+        </a>
+
+        <div class="map-cat">🚌 Transport Hubs</div>
+        <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=[MAIN+BUS+STAND+CITY]"
+          target="_blank">
+          <span class="mi-icon">🚌</span><span class="mi-name">[BUS STAND / TERMINAL NAME]</span><span
+            class="mi-arrow">↗</span>
+        </a>
+        <a class="map-item" href="https://www.google.com/maps/search/?api=1&query=[RAILWAY+STATION+CITY]"
+          target="_blank">
+          <span class="mi-icon">🚂</span><span class="mi-name">[RAILWAY STATION]</span><span class="mi-arrow">↗</span>
+        </a>
+
+      </div>
+    </div><!-- /maps-section -->
+
+
+    <!-- ══════════════════════════════════
+       EMERGENCY CONTACTS (NEW)
+       ══════════════════════════════════ -->
+    <div class="emergency-section">
+      <div class="emg-header">
+        <div class="emg-header-tag">Save before you go</div>
+        <h3>🆘 Emergency Contacts</h3>
+      </div>
+      <div class="emg-grid">
+        <div class="emg-item">
+          <div class="emg-label">Police</div>
+          <div class="emg-name">Local Police Control</div>
+          <div class="emg-number">100</div>
+        </div>
+        <div class="emg-item">
+          <div class="emg-label">Ambulance</div>
+          <div class="emg-name">Emergency Medical</div>
+          <div class="emg-number">108</div>
+        </div>
+        <div class="emg-item">
+          <div class="emg-label">Fire</div>
+          <div class="emg-name">Fire Department</div>
+          <div class="emg-number">101</div>
+        </div>
+        <!-- [AI: Add destination-specific contacts] -->
+        <div class="emg-item">
+          <div class="emg-label">Tourist Helpline</div>
+          <div class="emg-name">[STATE TOURISM]</div>
+          <div class="emg-number">[NUMBER]</div>
+        </div>
+        <div class="emg-item">
+          <div class="emg-label">Nearest Hospital</div>
+          <div class="emg-name">[HOSPITAL NAME]</div>
+          <div class="emg-number">[NUMBER]</div>
+        </div>
+        <div class="emg-item">
+          <div class="emg-label">Your Hotel</div>
+          <div class="emg-name">[HOTEL NAME]</div>
+          <div class="emg-number">[NUMBER]</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════
+       DYNAMIC COST CALCULATOR
+       ══════════════════════════════════ -->
+    <div class="cost-section" id="cost-section">
+
+      <!-- Header -->
+      <div class="cost-header">
+        <div class="cost-title-block">
+          <div class="cost-tag">Dynamic Cost Calculator</div>
+          <h3>💰 Expected Cost per Person</h3>
+          <!-- [AI: Update currency symbol and note based on destination] -->
+          <div class="cost-subtitle">All figures in ₹ · Adjust group size &amp; mode · Pre-booked items editable</div>
+        </div>
+        <div class="cost-controls">
+          <div class="cost-toggle-wrap">
+            <button class="cost-toggle active" id="btn-budget" onclick="setMode('budget',this)">🎒 Budget</button>
+            <button class="cost-toggle" id="btn-comfort" onclick="setMode('comfort',this)">✨ Comfortable</button>
+            <button class="hint-btn" onclick="openModal('hint-modal')">💡 What's different?</button>
+          </div>
+          <!-- Currency toggle: show converted amount alongside INR -->
+          <div class="currency-toggle-wrap">
+            <button class="curr-btn active" onclick="setCurrency('INR', this)">₹ INR</button>
+            <button class="curr-btn" onclick="setCurrency('USD', this)">$ USD</button>
+            <button class="curr-btn" onclick="setCurrency('EUR', this)">€ EUR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- People Picker -->
+      <div class="people-picker-wrap">
+        <div class="people-label-row">
+          <span class="people-label">👥 How many people?</span>
+          <span class="people-count-display" id="people-display">3 people</span>
+        </div>
+        <div class="people-pills" id="people-pills"></div>
+        <div class="transport-banner" id="transport-banner"></div>
+      </div>
+
+      <!-- Pre-booked Section -->
+      <div class="prebooked-wrap">
+        <div class="prebooked-label-row">
+          <div>
+            <div class="prebooked-title">📋 Pre-booked Costs</div>
+            <div class="prebooked-sub">Toggle on / off · Edit to your actual paid price · These are confirmed spends
+            </div>
+          </div>
+        </div>
+
+        <div class="prebooked-grid">
+
+          <!-- [AI: Customise these pre-booked items for the trip.
+             Keep 2–4 items. Common: travel (bus/train/flight), hotel nights, activity (safari/permit)]  -->
+
+          <!-- Travel to Destination -->
+          <div class="prebooked-item" id="pb-travelup">
+            <div class="pb-left">
+              <label class="pb-switch">
+                <input type="checkbox" id="chk-travelup" checked onchange="render()">
+                <span class="pb-slider"></span>
+              </label>
+              <div class="pb-info">
+                <!-- [AI: Update emoji + name for actual transport mode (🚌 🚂 ✈️)] -->
+                <div class="pb-name">[TRAVEL EMOJI] [TRANSPORT] to [DESTINATION]</div>
+                <div class="pb-hint">Per person · one-way</div>
+              </div>
+            </div>
+            <div class="pb-right">
+              <span class="pb-rupee">₹</span>
+              <!-- [AI: Set realistic default value for this route] -->
+              <input class="pb-input" id="val-travelup" type="number" value="500" min="0" oninput="render()">
+            </div>
+          </div>
+
+          <!-- Return travel -->
+          <div class="prebooked-item" id="pb-traveldown">
+            <div class="pb-left">
+              <label class="pb-switch">
+                <input type="checkbox" id="chk-traveldown" checked onchange="render()">
+                <span class="pb-slider"></span>
+              </label>
+              <div class="pb-info">
+                <div class="pb-name">[TRAVEL EMOJI] Return [TRANSPORT]</div>
+                <div class="pb-hint">Per person · one-way · [DATE / TIMING]</div>
+              </div>
+            </div>
+            <div class="pb-right">
+              <span class="pb-rupee">₹</span>
+              <input class="pb-input" id="val-traveldown" type="number" value="500" min="0" oninput="render()">
+            </div>
+          </div>
+
+          <!-- Hotel (full width) -->
+          <div class="prebooked-item pb-full" id="pb-hotel">
+            <div class="pb-left">
+              <label class="pb-switch">
+                <input type="checkbox" id="chk-hotel" checked onchange="render()">
+                <span class="pb-slider"></span>
+              </label>
+              <div class="pb-info">
+                <!-- [AI: Number of nights from trip length] -->
+                <div class="pb-name">🏨 Hotel · [HOTEL NAME / TBD]</div>
+                <div class="pb-hint" id="hotel-hint">[N] nights · price per room per night · split by 2 per room</div>
+              </div>
+            </div>
+            <div class="pb-right">
+              <span class="pb-rupee">₹</span>
+              <!-- [AI: Set budget default hotel rate for the destination] -->
+              <input class="pb-input" id="val-hotel" type="number" value="1800" min="0" oninput="render()">
+              <span class="pb-unit">/room/night</span>
+            </div>
+          </div>
+
+          <!-- Optional: Activity booking (Safari, Permit, Cruise) -->
+          <!-- Uncomment if needed:
+        <div class="prebooked-item" id="pb-activity">
+          <div class="pb-left">
+            <label class="pb-switch">
+              <input type="checkbox" id="chk-activity" onchange="render()">
+              <span class="pb-slider"></span>
+            </label>
+            <div class="pb-info">
+              <div class="pb-name">[ACTIVITY EMOJI] [ACTIVITY NAME]</div>
+              <div class="pb-hint">Per person · pre-book recommended</div>
+            </div>
+          </div>
+          <div class="pb-right">
+            <span class="pb-rupee">₹</span>
+            <input class="pb-input" id="val-activity" type="number" value="[ACTIVITY_COST]" min="0" oninput="render()">
+          </div>
+        </div>
+        -->
+
+        </div>
+      </div><!-- /prebooked-wrap -->
+
+      <!-- Cost Body (rendered by JS) -->
+      <div class="cost-view" id="cost-body"></div>
+
+      <!-- Savings Bar (budget vs comfortable delta) -->
+      <div class="savings-bar" id="savings-bar">
+        <div class="savings-label">Budget savings</div>
+        <div class="savings-track">
+          <div class="savings-fill" id="savings-fill" style="width: 60%"></div>
+        </div>
+        <div class="savings-text" id="savings-text">Save ₹0 vs Comfortable</div>
+      </div>
+
+    </div><!-- /cost-section -->
+
+
+    <!-- ══════════════════════════════════
+       PRE-TRIP CHECKLIST (NEW)
+       ══════════════════════════════════ -->
+    <div class="checklist-section" id="checklist-section">
+      <div class="checklist-header">
+        <div class="checklist-header-tag">Pre-departure protocol</div>
+        <h3>✅ Before You Leave</h3>
+      </div>
+      <div class="checklist-body">
+        <!-- [AI: Customise checklist items for this specific trip — tickets, permits, apps, etc.] -->
+        <div class="checklist-col">
+          <div class="checklist-col-title">📋 Bookings & Admin</div>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Verified all venues exist and are currently open</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Hotel confirmed — booking ID saved offline</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">[TRANSPORT] tickets booked — PNR saved</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">[ACTIVITY] pre-booked if required</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Shared final itinerary link with all trip members</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">PDF exported and saved offline</div>
+          </label>
+        </div>
+        <div class="checklist-col">
+          <div class="checklist-col-title">🎒 Day-of Essentials</div>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Cash ₹[AMOUNT] withdrawn and distributed</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Google Maps offline area downloaded</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Power bank charged</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">ID proof packed (x2 copies)</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">Emergency contacts saved on all phones</div>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox">
+            <div class="check-box"></div>
+            <div class="check-text">[DESTINATION-SPECIFIC PREP — e.g. insect repellent, altitude meds]</div>
+          </label>
+        </div>
+      </div>
+      <div class="checklist-progress">
+        <div class="cl-prog-text" id="cl-progress-text">0 / 12 done</div>
+        <div class="cl-prog-bar">
+          <div class="cl-prog-fill" id="cl-prog-fill" style="width: 0%"></div>
+        </div>
+      </div>
+    </div><!-- /checklist-section -->
+
+
+  </div><!-- /days-container -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+     JAVASCRIPT
+     ══════════════════════════════════════════════════════════════ -->
+  <script>
+    /* ─────────────────────────────────
+       MODAL HELPERS
+       ───────────────────────────────── */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+    });
+
+    /* ─────────────────────────────────
+       DARK MODE
+       ───────────────────────────────── */
+    function toggleDark() {
+      const isDark = document.body.classList.toggle('dark');
+      document.getElementById('dm-btn').innerHTML = isDark ? '☀️ Light' : '🌙 Dark';
+      localStorage.setItem('tripDark', isDark ? '1' : '0');
+    }
+    // Restore on load
+    if (localStorage.getItem('tripDark') === '1') {
+      document.body.classList.add('dark');
+      document.getElementById('dm-btn').innerHTML = '☀️ Light';
+    }
+
+    /* ─────────────────────────────────
+       SCROLL PROGRESS BAR
+       ───────────────────────────────── */
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const maxScroll = document.body.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? (scrolled / maxScroll) * 100 : 0;
+      document.getElementById('scroll-progress').style.width = pct + '%';
+    }, { passive: true });
+
+    /* ─────────────────────────────────
+       DAY NAV SCROLL
+       ───────────────────────────────── */
+    function scrollToSection(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelectorAll('.day-nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    /* ─────────────────────────────────
+       SHARE / COPY LINK
+       ───────────────────────────────── */
+    function shareTrip() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        showToast('✅ Link copied to clipboard!');
+      }).catch(() => {
+        showToast('📋 Copy the URL from your browser address bar');
+      });
+    }
+
+    /* ─────────────────────────────────
+       TOAST
+       ───────────────────────────────── */
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    /* ─────────────────────────────────
+       CHECKLIST LOGIC
+       ───────────────────────────────── */
+    function toggleCheck(label) {
+      const cb = label.querySelector('input[type="checkbox"]');
+      cb.checked = !cb.checked;
+      label.classList.toggle('checked', cb.checked);
+      updateChecklistProgress();
+    }
+    function updateChecklistProgress() {
+      const items = document.querySelectorAll('.check-item');
+      const done = document.querySelectorAll('.check-item.checked').length;
+      const total = items.length;
+      const pct = total > 0 ? (done / total) * 100 : 0;
+      document.getElementById('cl-progress-text').textContent = `${done} / ${total} done`;
+      document.getElementById('cl-prog-fill').style.width = pct + '%';
+    }
+
+    /* ─────────────────────────────────
+       COST CALCULATOR STATE
+       ───────────────────────────────── */
+    let currentPeople = 3;
+    let currentMode = 'budget';
+    let currentCurrency = 'INR';
+
+    // ═══════════════════════════════════════════════════════════════════
+    // AI INSTRUCTIONS — RATES OBJECT
+    // Replace every numeric value below with realistic local estimates.
+    // String values (transportMode, labels, etc.) are already safe strings.
+    // HOTEL_NIGHTS = number of nights (e.g. 2 for a 3-day trip).
+    // ═══════════════════════════════════════════════════════════════════
+    const HOTEL_NIGHTS = 2; // AI: change to match trip length
+
+    const RATES = {
+      budget: {
+        // ── TRANSPORT ──────────────────────────────────────────────────
+        // transportSplitLogic options: 'perVehicle' | 'perPerson' | 'perGroup'
+        // 'perVehicle' → cost = (ceil(n/vehicleCapacity) * perDay * days) / n
+        // 'perPerson'  → cost = transportPerGroupPerDay  (already per-person)
+        // 'perGroup'   → cost = transportPerGroupPerDay / n
+        transportMode: '🛵 Scooters',              // AI: e.g. '🚗 Hired cab' / '🛺 Auto'
+        transportUnitLabel: '₹400/day per scooter', // AI: shown in banner
+        transportPerGroupPerDay: 400,               // AI: cost for 1 vehicle (or per-person if logic='perPerson')
+        transportSplitLogic: 'perVehicle',
+        vehicleCapacity: 2,                         // AI: people per vehicle
+        petrolTotal: 300,                           // AI: total fuel cost for the whole trip (split by group)
+        extraTransportTotal: 2500,                  // AI: one-off shared transport (e.g. cab to hill station)
+        extraTransportLabel: 'Cab to main attraction (total ÷ group)',
+        autoMisc: 300,                              // AI: per-person autos / app-cabs / misc
+
+        // ── FOOD (per person per day) ───────────────────────────────────
+        // AI: add or remove day keys (d1, d2, d3, d4 …) to match trip length
+        food: {
+          d1: 700,
+          d2: 900,
+          d3: 650,
+        },
+        foodLabels: {
+          d1: 'Day 1 — Breakfast spot + local lunch + dinner',
+          d2: 'Day 2 — Street breakfast + main attraction area lunch + restaurant dinner',
+          d3: 'Day 3 — Quick breakfast + packed snacks + departure meal',
+        },
+
+        // ── DRINKS (per person total across trip) ──────────────────────
+        // AI: set drinks: 0 and drinkNights: [] for dry destinations
+        drinks: 1200,
+        drinkNights: [
+          { night: 1, label: 'Night 1 — local bar / brewpub (3 beers)', cost: 700 },
+          { night: 2, label: 'Night 2 — chill spot / rooftop (2 cocktails)', cost: 500 },
+        ],
+
+        // ── ATTRACTIONS (per person total) ─────────────────────────────
+        attractions: 600,
+        attractionLines: [
+          { label: 'Main attraction entry fee', cost: '₹200' },
+          { label: 'Secondary attraction / permit', cost: '₹150' },
+          { label: 'Activity / experience', cost: '₹250' },
+        ],
+
+        // ── MISC ───────────────────────────────────────────────────────
+        snacks: 200,   // AI: per person — street food, chai, coconut water
+        buffer: 400,   // AI: per person emergency buffer
+        extras: 0,
+      },
+
+      comfort: {
+        transportMode: '🛵 Scooters (premium)',
+        transportUnitLabel: '₹600/day — better condition bike',
+        transportPerGroupPerDay: 600,
+        transportSplitLogic: 'perVehicle',
+        vehicleCapacity: 2,
+        petrolTotal: 420,
+        extraTransportTotal: 3500,
+        extraTransportLabel: 'Cab to main attraction (total ÷ group)',
+        autoMisc: 600,
+
+        food: {
+          d1: 1100,
+          d2: 1400,
+          d3: 900,
+        },
+        foodLabels: {
+          d1: 'Day 1 — Order freely: starters + mains + dessert at each meal',
+          d2: 'Day 2 — Full spread: sit-down breakfast + upscale lunch + dinner with drinks',
+          d3: 'Day 3 — Leisurely breakfast + no menu anxiety on departure day',
+        },
+
+        drinks: 2000,
+        drinkNights: [
+          { night: 1, label: 'Night 1 — Full rounds at brewpub / rooftop (unlimited)', cost: 1100 },
+          { night: 2, label: 'Night 2 — Cocktails + food at premium hangout', cost: 900 },
+        ],
+
+        attractions: 600,
+        attractionLines: [
+          { label: 'Main attraction entry fee', cost: '₹200' },
+          { label: 'Secondary attraction / permit', cost: '₹150' },
+          { label: 'Activity / experience', cost: '₹250' },
+        ],
+
+        snacks: 350,
+        buffer: 600,
+        extras: 600,   // AI: shopping, impulse buys, extra coffee stops
+      }
+    };
+
+    // Currency conversion rates (rough, update as needed)
+    const FX = { INR: 1, USD: 0.012, EUR: 0.011 };
+    const SYMBOLS = { INR: '₹', USD: '$', EUR: '€' };
+
+    function setCurrency(code, btn) {
+      currentCurrency = code;
+      document.querySelectorAll('.curr-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+    function fmtAmt(inr) {
+      const converted = inr * FX[currentCurrency];
+      const sym = SYMBOLS[currentCurrency];
+      if (currentCurrency === 'INR') {
+        return sym + Math.round(converted).toLocaleString('en-IN');
+      }
+      return sym + converted.toFixed(0);
+    }
+
+    /* ─────────────────────────────────
+       VEHICLE COUNT LOGIC
+       ───────────────────────────────── */
+    function numVehicles(n, r) {
+      if (r.transportSplitLogic === 'perVehicle') return Math.ceil(n / r.vehicleCapacity);
+      return 1;
+    }
+
+    function transportBannerText(n, r) {
+      if (r.transportSplitLogic !== 'perVehicle') {
+        return `<span class="tb-emoji">${r.transportMode.split(' ')[0]}</span><div><strong>${r.transportMode}</strong><div class="tb-logic">${r.transportUnitLabel}</div></div>`;
+      }
+      const v = numVehicles(n, r);
+      const emojis = ['🛵', '🛵🛵', '🛵🛵🛵', '🛵🛵🛵🛵', '🛵🛵🛵🛵🛵', '🛵🛵🛵🛵🛵🛵'];
+      const emoji = emojis[Math.min(v - 1, 5)];
+      let logic;
+      if (n === 1) logic = 'Solo ride.';
+      else if (n % r.vehicleCapacity === 0) logic = `${r.vehicleCapacity} per vehicle — perfectly split.`;
+      else logic = `${v - 1} vehicle${v > 2 ? 's' : ''} carry ${r.vehicleCapacity}, last one carries ${n % r.vehicleCapacity}.`;
+      const vLabel = r.transportMode.includes('Scooter') ? `Scooter${v > 1 ? 's' : ''}` : `Vehicle${v > 1 ? 's' : ''}`;
+      return `<span class="tb-emoji">${emoji}</span><div><strong>${v} ${vLabel} needed</strong><div class="tb-logic">${n} people → ${logic} · ${r.transportUnitLabel}</div></div>`;
+    }
+
+    /* ─────────────────────────────────
+       CORE CALCULATION
+       ───────────────────────────────── */
+    function calc(n, mode) {
+      const r = RATES[mode];
+      const v = numVehicles(n, r);
+      const days = Object.keys(r.food).length;
+      const transportPP = r.transportSplitLogic === 'perVehicle'
+        ? (v * r.transportPerGroupPerDay * days) / n
+        : r.transportPerGroupPerDay;
+      const petrolPP = r.petrolTotal / n;
+      const extraTransPP = r.extraTransportTotal / n;
+      const autoPP = r.autoMisc;
+      const travelTotal = transportPP + petrolPP + extraTransPP + autoPP;
+      const foodPP = Object.values(r.food).reduce((a, b) => a + b, 0);
+      const drinkPP = r.drinks;
+      const attrPP = r.attractions;
+      const miscPP = r.snacks + r.buffer + r.extras;
+      return {
+        transportPP, petrolPP, extraTransPP, autoPP, travelTotal,
+        foodPP, drinkPP, attrPP, miscPP,
+        vehicles: v,
+        days,
+        estimatedTotal: travelTotal + foodPP + drinkPP + attrPP + miscPP,
+      };
+    }
+
+    /* ─────────────────────────────────
+       PRE-BOOKED EXTRACTION
+       ───────────────────────────────── */
+    function getPrebooked(n) {
+      const upOn = document.getElementById('chk-travelup')?.checked ?? false;
+      const downOn = document.getElementById('chk-traveldown')?.checked ?? false;
+      const hotelOn = document.getElementById('chk-hotel')?.checked ?? false;
+
+      const upVal = parseFloat(document.getElementById('val-travelup')?.value) || 0;
+      const downVal = parseFloat(document.getElementById('val-traveldown')?.value) || 0;
+      const hotelVal = parseFloat(document.getElementById('val-hotel')?.value) || 0;
+
+      const rooms = Math.ceil(n / 2);
+      const hotelPP = hotelOn ? (rooms * hotelVal * HOTEL_NIGHTS) / n : 0;
+      const upPP = upOn ? upVal : 0;
+      const downPP = downOn ? downVal : 0;
+      return { upOn, downOn, hotelOn, upVal, downVal, hotelVal, upPP, downPP, hotelPP, rooms, total: upPP + downPP + hotelPP };
+    }
+
+    /* ─────────────────────────────────
+       MAIN RENDER
+       ───────────────────────────────── */
+    function render() {
+      const n = currentPeople;
+      const mode = currentMode;
+      const c = calc(n, mode);
+      const r = RATES[mode];
+      const pb = getPrebooked(n);
+      const isComfort = mode === 'comfort';
+      const grandTotal = c.estimatedTotal + pb.total;
+
+      // Savings vs comfort
+      const budgetGrand = calc(n, 'budget').estimatedTotal + getPrebooked_mode(n, 'budget');
+      const comfortGrand = calc(n, 'comfort').estimatedTotal + getPrebooked_mode(n, 'comfort');
+      const saving = comfortGrand - budgetGrand;
+      const savingPct = comfortGrand > 0 ? (saving / comfortGrand) * 100 : 0;
+      document.getElementById('savings-fill').style.width = Math.min(savingPct, 100) + '%';
+      document.getElementById('savings-text').textContent =
+        saving > 0 ? `Budget saves ${fmtAmt(saving)} vs Comfortable` : 'Comfortable selected';
+
+      // People display + transport banner
+      document.getElementById('people-display').textContent = n + (n === 1 ? ' person' : ' people');
+      document.getElementById('transport-banner').innerHTML = transportBannerText(n, r);
+      document.querySelectorAll('.pp').forEach(el => el.classList.toggle('active', +el.dataset.n === n));
+
+      // Grey out disabled pre-booked items
+      ['travelup', 'traveldown', 'hotel'].forEach(k => {
+        const chk = document.getElementById('chk-' + k);
+        const item = document.getElementById('pb-' + k);
+        if (chk && item) item.classList.toggle('pb-disabled', !chk.checked);
+      });
+
+      // Hotel hint
+      const hotelHint = document.getElementById('hotel-hint');
+      if (hotelHint) hotelHint.textContent =
+        `${pb.rooms} room${pb.rooms > 1 ? 's' : ''} × ${HOTEL_NIGHTS} nights ÷ ${n} people = ${fmtAmt(pb.hotelPP)}/person`;
+
+      // Build food rows
+      const foodRows = Object.entries(r.food).map(([key, val], i) => `
+    <div class="cost-row">
+      <span>${r.foodLabels[key]}</span>
+      <span class="cost-amt">${fmtAmt(val)}</span>
+    </div>`).join('');
+
+      // Build drink rows
+      const drinkRows = r.drinkNights.map(d => `
+    <div class="cost-row">
+      <span>Night ${d.night} — ${d.label}</span>
+      <span class="cost-amt">${fmtAmt(d.cost)}</span>
+    </div>`).join('');
+
+      // Build attraction rows
+      const attrRows = r.attractionLines.map(a => `
+    <div class="cost-row">
+      <span>${a.label}</span>
+      <span class="cost-amt">${a.cost}</span>
+    </div>`).join('');
+
+      // Transport breakdown
+      const vehicles = numVehicles(n, r);
+      const transportDesc = r.transportSplitLogic === 'perVehicle'
+        ? `${vehicles} vehicle${vehicles > 1 ? 's' : ''} × ${fmtAmt(r.transportPerGroupPerDay)}/day × ${c.days} days ÷ ${n}`
+        : `${r.transportMode}`;
+
+      document.getElementById('cost-body').innerHTML = `
+    <div class="estimated-label">
+      <span>📊 Estimated On-Trip Costs</span>
+      <span class="est-sub">Calculated for ${n} ${n === 1 ? 'person' : 'people'} · ${isComfort ? '✨ Comfortable' : '🎒 Budget'} mode</span>
+    </div>
+    <div class="cost-grid">
+
+      <div class="cost-category">
+        <div class="cost-cat-header">🚗 Local Transport</div>
+        <div class="cost-row">
+          <span>${transportDesc}</span>
+          <span class="cost-amt">${fmtAmt(c.transportPP)}</span>
+        </div>
+        <div class="cost-row">
+          <span>Fuel / petrol (est. total ÷ ${n})</span>
+          <span class="cost-amt">${fmtAmt(c.petrolPP)}</span>
+        </div>
+        <div class="cost-row">
+          <span>${r.extraTransportLabel} (total ÷ ${n})</span>
+          <span class="cost-amt">${fmtAmt(c.extraTransPP)}</span>
+        </div>
+        <div class="cost-row">
+          <span>Misc autos / rickshaws${isComfort ? ' + app cabs' : ''}</span>
+          <span class="cost-amt">${fmtAmt(c.autoPP)}</span>
+        </div>
+        <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmtAmt(c.travelTotal)}</span></div>
+      </div>
+
+      <div class="cost-category">
+        <div class="cost-cat-header">🍽️ Food · ${c.days} Days</div>
+        ${foodRows}
+        <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmtAmt(c.foodPP)}</span></div>
+      </div>
+
+      ${r.drinkNights.length > 0 ? `
+      <div class="cost-category">
+        <div class="cost-cat-header">🍺 Drinks${r.drinkNights.length > 0 ? ` · ${r.drinkNights.length} Nights` : ''}</div>
+        ${drinkRows}
+        <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmtAmt(c.drinkPP)}</span></div>
+      </div>` : ''}
+
+      <div class="cost-category">
+        <div class="cost-cat-header">🗺️ Attractions &amp; Misc</div>
+        ${attrRows}
+        <div class="cost-row">
+          <span>Snacks / street food / drinks</span>
+          <span class="cost-amt">${fmtAmt(r.snacks)}</span>
+        </div>
+        ${isComfort && r.extras > 0 ? `<div class="cost-row"><span>Shopping / impulse buys</span><span class="cost-amt">${fmtAmt(r.extras)}</span></div>` : ''}
+        <div class="cost-row">
+          <span>Emergency buffer</span>
+          <span class="cost-amt">${fmtAmt(r.buffer)}</span>
+        </div>
+        <div class="cost-row sub-total"><span>Subtotal</span><span class="cost-amt">${fmtAmt(c.attrPP + c.miscPP)}</span></div>
+      </div>
+
+    </div>
+
+    <!-- GRAND TOTAL -->
+    <div class="cost-grand-total">
+      <div class="cgt-breakdown">
+        ${pb.upOn || pb.downOn || pb.hotelOn ? `
+        <div class="cgt-breakdown-rows">
+          ${pb.upOn ? `<div class="cgt-brow"><span>Travel to [DESTINATION]</span><span>${fmtAmt(pb.upPP)}</span></div>` : ''}
+          ${pb.downOn ? `<div class="cgt-brow"><span>Return travel</span><span>${fmtAmt(pb.downPP)}</span></div>` : ''}
+          ${pb.hotelOn ? `<div class="cgt-brow"><span>🏨 Hotel (${pb.rooms} room${pb.rooms > 1 ? 's' : ''})</span><span>${fmtAmt(pb.hotelPP)}</span></div>` : ''}
+          <div class="cgt-brow cgt-brow-sub"><span>Estimated on-trip</span><span>${fmtAmt(c.estimatedTotal)}</span></div>
+        </div>` : ''}
+      </div>
+      <div class="cgt-left">
+        <div class="cgt-label">${isComfort ? '✨ Comfortable' : '🎒 Budget'} · ${n} ${n === 1 ? 'Person' : 'People'} · Per Person</div>
+        <div class="cgt-amount">${fmtAmt(grandTotal)}</div>
+        ${currentCurrency !== 'INR' ? `<div class="cgt-amount-converted">(₹${Math.round(grandTotal).toLocaleString('en-IN')} INR)</div>` : ''}
+      </div>
+      <div class="cgt-right">
+        <div class="cgt-carry-label">Carry in hand</div>
+        <div class="cgt-carry">${fmtAmt(grandTotal * 1.1)}</div>
+        <div class="cgt-carry-note">+10% buffer</div>
+        <div class="cgt-group-total">Group total: <strong>${fmtAmt(grandTotal * n)}</strong></div>
+      </div>
+    </div>
+  `;
+    }
+
+    /* Helper for savings calc without DOM dependency */
+    function getPrebooked_mode(n, mode) {
+      const rooms = Math.ceil(n / 2);
+      const hotelEl = document.getElementById('val-hotel');
+      const hotelOn = document.getElementById('chk-hotel')?.checked ?? false;
+      const hotelVal = parseFloat(hotelEl?.value) || 0;
+      const upVal = parseFloat(document.getElementById('val-travelup')?.value) || 0;
+      const downVal = parseFloat(document.getElementById('val-traveldown')?.value) || 0;
+      const upOn = document.getElementById('chk-travelup')?.checked ?? false;
+      const downOn = document.getElementById('chk-traveldown')?.checked ?? false;
+      return (upOn ? upVal : 0) + (downOn ? downVal : 0) + (hotelOn ? (rooms * hotelVal * HOTEL_NIGHTS) / n : 0);
+    }
+
+    /* ─────────────────────────────────
+       CONTROLS
+       ───────────────────────────────── */
+    function setMode(mode, btn) {
+      currentMode = mode;
+      document.querySelectorAll('.cost-toggle').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const hotelInput = document.getElementById('val-hotel');
+      if (hotelInput && !hotelInput.dataset.edited) {
+        // [AI: Set budget vs comfort hotel defaults for the destination]
+        hotelInput.value = mode === 'comfort' ? 3000 : 1800;
+      }
+      render();
+    }
+
+    function setPeople(n) {
+      currentPeople = n;
+      render();
+    }
+
+    /* ─────────────────────────────────
+       BUILD PEOPLE PILLS (1–12)
+       ───────────────────────────────── */
+    function buildPills() {
+      const wrap = document.getElementById('people-pills');
+      for (let i = 1; i <= 12; i++) {
+        const b = document.createElement('button');
+        b.className = 'pp' + (i === currentPeople ? ' active' : '');
+        b.dataset.n = i;
+        b.textContent = i;
+        b.onclick = () => setPeople(i);
+        wrap.appendChild(b);
+      }
+    }
+
+    /* ─────────────────────────────────
+       MARK HOTEL AS MANUALLY EDITED
+       ───────────────────────────────── */
+    document.addEventListener('DOMContentLoaded', () => {
+      const hi = document.getElementById('val-hotel');
+      if (hi) hi.addEventListener('input', function () { this.dataset.edited = 'true'; });
+      buildPills();
+      render();
+      updateChecklistProgress();
+    });
+  </script>
+</body>
+
+</html>
