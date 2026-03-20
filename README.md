@@ -34,7 +34,7 @@ Each provided HTML file is a masterclass in UI and logic, featuring:
 For the best UI generation and adherence to the template, use **Claude 4.6 Sonnet+**, **Gemini 3 Pro+**, or **ChatGPT-5**. __**Do not use lower-tier or basic models; their context windows are too small to retain the underlying CSS/JS logic.**__
 
 ### Step 2 — Feed the Template
-Upload `TEMPLATE.html` (the master framework built specifically for this workflow) directly into your chosen AI chat. You can also upload any of the example itineraries like `banglore.html/gokarna.html` if you prefer.
+Upload `TEMPLATE.html` (the master framework built specifically for this workflow) directly into your chosen AI chat. You can also upload any of the example itineraries from the `itineraries/` folder (e.g., `itineraries/India/banglore.html`) if you prefer.
 
 ### Step 3 — Choose Your Prompt Level & Ask AI
 
